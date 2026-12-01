@@ -101,7 +101,10 @@ class TestBuildLabelingStageKwargs:
         assert [source.name for source in kwargs["sources"]] == [source_name]
 
     def test_label_source_huggingface_extra_selects_every_additional_model(self) -> None:
-        """``huggingface_extra`` monta só os modelos adicionais de ``labeling.yaml``."""
+        """``huggingface_extra`` monta só os modelos adicionais de ``labeling.yaml``.
+
+        Rotulam apenas a amostra dos gold sets (``gold_sample_only: true``).
+        """
         kwargs = _build_kwargs(
             _build_labeling_stage_kwargs,
             ["--stage", "labeling", "--label-source", "huggingface_extra"],
@@ -111,7 +114,7 @@ class TestBuildLabelingStageKwargs:
         assert sources
         assert all(source.name.startswith("huggingface_extra:") for source in sources)
         assert all(
-            source.sample_size is None and source.prompt_template == "" for source in sources
+            source.sample_size == 2000 and source.prompt_template == "" for source in sources
         )
         assert all("@" in source.model_name for source in sources)  # revisão fixada
 
@@ -147,8 +150,8 @@ class TestBuildLabelingStageKwargs:
             "pysentimiento/bertweet-pt-sentiment@"
         )
         assert sources["huggingface_secondary"].prompt_template == ""
-        # rotula todo o corpus (sem amostra), como o primário
-        assert sources["huggingface_secondary"].sample_size is None
+        # rotula só a amostra dos gold sets (`gold_sample_only: true`), ao contrário do primário
+        assert sources["huggingface_secondary"].sample_size == 2000
         assert sources["huggingface_secondary"].sample_seed == sources["gold_openai"].sample_seed
         assert sources["gold_openai"].model_name == "gpt-6-luna"
         assert sources["gold_openai"].reasoning_effort == "low"
