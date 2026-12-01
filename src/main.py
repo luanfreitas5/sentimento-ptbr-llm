@@ -571,13 +571,19 @@ def _build_huggingface_source(
 ) -> LabelingSource:
     """Monta uma fonte do Hugging Face, carregada só quando executada.
 
-    ``huggingface`` (primário) e ``huggingface_secondary`` rotulam todos os tweets; só o primário
-    alimenta as etapas seguintes, e o consenso restringe ambos à amostra dos gold sets.
+    O ``huggingface`` (primário) rotula todos os tweets e é o único que alimenta as etapas
+    seguintes. O secundário e os adicionais, que só entram em consenso e comparação (restritos
+    à amostra dos gold sets), rotulam apenas essa amostra quando ``gold_sample_only`` é
+    verdadeiro (padrão deles). Os lotes são agrupados por comprimento, com orçamento de
+    caracteres (``max_padded_chars``) e dois lotes em paralelo (``parallel_batches``) para
+    sobrepor a tokenização à inferência.
     """
     resolved_config: dict[str, Any] = (
         hf_config if hf_config is not None else labeling_config[source_name]
     )
     gold_config = labeling_config["gold_sets"]
+    is_primary = source_name == HUGGINGFACE_SOURCE
+    sample_only = bool(resolved_config.get("gold_sample_only", not is_primary)) and not is_primary
     return LabelingSource(
         name=source_name,
         model_name=f"{resolved_config['model']}@{resolved_config['revision']}",
@@ -595,7 +601,11 @@ def _build_huggingface_source(
             revision=resolved_config["revision"],
             max_input_tokens=resolved_config["max_input_tokens"],
         ),
+        n_parallel_batches=resolved_config.get("parallel_batches", 2),
+        sample_size=gold_config["sample_size"] if sample_only else None,
         sample_seed=gold_config["random_state"],
+        sort_by_length=True,
+        max_padded_chars=resolved_config.get("max_padded_chars"),
     )
 
 

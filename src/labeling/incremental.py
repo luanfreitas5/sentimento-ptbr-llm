@@ -106,6 +106,72 @@ def _store_batch_predictions(
     return batch_results
 
 
+def build_length_sorted_batches(
+    pending: Sequence[int],
+    texts: Sequence[str],
+    *,
+    max_batch_size: int,
+    max_padded_chars: int | None = None,
+) -> list[list[int]]:
+    """Agrupa os índices pendentes em lotes de textos de comprimento parecido.
+
+    Os índices são ordenados do texto mais longo para o mais curto (os lotes que mais
+    consomem memória vêm primeiro: um *out of memory* aparece logo no início, não horas
+    depois). Como o tokenizador completa cada lote até o texto mais longo, agrupar
+    comprimentos parecidos elimina quase todo o preenchimento (*padding*) desperdiçado.
+
+    Com ``max_padded_chars``, o lote também fecha quando ``n_textos x comprimento_do_maior``
+    (custo após o preenchimento, em caracteres; proxy dos tokens) excederia o orçamento, de modo
+    que lotes de tweets curtos ficam maiores e os de tweets longos, menores.
+
+    Parameters
+    ----------
+    pending : Sequence[int]
+        Índices (posições no corpus) dos tweets a classificar.
+    texts : Sequence[str]
+        Texto de cada posição do corpus.
+    max_batch_size : int
+        Máximo de tweets por lote.
+    max_padded_chars : int | None, optional
+        Orçamento de caracteres por lote após o preenchimento; ``None`` usa só
+        ``max_batch_size``, by default None.
+
+    Returns
+    -------
+    list[list[int]]
+        Lotes de índices; cada índice pendente aparece em exatamente um lote.
+
+    Examples
+    --------
+    >>> build_length_sorted_batches([0, 1, 2], ["aaaa", "a", "aaa"], max_batch_size=2)
+    [[0, 2], [1]]
+    >>> build_length_sorted_batches(
+    ...     [0, 1, 2], ["aaaa", "a", "aaa"], max_batch_size=9, max_padded_chars=7
+    ... )
+    [[0], [2, 1]]
+    """
+    ordered = sorted(pending, key=lambda index: len(texts[index]), reverse=True)
+    batches: list[list[int]] = []
+    current: list[int] = []
+    current_max_length = 0
+    for index in ordered:
+        if not current:
+            current_max_length = len(texts[index])  # o primeiro é o mais longo do lote
+        over_count = len(current) >= max_batch_size
+        over_budget = (
+            max_padded_chars is not None
+            and (len(current) + 1) * current_max_length > max_padded_chars
+        )
+        if current and (over_count or over_budget):
+            batches.append(current)
+            current = []
+            current_max_length = len(texts[index])
+        current.append(index)
+    if current:
+        batches.append(current)
+    return batches
+
+
 def _label_pending_batches(
     pending: Sequence[int],
     ids: Sequence[str],
@@ -118,6 +184,8 @@ def _label_pending_batches(
     n_parallel_batches: int,
     progress_description: str,
     show_progress: bool,
+    sort_by_length: bool = False,
+    max_padded_chars: int | None = None,
 ) -> int:
     """Classifica, em lotes, os tweets pendentes, atualizando ``labeled`` e o checkpoint.
 
@@ -130,7 +198,15 @@ def _label_pending_batches(
     int
         Quantidade de tweets que continuam sem rótulo válido.
     """
-    batches = [pending[start : start + batch_size] for start in range(0, len(pending), batch_size)]
+    if sort_by_length:
+        batches = build_length_sorted_batches(
+            pending, texts, max_batch_size=batch_size, max_padded_chars=max_padded_chars
+        )
+    else:
+        batches = [
+            list(pending[start : start + batch_size])
+            for start in range(0, len(pending), batch_size)
+        ]
     n_failed = 0
     with (
         _build_progress(disable=not show_progress or not pending) as progress,
@@ -167,6 +243,8 @@ def run_incremental_labeling(
     id_column: str = "id",
     text_column: str = "text_normalized",
     show_progress: bool = True,
+    sort_by_length: bool = False,
+    max_padded_chars: int | None = None,
 ) -> pl.DataFrame:
     """Rotula todos os tweets do corpus, retomando de onde parou.
 
@@ -185,14 +263,23 @@ def run_incremental_labeling(
         Tweets por lote; cada lote é gravado no checkpoint ao terminar.
     n_parallel_batches : int, optional
         Lotes classificados simultaneamente, by default 1 (sequencial). Use mais de 1 só
-        com classificadores seguros para chamadas concorrentes (ex.: o dos gold sets via API);
-        o do Hugging Face usa a GPU e deve ficar em 1.
+        com classificadores seguros para chamadas concorrentes (ex.: o dos gold sets via API; o do
+        Hugging Face serializa a GPU por um *lock* e usa 2 para sobrepor a tokenização de um
+        lote à inferência de outro).
     id_column : str, optional
         Coluna identificadora, by default "id".
     text_column : str, optional
         Coluna do texto classificado, by default "text_normalized".
     show_progress : bool, optional
         Se ``True``, exibe barra de progresso, by default True.
+    sort_by_length : bool, optional
+        Se ``True``, agrupa os tweets pendentes por comprimento (do maior ao menor) antes de
+        formar os lotes, o que reduz o preenchimento em classificadores de lote com GPU
+        (:func:`build_length_sorted_batches`). O resultado final mantém a ordem do corpus,
+        by default False.
+    max_padded_chars : int | None, optional
+        Orçamento de caracteres por lote após o preenchimento, usado só com ``sort_by_length``
+        (``batch_size`` passa a ser o máximo de tweets por lote), by default None.
 
     Returns
     -------
@@ -249,6 +336,8 @@ def run_incremental_labeling(
         n_parallel_batches=n_parallel_batches,
         progress_description=f"Rotulando ({source_name})",
         show_progress=show_progress,
+        sort_by_length=sort_by_length,
+        max_padded_chars=max_padded_chars,
     )
 
     if n_failed:

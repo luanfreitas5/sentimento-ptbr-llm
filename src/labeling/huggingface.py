@@ -17,17 +17,21 @@ Decisões de execução:
   amostragem: o mesmo tweet sempre recebe o mesmo rótulo;
 * o mapeamento entre os índices do modelo e as classes do projeto é lido de
   ``model.config.id2label`` (``NEG``/``NEU``/``POS``) e validado ao carregar;
-* a memória da GPU é liberada a cada lote (``gc.collect`` +
-  ``torch.cuda.empty_cache``), em caso de *out of memory* (o lote é dividido
-  ao meio) e ao descarregar o modelo (:func:`open_huggingface_classifier`);
+* a memória da GPU é liberada só em caso de *out of memory* (o lote é dividido
+  ao meio) e ao descarregar o modelo (:func:`open_huggingface_classifier`): liberar a
+  cada lote forçava sincronização e realocação do cache sem ganho real;
+* a tokenização (CPU) de um lote pode sobrepor-se à inferência (GPU) de outro: dois
+  *locks* serializam o uso do tokenizador (que não é seguro entre threads) e da GPU,
+  e o orquestrador roda dois lotes em paralelo (``parallel_batches``);
 * ``transformers``/``torch`` são dependências pesadas: o import ocorre de
   forma tardia, dentro de :func:`load_huggingface_model`.
 """
 
 import logging
+import threading
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from constants.labels import NEGATIVE_LABEL, NEUTRAL_LABEL, POSITIVE_LABEL
@@ -80,6 +84,10 @@ class HuggingFaceModel:
         Classe do projeto (``negativo``/``neutro``/``positivo``) de cada saída
         (logit) do modelo, na ordem dos índices do modelo. Em modelos de cinco classes a
         probabilidade da classe do projeto é a soma das saídas que a compartilham.
+    tokenizer_lock : threading.Lock
+        Serializa o uso do tokenizador (o do Rust falha com "Already borrowed" entre threads).
+    gpu_lock : threading.Lock
+        Serializa a inferência, para que dois lotes em paralelo não dupliquem as ativações na GPU.
     """
 
     model: Any
@@ -87,6 +95,8 @@ class HuggingFaceModel:
     device: str
     model_name: str
     class_labels: list[str]
+    tokenizer_lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+    gpu_lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
 
 def _resolve_device(device: str | None, torch_module: Any) -> str:
@@ -299,18 +309,23 @@ def _predict_probabilities(
     import torch  # type: ignore[reportMissingImports]
 
     try:
-        inputs = hf_model.tokenizer(
-            list(texts),
-            return_tensors="pt",
-            padding=True,
-            truncation=True,
-            max_length=max_input_tokens,
-        ).to(hf_model.model.device)
-        with torch.inference_mode():
-            logits = hf_model.model(**inputs).logits
-        return torch.softmax(logits.float(), dim=-1).cpu().tolist()
+        # tokenização na CPU, fora do lock da GPU: sobrepõe-se à inferência de outro lote
+        with hf_model.tokenizer_lock:
+            encoded = hf_model.tokenizer(
+                list(texts),
+                return_tensors="pt",
+                padding=True,
+                truncation=True,
+                max_length=max_input_tokens,
+            )
+        with hf_model.gpu_lock:
+            inputs = encoded.to(hf_model.model.device)
+            with torch.inference_mode():
+                logits = hf_model.model(**inputs).logits
+            return torch.softmax(logits.float(), dim=-1).cpu().tolist()
     except torch.cuda.OutOfMemoryError as exception:
-        release_gpu_memory()
+        with hf_model.gpu_lock:
+            release_gpu_memory()
         if len(texts) == 1:
             raise ModelError(
                 "Memória da GPU insuficiente até para um único tweet; reduza max_input_tokens "
@@ -341,7 +356,8 @@ def create_huggingface_batch_classifier(
     -------
     BatchClassifier
         Função ``textos -> [(rótulo, probabilidade)]`` para
-        :func:`labeling.incremental.run_incremental_labeling`; libera o cache da GPU a cada lote.
+        :func:`labeling.incremental.run_incremental_labeling`; seguro para ser chamado por duas
+        threads (a GPU e o tokenizador são protegidos por *locks*).
 
     Examples
     --------
@@ -362,7 +378,6 @@ def create_huggingface_batch_classifier(
             Predição por texto, na mesma ordem.
         """
         probabilities = _predict_probabilities(hf_model, texts, max_input_tokens=max_input_tokens)
-        release_gpu_memory()
         results: list[LabelPrediction | None] = []
         for text_probabilities in probabilities:
             class_probabilities: dict[str, float] = {}

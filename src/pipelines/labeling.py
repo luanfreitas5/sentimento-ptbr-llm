@@ -94,6 +94,13 @@ class LabelingSource:
         Semente da amostra, by default 42.
     reasoning_effort : str | None, optional
         Esforço de raciocínio do modelo (registrado nos metadados), by default None.
+    sort_by_length : bool, optional
+        Agrupa os tweets pendentes por comprimento antes de formar os lotes (menos
+        preenchimento na GPU; ver :func:`labeling.incremental.build_length_sorted_batches`),
+        by default False.
+    max_padded_chars : int | None, optional
+        Orçamento de caracteres por lote após o preenchimento (com ``sort_by_length``,
+        ``batch_size`` vira o máximo de tweets por lote), by default None.
     """
 
     name: str
@@ -107,6 +114,8 @@ class LabelingSource:
     sample_size: int | None = None
     sample_seed: int = 42
     reasoning_effort: str | None = None
+    sort_by_length: bool = False
+    max_padded_chars: int | None = None
 
 
 def resolve_labeled_source_path(paths: ProjectPaths, source_name: str) -> Path:
@@ -277,6 +286,8 @@ def label_source(
             n_parallel_batches=source.n_parallel_batches,
             text_column=text_column,
             show_progress=show_progress,
+            sort_by_length=source.sort_by_length,
+            max_padded_chars=source.max_padded_chars,
         )
 
     labeled_source = validate_labeled_source(

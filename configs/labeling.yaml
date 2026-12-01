@@ -28,13 +28,15 @@ huggingface:
   revision: "82107f4ccba672c9ab1eee538e727e462cad21de" # SHA do commit (reprodutibilidade) # pragma: allowlist secret
   device: "auto" # "auto" | "cpu" | "cuda" | "cuda:0" ...
   dtype: "auto" # "auto" | "float16" | "bfloat16" | "float32"
-  batch_size: 64 # tweets por lote (e por gravação no checkpoint)
+  batch_size: 128 # máximo de tweets por lote (e por gravação no checkpoint); os tweets são agrupados por comprimento
   max_input_tokens: 128 # tweets são curtos; o XLM-R aceita até 512
+  parallel_batches: 2 # lotes simultâneos: sobrepõe a tokenização (CPU) à inferência (GPU); a GPU é serializada por lock
+  max_padded_chars: 8192 # orçamento de caracteres por lote após o preenchimento (lotes de tweets curtos crescem até `batch_size`)
 
 # Rotulador SECUNDÁRIO do Hugging Face, para a análise de consenso (etapa `label_consensus`):
-# BERTweet-pt ajustado (classes NEG/NEU/POS). Rotula TODO o corpus, como o primário, para
-# medir quantos tweets entram em consenso entre os dois modelos; o consenso com os gold sets
-# é restrito à amostra deles. Não alimenta nenhuma etapa de treino. Demais chaves como em
+# BERTweet-pt ajustado (classes NEG/NEU/POS). Por padrão rotula só a amostra dos gold sets
+# (`gold_sample_only`), pois consenso e comparação com os gold sets são restritos a ela; com
+# `gold_sample_only: false` rotula todo o corpus. Não alimenta nenhuma etapa de treino. Demais chaves como em
 # `huggingface`.
 huggingface_secondary:
   model: "pysentimiento/bertweet-pt-sentiment" # https://huggingface.co/pysentimiento/bertweet-pt-sentiment
@@ -42,8 +44,11 @@ huggingface_secondary:
   revision: "726612815d49447cbfe3f55bbfc2993c1f5fad10" # SHA do commit (reprodutibilidade) # pragma: allowlist secret
   device: "auto"
   dtype: "auto"
-  batch_size: 64
+  batch_size: 128
   max_input_tokens: 128 # limite do BERTweet-pt (o excedente é truncado)
+  parallel_batches: 2 # lotes simultâneos: sobrepõe a tokenização (CPU) à inferência (GPU); a GPU é serializada por lock
+  max_padded_chars: 8192 # orçamento de caracteres por lote após o preenchimento (lotes de tweets curtos crescem até `batch_size`)
+  gold_sample_only: true # rotula só a amostra dos gold sets (`gold_sets.sample_size`), não o corpus todo
 
 # Modelos ADICIONAIS do Hugging Face, rotulados na etapa `labeling` (`--label-source
 # huggingface_extra`, ou um só com `huggingface_extra:<modelo>`) e tratados como os demais modelos
@@ -56,8 +61,11 @@ huggingface_secondary:
 huggingface_extra:
   device: "auto"
   dtype: "auto"
-  batch_size: 64
+  batch_size: 128
   max_input_tokens: 128
+  parallel_batches: 2 # lotes simultâneos: sobrepõe a tokenização (CPU) à inferência (GPU); a GPU é serializada por lock
+  max_padded_chars: 8192 # orçamento de caracteres por lote após o preenchimento (lotes de tweets curtos crescem até `batch_size`)
+  gold_sample_only: true # rotula só a amostra dos gold sets; `false` rotula o corpus todo
   models:
     - model: "nlptown/bert-base-multilingual-uncased-sentiment"
       alias: "NLPTown-BERT"

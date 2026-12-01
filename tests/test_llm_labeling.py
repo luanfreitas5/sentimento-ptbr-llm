@@ -27,7 +27,7 @@ from labeling.huggingface import (
     _resolve_device,
     _resolve_dtype,
 )
-from labeling.incremental import run_incremental_labeling
+from labeling.incremental import build_length_sorted_batches, run_incremental_labeling
 from labeling.llm_response import (
     _extract_confidence,
     build_labeling_prompt,
@@ -818,7 +818,7 @@ class TestHuggingFaceLabeler:
         classify = huggingface.create_huggingface_batch_classifier(_build_fake_model())
 
         assert classify(["bom", "ruim"]) == [("positivo", 0.7), ("negativo", 0.8)]
-        assert released == [True]
+        assert released == []  # a GPU só é liberada em OOM e ao descarregar, não a cada lote
 
     def test_classifier_respects_model_output_order(self, monkeypatch: pytest.MonkeyPatch) -> None:
         """A ordem das saídas do modelo vem de ``class_labels``, não de uma ordem fixa."""
@@ -832,6 +832,73 @@ class TestHuggingFaceLabeler:
         classify = huggingface.create_huggingface_batch_classifier(hf_model)
 
         assert classify(["x"]) == [("positivo", 0.6)]
+
+
+class TestLengthSortedBatches:
+    """Testes de :func:`labeling.incremental.build_length_sorted_batches`."""
+
+    def test_groups_similar_lengths_longest_first(self) -> None:
+        """Os lotes vêm do texto mais longo ao mais curto, sem misturar comprimentos distantes."""
+        texts = ["a", "aaaaaaaa", "aa", "aaaaaaa"]
+
+        batches = build_length_sorted_batches([0, 1, 2, 3], texts, max_batch_size=2)
+
+        assert batches == [[1, 3], [2, 0]]
+
+    def test_padded_chars_budget_closes_batches_of_long_texts_earlier(self) -> None:
+        """Com orçamento, lotes de textos longos são menores e os de curtos chegam ao máximo."""
+        texts = ["a" * 10, "a" * 10, "a" * 10, "a", "a", "a", "a"]
+
+        batches = build_length_sorted_batches(
+            list(range(7)), texts, max_batch_size=4, max_padded_chars=20
+        )
+
+        assert [len(batch) for batch in batches] == [2, 2, 3]
+
+    def test_each_pending_index_appears_exactly_once(self) -> None:
+        """Nenhum tweet é perdido nem duplicado ao reagrupar."""
+        texts = [str(i) * (i % 7 + 1) for i in range(50)]
+        pending = list(range(0, 50, 2))
+
+        batches = build_length_sorted_batches(pending, texts, max_batch_size=5, max_padded_chars=30)
+
+        assert sorted(index for batch in batches for index in batch) == pending
+        assert all(len(batch) <= 5 for batch in batches)
+
+    def test_empty_pending_gives_no_batches(self) -> None:
+        """Sem pendentes, não há lotes."""
+        assert build_length_sorted_batches([], ["a"], max_batch_size=3) == []
+
+    def test_labeling_with_sorting_keeps_corpus_order_and_labels(self, tmp_path: Path) -> None:
+        """Agrupar por comprimento não muda o resultado nem a ordem do corpus."""
+        corpus = pl.DataFrame(
+            {"id": ["1", "2", "3", "4"], "text_normalized": ["a", "aaaa", "aa", "aaa"]}
+        )
+
+        def _classify(texts: Sequence[str]) -> list[tuple[str, float] | None]:
+            return [("positivo" if len(text) % 2 else "negativo", len(text) / 10) for text in texts]
+
+        sorted_result = run_incremental_labeling(
+            corpus,
+            _classify,
+            source_name="t",
+            checkpoint_path=tmp_path / "a.jsonl",
+            batch_size=2,
+            show_progress=False,
+            sort_by_length=True,
+            max_padded_chars=8,
+        )
+        plain_result = run_incremental_labeling(
+            corpus,
+            _classify,
+            source_name="t",
+            checkpoint_path=tmp_path / "b.jsonl",
+            batch_size=2,
+            show_progress=False,
+        )
+
+        assert sorted_result.equals(plain_result)
+        assert sorted_result["id"].to_list() == ["1", "2", "3", "4"]
 
 
 class TestReleaseGpuMemory:
