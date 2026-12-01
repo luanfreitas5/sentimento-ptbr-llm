@@ -47,6 +47,7 @@ from constants.labels import (
     HUGGINGFACE_SOURCE,
     LABEL_SOURCE_NAMES,
 )
+from data.bronze_catalog import BRONZE_CATALOG_FILE_NAME
 from data.loader import load_labeled_corpus, load_training_example_dataset
 from diagnostics.targets import TARGET_NAMES
 from exceptions.configuration import InvalidConfigurationError
@@ -150,6 +151,15 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help=(
             "Aplica (padrão) ou desliga (--no-portuguese-filter) os filtros de idioma "
             "português da etapa `preprocessing` (metadado `language` e heurística)."
+        ),
+    )
+    parser.add_argument(
+        "--use-bronze-catalog",
+        action="store_true",
+        help=(
+            "Etapa `preprocessing`: processa só os arquivos selecionados em "
+            "`data/silver/bronze_catalog.parquet` (gere com `scripts/rank_bronze_files.py`), "
+            "descartando `tweet_id` repetidos entre arquivos."
         ),
     )
     parser.add_argument(
@@ -505,6 +515,9 @@ def _build_preprocessing_stage_kwargs(
         "paths": paths,
         "max_workers": args.max_workers,
         "apply_portuguese_filter": args.portuguese_filter,
+        "bronze_catalog_path": (
+            paths.data_silver_dir / BRONZE_CATALOG_FILE_NAME if args.use_bronze_catalog else None
+        ),
     }
 
 

@@ -25,12 +25,22 @@ stages:
       - data/silver/tweets_coletados.parquet
       - data/bronze/catalog.json
 
+  rank_bronze:
+    cmd: uv run python scripts/rank_bronze_files.py
+    deps:
+      - scripts/rank_bronze_files.py
+      - src/data/bronze_catalog.py
+      - data/bronze
+    outs:
+      - data/silver/bronze_catalog.parquet
+
   preprocessing:
-    cmd: uv run python src/main.py --stage preprocessing
+    cmd: uv run python src/main.py --stage preprocessing --use-bronze-catalog
     deps:
       - src/pipelines/preprocessing.py
       - src/preprocessing
       - data/silver/tweets_coletados.parquet
+      - data/silver/bronze_catalog.parquet
     outs:
       - data/silver/corpus_normalizado.parquet
 

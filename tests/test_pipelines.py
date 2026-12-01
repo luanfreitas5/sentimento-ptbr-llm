@@ -19,6 +19,12 @@ import pytest
 
 from config.paths import ProjectPaths
 from data.authors import write_author_key_table
+from data.bronze_catalog import (
+    BronzeSelectionCriteria,
+    build_bronze_catalog,
+    rank_bronze_files,
+    write_bronze_catalog,
+)
 from data.loader import read_dataset_file
 from data.writer import write_dataset, write_labeled_corpus
 from exceptions.configuration import InvalidConfigurationError
@@ -183,6 +189,69 @@ class TestRunPreprocessingStage:
 
         normalized_corpus = read_dataset_file(pipeline_paths.normalized_corpus_file)
         assert normalized_corpus.height == 1
+
+    @staticmethod
+    def _build_user_batch(tweet_ids: list[str], user: str) -> pl.DataFrame:
+        n_rows = len(tweet_ids)
+        return pl.DataFrame(
+            {
+                "tweet_id": tweet_ids,
+                "user_id": [user] * n_rows,
+                "text": [f"texto numero {tweet_id} muito bom" for tweet_id in tweet_ids],
+                "created_at": [datetime(2026, 1, 1)] * n_rows,
+                "language": ["pt"] * n_rows,
+                "is_reply": [False] * n_rows,
+                "is_retweet": [False] * n_rows,
+                "like_count": [0] * n_rows,
+                "reply_count": [0] * n_rows,
+                "retweet_count": [0] * n_rows,
+                "quote_count": [0] * n_rows,
+                "source_query": ["teste"] * n_rows,
+                "source_group": ["teste"] * n_rows,
+            }
+        )
+
+    def test_uses_bronze_catalog_selection_and_drops_cross_file_duplicates(
+        self, pipeline_paths: ProjectPaths
+    ) -> None:
+        """Com o catálogo, só os arquivos selecionados entram, sem ``tweet_id`` repetido."""
+        bronze = pipeline_paths.data_bronze_dir
+        write_dataset(
+            self._build_user_batch(["1", "2", "3", "4", "5", "6"], "ua"), bronze / "ua.parquet"
+        )
+        # "ub" (menor escore) repete 1 de 5 ids de "ua" (20% = limite): fica elegível; o
+        # repetido é descartado no carregamento.
+        write_dataset(
+            self._build_user_batch(["6", "7", "8", "9", "10"], "ub"), bronze / "ub.parquet"
+        )
+        write_dataset(self._build_user_batch(["11"], "uc"), bronze / "uc.parquet")
+        criteria = BronzeSelectionCriteria(minimum_usable_rows=2)
+        catalog_path = pipeline_paths.data_silver_dir / "bronze_catalog.parquet"
+        write_bronze_catalog(
+            rank_bronze_files(
+                build_bronze_catalog(bronze, criteria, show_progress=False), criteria
+            ),
+            catalog_path,
+        )
+
+        run_preprocessing_stage(
+            pipeline_paths,
+            show_progress=False,
+            apply_inclusion_filters=False,
+            bronze_catalog_path=catalog_path,
+        )
+
+        normalized_corpus = read_dataset_file(pipeline_paths.normalized_corpus_file)
+        assert normalized_corpus.height == 10  # 11 linhas - 1 duplicada; "uc" (1 linha) excluído
+
+    def test_raises_when_bronze_catalog_is_missing(self, pipeline_paths: ProjectPaths) -> None:
+        """Um catálogo inexistente deve falhar cedo, com erro de arquivo não encontrado."""
+        with pytest.raises(DataNotFoundError):
+            run_preprocessing_stage(
+                pipeline_paths,
+                show_progress=False,
+                bronze_catalog_path=pipeline_paths.data_silver_dir / "nao_existe.parquet",
+            )
 
 
 def _keyword_classifier(texts: Sequence[str]) -> list[tuple[str, float] | None]:

@@ -31,8 +31,17 @@ writer
     Escrita validada e padronizada em ``data/silver``/``data/gold``.
 catalog
     Catálogo dos datasets disponíveis, com hash SHA-256 e tamanho.
+bronze_catalog
+    Perfilamento, ranqueamento e seleção dos arquivos Parquet por usuário de ``data/bronze``.
 """
 
+from data.bronze_catalog import (
+    BronzeSelectionCriteria,
+    build_bronze_catalog,
+    rank_bronze_files,
+    read_selected_bronze_paths,
+    write_bronze_catalog,
+)
 from data.catalog import (
     DatasetCatalogEntry,
     build_dataset_catalog,
@@ -51,7 +60,9 @@ from data.splitter import create_stratified_split
 from data.writer import write_dataset, write_labeled_corpus, write_training_example_dataset
 
 __all__: list[str] = [
+    "BronzeSelectionCriteria",
     "DatasetCatalogEntry",
+    "build_bronze_catalog",
     "build_dataset_catalog",
     "build_dataset_catalog_entry",
     "collect_tweets_by_query",
@@ -60,9 +71,12 @@ __all__: list[str] = [
     "load_labeled_corpus",
     "load_raw_tweet_batch",
     "load_training_example_dataset",
+    "rank_bronze_files",
     "read_dataset_file",
+    "read_selected_bronze_paths",
     "sample_random_subset",
     "sample_stratified_subset",
+    "write_bronze_catalog",
     "write_dataset",
     "write_dataset_catalog",
     "write_labeled_corpus",

@@ -13,7 +13,7 @@ export PYTHONHASHSEED := 42
 	lint typecheck security deadcode complexity docstrings modernize quality \
 	test test-ci install-ci smoke test-all coverage hooks pre-commit update-hooks release docs docs-serve docs-deploy profile clean cache jupyter notebook add remove tree \
 	clean-gold clean-reports clean-outputs clean-notebooks \
-	ingest preprocess label label-hf label-hf-secondary label-hf-extra label-openai compare consensus hypotheses features \
+	ingest preprocess rank-bronze preprocess-selected labellabel-hf label-hf-secondary label-hf-extra label-openai compare consensus hypotheses features \
 	classical deep transformer llm evaluate report all \
 	patterns diagnostics human-sample human-eval reconstruction install-hypothesaes diag-dry-run diag-hypotheses diag-validate diag-compare \
 	mlflow app \
@@ -205,6 +205,12 @@ ingest:  ## [1] Coleta de dados (requer SCRAPE_FUNC=modulo:funcao QUERIES="q1 q2
 
 preprocess:  ## [2] Pré-processa (limpa e normaliza) o corpus bruto
 	$(RUN) --stage preprocessing
+
+rank-bronze:  ## [2a] Perfila e ranqueia os Parquets de data/bronze (gera data/silver/bronze_catalog.parquet)
+	uv run python scripts/rank_bronze_files.py
+
+preprocess-selected:  ## [2b] Pré-processa só os arquivos selecionados pelo catálogo (make rank-bronze antes)
+	$(RUN) --stage preprocessing --use-bronze-catalog
 
 label:  ## [3] Rotula com as três fontes: tweets_data_huggingface (todos) + gold_openai e gold_unb (amostra) (requer: make install-labeling)
 	$(RUN) --stage labeling --label-source all

@@ -8,6 +8,7 @@ arquivo carregado não corresponder ao formato esperado (ver CLAUDE.md,
 """
 
 import logging
+from collections.abc import Sequence
 from pathlib import Path
 
 import polars as pl
@@ -64,7 +65,12 @@ def read_dataset_file(file_path: Path) -> pl.DataFrame:
 
 
 def load_raw_tweet_batch(
-    directory: Path, *, max_workers: int | None = None, show_progress: bool = True
+    directory: Path,
+    *,
+    max_workers: int | None = None,
+    show_progress: bool = True,
+    file_paths: Sequence[Path] | None = None,
+    drop_duplicate_tweet_ids: bool = False,
 ) -> pl.DataFrame:
     """Carrega, concatena e valida o lote de tweets brutos coletados por usuário.
 
@@ -86,6 +92,14 @@ def load_raw_tweet_batch(
         by default None (o executor escolhe automaticamente).
     show_progress : bool, optional
         Se ``True``, exibe uma barra de progresso no console, by default True.
+    file_paths : Sequence[Path] | None, optional
+        Subconjunto explícito de arquivos a carregar (ex.: a seleção de
+        :func:`data.bronze_catalog.read_selected_bronze_paths`), by default None
+        (todos os ``*.parquet`` de ``directory``).
+    drop_duplicate_tweet_ids : bool, optional
+        Se ``True``, mantém só a primeira ocorrência de cada ``tweet_id`` repetido entre
+        arquivos, na ordem de ``file_paths`` (com a seleção do catálogo, o arquivo de melhor
+        escore prevalece). Por padrão ``False``: duplicatas violam o contrato de dados.
 
     Returns
     -------
@@ -110,7 +124,7 @@ def load_raw_tweet_batch(
     --------
     >>> load_raw_tweet_batch(Path("data/bronze"))  # doctest: +SKIP
     """
-    file_paths = sorted(directory.glob("*.parquet"))
+    file_paths = sorted(directory.glob("*.parquet")) if file_paths is None else list(file_paths)
     validate_not_empty_collection(file_paths, collection_name=str(directory))
 
     loading_result = run_parallel_parquet_loading(
@@ -138,6 +152,13 @@ def load_raw_tweet_batch(
             "verifique se algum arquivo não segue o formato de tweet bruto por usuário",
             context={"directory": str(directory)},
         ) from exception
+    if drop_duplicate_tweet_ids:
+        n_before = raw_batch.height
+        raw_batch = raw_batch.unique(subset=TWEET_ID_COLUMN, keep="first", maintain_order=True)
+        logger.info(
+            "%d linha(s) com tweet_id repetido entre arquivos descartada(s).",
+            n_before - raw_batch.height,
+        )
     validated_batch = validate_raw_tweet_dataset(raw_batch).rename({TWEET_ID_COLUMN: ID_COLUMN})
 
     logger.info(

@@ -55,6 +55,19 @@ class TestBuildPreprocessingStageKwargs:
         kwargs = _build_kwargs(_build_preprocessing_stage_kwargs, ["--stage", "preprocessing"])
         assert kwargs["apply_portuguese_filter"] is True
 
+    def test_bronze_catalog_disabled_by_default(self) -> None:
+        """Sem ``--use-bronze-catalog``, todo o ``data/bronze`` é processado."""
+        kwargs = _build_kwargs(_build_preprocessing_stage_kwargs, ["--stage", "preprocessing"])
+        assert kwargs["bronze_catalog_path"] is None
+
+    def test_use_bronze_catalog_flag_points_to_silver_catalog(self) -> None:
+        """``--use-bronze-catalog`` aponta para o catálogo em ``data/silver``."""
+        kwargs = _build_kwargs(
+            _build_preprocessing_stage_kwargs, ["--stage", "preprocessing", "--use-bronze-catalog"]
+        )
+        assert kwargs["bronze_catalog_path"].name == "bronze_catalog.parquet"
+        assert kwargs["bronze_catalog_path"].parent.name == "silver"
+
     def test_no_portuguese_filter_flag_disables_filter(self) -> None:
         """``--no-portuguese-filter`` deve desligar o filtro de idioma."""
         kwargs = _build_kwargs(
