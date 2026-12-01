@@ -46,11 +46,26 @@ def run_parallel_parquet_loading(
     --------
     >>> run_parallel_parquet_loading([Path("data/bronze/usuario1.parquet")])  # doctest: +SKIP
     """
-    return execute_parallel_tasks(
-        read_parquet,
-        file_paths,
+    ordered_paths = list(file_paths)
+    result = execute_parallel_tasks(
+        _read_parquet_with_path,
+        ordered_paths,
         executor_class=ThreadPoolExecutor,
         max_workers=max_workers,
         task_description="Leitura paralela de lote Parquet",
         show_progress=show_progress,
     )
+    # ``as_completed`` devolve na ordem de conclusão (não determinística);
+    # restaura a ordem de entrada para que a deduplicação "mantém o primeiro" seja estável.
+    position = {path: index for index, path in enumerate(ordered_paths)}
+    tagged_successes = sorted(result.successes, key=lambda pair: position[pair[0]])
+    return ParallelExecutionResult(
+        successes=[frame for _, frame in tagged_successes],
+        failures=result.failures,
+        elapsed_seconds=result.elapsed_seconds,
+    )
+
+
+def _read_parquet_with_path(path: Path) -> tuple[Path, pl.DataFrame]:
+    """Lê um Parquet devolvendo também o caminho, para restaurar a ordem de entrada."""
+    return path, read_parquet(path)
