@@ -72,6 +72,19 @@ def _validate_inputs(
         )
 
 
+def _build_labels_frame(
+    ids: Sequence[str], labeled: dict[str, LabelPrediction], *, id_column: str
+) -> pl.DataFrame:
+    """Monta o DataFrame final (``id``, rótulo, confiança) na ordem do corpus."""
+    return pl.DataFrame(
+        {
+            id_column: list(ids),
+            "sentiment_label": [labeled[tweet_id][0] for tweet_id in ids],
+            "confidence_score": [round(labeled[tweet_id][1], 4) for tweet_id in ids],
+        }
+    )
+
+
 def _store_batch_predictions(
     predictions: Sequence[LabelPrediction | None],
     batch_ids: Sequence[str],
@@ -104,6 +117,38 @@ def _store_batch_predictions(
     }
     append_labeling_checkpoint(checkpoint_path, batch_results)
     return batch_results
+
+
+def _is_batch_full(
+    batch_length: int,
+    batch_max_text_length: int,
+    max_batch_size: int,
+    max_padded_chars: int | None,
+) -> bool:
+    """Indica se o lote atual deve fechar antes de receber mais um texto."""
+    if batch_length >= max_batch_size:
+        return True
+    if max_padded_chars is None:
+        return False
+    return (batch_length + 1) * batch_max_text_length > max_padded_chars
+
+
+def _split_pending_into_batches(
+    pending: Sequence[int],
+    texts: Sequence[str],
+    *,
+    batch_size: int,
+    sort_by_length: bool,
+    max_padded_chars: int | None,
+) -> list[list[int]]:
+    """Divide os índices pendentes em lotes (por comprimento ou em ordem sequencial)."""
+    if sort_by_length:
+        return build_length_sorted_batches(
+            pending, texts, max_batch_size=batch_size, max_padded_chars=max_padded_chars
+        )
+    return [
+        list(pending[start : start + batch_size]) for start in range(0, len(pending), batch_size)
+    ]
 
 
 def build_length_sorted_batches(
@@ -157,12 +202,9 @@ def build_length_sorted_batches(
     for index in ordered:
         if not current:
             current_max_length = len(texts[index])  # o primeiro é o mais longo do lote
-        over_count = len(current) >= max_batch_size
-        over_budget = (
-            max_padded_chars is not None
-            and (len(current) + 1) * current_max_length > max_padded_chars
-        )
-        if current and (over_count or over_budget):
+        if current and _is_batch_full(
+            len(current), current_max_length, max_batch_size, max_padded_chars
+        ):
             batches.append(current)
             current = []
             current_max_length = len(texts[index])
@@ -198,15 +240,13 @@ def _label_pending_batches(
     int
         Quantidade de tweets que continuam sem rótulo válido.
     """
-    if sort_by_length:
-        batches = build_length_sorted_batches(
-            pending, texts, max_batch_size=batch_size, max_padded_chars=max_padded_chars
-        )
-    else:
-        batches = [
-            list(pending[start : start + batch_size])
-            for start in range(0, len(pending), batch_size)
-        ]
+    batches = _split_pending_into_batches(
+        pending,
+        texts,
+        batch_size=batch_size,
+        sort_by_length=sort_by_length,
+        max_padded_chars=max_padded_chars,
+    )
     n_failed = 0
     with (
         _build_progress(disable=not show_progress or not pending) as progress,
@@ -349,10 +389,4 @@ def run_incremental_labeling(
         raise IncompleteLabelingError(source_name, n_failed, str(checkpoint_path))
 
     logger.info("Rotulagem '%s' concluída: %d tweet(s).", source_name, len(ids))
-    return pl.DataFrame(
-        {
-            id_column: ids,
-            "sentiment_label": [labeled[tweet_id][0] for tweet_id in ids],
-            "confidence_score": [round(labeled[tweet_id][1], 4) for tweet_id in ids],
-        }
-    )
+    return _build_labels_frame(ids, labeled, id_column=id_column)
