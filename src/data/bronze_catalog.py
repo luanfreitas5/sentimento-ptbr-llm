@@ -15,6 +15,7 @@ import logging
 import math
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Any, cast
 
 import polars as pl
 from polars.exceptions import PolarsError
@@ -124,14 +125,19 @@ class BronzeSelectionCriteria:
                 raise ValueError(f"{name} deve ser >= 1 quando informado")
 
 
+def _mean_or_zero(series: pl.Series) -> float:
+    """Média da série como ``float``; 0.0 quando não há valores."""
+    return float(cast("float | None", series.mean()) or 0.0)
+
+
 def _build_file_key(file_path: Path) -> str:
     """Pseudonimiza o nome do arquivo (screen name) em uma chave curta e estável."""
     return calculate_text_hash(file_path.stem)[:_FILE_KEY_LENGTH]
 
 
-def _build_failed_profile(file_path: Path, *, read_ok: bool) -> dict[str, object]:
+def _build_failed_profile(file_path: Path, *, read_ok: bool) -> dict[str, Any]:
     """Cria a linha de perfil de um arquivo ilegível ou com schema incompatível."""
-    profile: dict[str, object] = dict.fromkeys(CATALOG_SCHEMA)
+    profile: dict[str, Any] = dict.fromkeys(CATALOG_SCHEMA)
     profile.update(
         file_key=_build_file_key(file_path),
         path=str(file_path),
@@ -191,15 +197,11 @@ def profile_bronze_file(file_path: Path, criteria: BronzeSelectionCriteria) -> d
         n_usable_rows=n_usable,
         usable_ratio=n_usable / n_rows if n_rows else 0.0,
         language_ratio=(
-            float((frame[LANGUAGE_COLUMN] == criteria.required_language).mean() or 0.0)
-            if n_rows
-            else 0.0
+            _mean_or_zero(frame[LANGUAGE_COLUMN] == criteria.required_language) if n_rows else 0.0
         ),
-        retweet_ratio=float(frame[IS_RETWEET_COLUMN].cast(pl.Float64).mean() or 0.0)
-        if n_rows
-        else 0.0,
+        retweet_ratio=_mean_or_zero(frame[IS_RETWEET_COLUMN].cast(pl.Float64)) if n_rows else 0.0,
         unique_text_ratio=usable_texts.n_unique() / n_usable if n_usable else 0.0,
-        mean_text_chars=float(usable_texts.str.len_chars().mean() or 0.0) if n_usable else 0.0,
+        mean_text_chars=_mean_or_zero(usable_texts.str.len_chars()) if n_usable else 0.0,
         n_users=frame[_USER_ID_COLUMN].n_unique(),
         created_at_min=frame[_CREATED_AT_COLUMN].min(),
         created_at_max=frame[_CREATED_AT_COLUMN].max(),
@@ -357,7 +359,8 @@ def rank_bronze_files(
     >>> rank_bronze_files(catalog).filter(pl.col("selected")).height  # doctest: +SKIP
     """
     criteria = criteria or BronzeSelectionCriteria()
-    volume_norm = math.log1p(catalog["n_usable_rows"].max() or 0) or 1.0
+    max_usable = cast("int | None", catalog["n_usable_rows"].max())
+    volume_norm = math.log1p(max_usable or 0) or 1.0
     scored = catalog.with_columns(
         _compute_exclusion_reason(criteria).alias("exclusion_reason"),
         (

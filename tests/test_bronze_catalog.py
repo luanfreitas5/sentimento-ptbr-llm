@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 import polars as pl
 import pytest
@@ -154,6 +155,6 @@ def test_catalog_requires_parquet_files(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     "kwargs", [{"volume_weight": 1.5}, {"top_k": 0}, {"minimum_usable_ratio": -1.0}]
 )
-def test_criteria_validate_bounds(kwargs: dict[str, float]) -> None:
+def test_criteria_validate_bounds(kwargs: dict[str, Any]) -> None:
     with pytest.raises(ValueError):
         BronzeSelectionCriteria(**kwargs)
