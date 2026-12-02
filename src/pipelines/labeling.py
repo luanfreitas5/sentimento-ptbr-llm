@@ -101,6 +101,9 @@ class LabelingSource:
     max_padded_chars : int | None, optional
         Orçamento de caracteres por lote após o preenchimento (com ``sort_by_length``,
         ``batch_size`` vira o máximo de tweets por lote), by default None.
+    deduplicate_texts : bool, optional
+        Classifica cada texto idêntico uma só vez e replica o rótulo aos duplicados (só para
+        classificadores determinísticos, como o encoder do Hugging Face), by default False.
     """
 
     name: str
@@ -116,6 +119,7 @@ class LabelingSource:
     reasoning_effort: str | None = None
     sort_by_length: bool = False
     max_padded_chars: int | None = None
+    deduplicate_texts: bool = False
 
 
 def resolve_labeled_source_path(paths: ProjectPaths, source_name: str) -> Path:
@@ -288,6 +292,7 @@ def label_source(
             show_progress=show_progress,
             sort_by_length=source.sort_by_length,
             max_padded_chars=source.max_padded_chars,
+            deduplicate_texts=source.deduplicate_texts,
         )
 
     labeled_source = validate_labeled_source(

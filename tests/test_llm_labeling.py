@@ -951,3 +951,23 @@ class TestLabeledSourceSchema:
         """O contrato é estrito: colunas extras (ex.: modelo) ficam nos metadados, não na base."""
         with pytest.raises(DataValidationError):
             validate_labeled_source(self._valid().with_columns(pl.lit("m").alias("model")))
+
+
+class TestCpuInferenceOptions:
+    """Testes de ``num_threads`` e ``quantize_int8`` do rotulador do Hugging Face."""
+
+    def test_resolve_num_threads(self) -> None:
+        assert huggingface._resolve_num_threads(None) is None
+        assert huggingface._resolve_num_threads(3) == 3
+        auto = huggingface._resolve_num_threads("auto")
+        assert auto is not None and auto >= 1
+
+    @pytest.mark.parametrize("invalid", [0, -1, "muitas", True])
+    def test_resolve_num_threads_rejects_invalid(self, invalid: object) -> None:
+        with pytest.raises(ModelError, match="num_threads"):
+            huggingface._resolve_num_threads(invalid)  # type: ignore[arg-type]
+
+    def test_quantize_int8_requires_cpu_float32(self) -> None:
+        pytest.importorskip("transformers")
+        with pytest.raises(ModelError, match="quantize_int8"):
+            huggingface.load_huggingface_model(device="cpu", dtype="bfloat16", quantize_int8=True)

@@ -242,3 +242,60 @@ class TestParallelBatches:
                 n_parallel_batches=0,
                 show_progress=False,
             )
+
+
+class TestDeduplicateTexts:
+    """Testes de ``deduplicate_texts`` em :func:`labeling.incremental.run_incremental_labeling`."""
+
+    @staticmethod
+    def _corpus() -> pl.DataFrame:
+        return pl.DataFrame(
+            {
+                "id": ["1", "2", "3", "4", "5"],
+                "text_normalized": ["bom", "ruim", "bom", "bom", "ruim"],
+            }
+        )
+
+    def test_classifies_each_unique_text_once_and_replicates(self, tmp_path: Any) -> None:
+        seen: list[str] = []
+
+        def classify(texts: Any) -> list[tuple[str, float]]:
+            seen.extend(texts)
+            return [("positivo", 0.9) if text == "bom" else ("negativo", 0.8) for text in texts]
+
+        result = run_incremental_labeling(
+            self._corpus(),
+            classify,
+            source_name="t",
+            checkpoint_path=tmp_path / "ckpt.jsonl",
+            batch_size=10,
+            show_progress=False,
+            deduplicate_texts=True,
+        )
+        assert sorted(seen) == ["bom", "ruim"]
+        assert result["id"].to_list() == ["1", "2", "3", "4", "5"]
+        assert result["sentiment_label"].to_list() == [
+            "positivo",
+            "negativo",
+            "positivo",
+            "positivo",
+            "negativo",
+        ]
+
+    def test_matches_result_without_deduplication(self, tmp_path: Any) -> None:
+        def classify(texts: Any) -> list[tuple[str, float]]:
+            return [("positivo", 0.9) if text == "bom" else ("negativo", 0.8) for text in texts]
+
+        results = [
+            run_incremental_labeling(
+                self._corpus(),
+                classify,
+                source_name="t",
+                checkpoint_path=tmp_path / f"ckpt_{flag}.jsonl",
+                batch_size=2,
+                show_progress=False,
+                deduplicate_texts=flag,
+            )
+            for flag in (False, True)
+        ]
+        assert results[0].equals(results[1])

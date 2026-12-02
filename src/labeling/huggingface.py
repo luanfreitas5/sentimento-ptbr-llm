@@ -23,11 +23,15 @@ Decisões de execução:
 * a tokenização (CPU) de um lote pode sobrepor-se à inferência (GPU) de outro: dois
   *locks* serializam o uso do tokenizador (que não é seguro entre threads) e da GPU,
   e o orquestrador roda dois lotes em paralelo (``parallel_batches``);
+* em CPU, a quantização dinâmica int8 das camadas lineares (``quantize_int8``) acelera a
+  inferência (~2-3x) com perda mínima de concordância; as threads do PyTorch são fixadas
+  em ``num_threads`` (padrão: núcleos físicos);
 * ``transformers``/``torch`` são dependências pesadas: o import ocorre de
   forma tardia, dentro de :func:`load_huggingface_model`.
 """
 
 import logging
+import os
 import threading
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
@@ -137,6 +141,54 @@ def _resolve_dtype(dtype: str, device: str, torch_module: Any) -> Any:
     return torch_module.bfloat16 if torch_module.cuda.is_bf16_supported() else torch_module.float16
 
 
+def _resolve_num_threads(num_threads: int | str | None) -> int | None:
+    """Resolve o número de threads de CPU do PyTorch.
+
+    Parameters
+    ----------
+    num_threads : int | str | None
+        Inteiro positivo; ``"auto"`` usa os núcleos físicos (``psutil``, se instalado, ou
+        metade dos lógicos); ``None`` mantém o padrão do PyTorch.
+
+    Returns
+    -------
+    int | None
+        Número de threads ou ``None`` para não alterar.
+
+    Raises
+    ------
+    ModelError
+        Se ``num_threads`` não for ``None``, ``"auto"`` ou um inteiro positivo.
+
+    Examples
+    --------
+    >>> _resolve_num_threads(4)
+    4
+    >>> _resolve_num_threads(None) is None
+    True
+    """
+    if num_threads is None:
+        return None
+    if num_threads == "auto":
+        try:
+            import psutil  # type: ignore[reportMissingModuleSource]
+
+            physical = psutil.cpu_count(logical=False)
+        except ImportError:
+            physical = None
+        return physical or max(1, (os.cpu_count() or 2) // 2)
+    if isinstance(num_threads, int) and not isinstance(num_threads, bool) and num_threads > 0:
+        return num_threads
+    raise ModelError(f"num_threads inválido '{num_threads}'; use 'auto' ou um inteiro positivo")
+
+
+def _quantize_model_int8(model: Any, torch_module: Any) -> Any:
+    """Aplica quantização dinâmica int8 às camadas lineares (somente CPU, pesos em float32)."""
+    return torch_module.ao.quantization.quantize_dynamic(
+        model, {torch_module.nn.Linear}, dtype=torch_module.qint8
+    )
+
+
 def _map_model_labels(id2label: dict[int, str], model_name: str) -> list[str]:
     """Traduz ``model.config.id2label`` para as classes do projeto, na ordem dos índices.
 
@@ -188,6 +240,8 @@ def load_huggingface_model(
     dtype: str = "auto",
     token: str | None = None,
     revision: str = "main",
+    quantize_int8: bool = False,
+    num_threads: int | str | None = None,
 ) -> HuggingFaceModel:
     """Carrega um classificador de sentimento do Hugging Face Hub para rotulagem.
 
@@ -206,6 +260,13 @@ def load_huggingface_model(
     revision : str, optional
         Branch, tag ou SHA do commit do modelo no Hub; fixe um SHA para garantir
         reprodutibilidade (o ``main`` pode mudar), by default "main".
+    quantize_int8 : bool, optional
+        Quantização dinâmica int8 das camadas lineares: só em CPU e com pesos em
+        ``float32``; muda levemente as probabilidades (valide a concordância com o fp32),
+        by default False.
+    num_threads : int | str | None, optional
+        Threads de CPU do PyTorch: inteiro, ``"auto"`` (núcleos físicos) ou ``None`` (padrão
+        do PyTorch), by default None.
 
     Returns
     -------
@@ -215,8 +276,9 @@ def load_huggingface_model(
     Raises
     ------
     ModelError
-        Se ``transformers``/``torch`` não estiverem instalados, ``dtype`` for inválido,
-        o download falhar ou as classes do modelo não forem negativo/neutro/positivo.
+        Se ``transformers``/``torch`` não estiverem instalados, ``dtype``/``num_threads`` forem
+        inválidos, ``quantize_int8`` for pedido fora da CPU ou sem ``float32``, o download
+        falhar ou as classes do modelo não forem negativo/neutro/positivo.
 
     Examples
     --------
@@ -236,6 +298,15 @@ def load_huggingface_model(
 
     resolved_device = _resolve_device(device, torch)
     resolved_dtype = _resolve_dtype(dtype, resolved_device, torch)
+    if quantize_int8 and (resolved_device != "cpu" or resolved_dtype != torch.float32):
+        raise ModelError(
+            "quantize_int8 exige device='cpu' e dtype float32 "
+            f"(recebido: dispositivo={resolved_device}, dtype={resolved_dtype})"
+        )
+    resolved_threads = _resolve_num_threads(num_threads)
+    if resolved_threads is not None and resolved_device == "cpu":
+        torch.set_num_threads(resolved_threads)
+        logger.info("Threads de CPU do PyTorch: %d.", resolved_threads)
     logger.info(
         "Carregando o modelo '%s' (dispositivo=%s, dtype=%s)...",
         model_name,
@@ -254,6 +325,9 @@ def load_huggingface_model(
     class_labels = _map_model_labels(dict(model.config.id2label), model_name)
     model.to(resolved_device)
     model.eval()
+    if quantize_int8:
+        model = _quantize_model_int8(model, torch)
+        logger.info("Quantização dinâmica int8 aplicada às camadas lineares.")
     return HuggingFaceModel(
         model=model,
         tokenizer=tokenizer,
@@ -319,7 +393,7 @@ def _predict_probabilities(
                 max_length=max_input_tokens,
             )
         with hf_model.gpu_lock:
-            inputs = encoded.to(hf_model.model.device)
+            inputs = encoded.to(hf_model.device)
             with torch.inference_mode():
                 logits = hf_model.model(**inputs).logits
             return torch.softmax(logits.float(), dim=-1).cpu().tolist()
@@ -399,12 +473,14 @@ def open_huggingface_classifier(
     token: str | None = None,
     revision: str = "main",
     max_input_tokens: int = 128,
+    quantize_int8: bool = False,
+    num_threads: int | str | None = None,
 ) -> Iterator[BatchClassifier]:
     """Carrega o modelo, entrega o classificador e, ao sair, descarrega o modelo (limpa a GPU).
 
     Parameters
     ----------
-    model_name, device, dtype, token, revision
+    model_name, device, dtype, token, revision, quantize_int8, num_threads
         Ver :func:`load_huggingface_model`.
     max_input_tokens
         Ver :func:`create_huggingface_batch_classifier`.
@@ -420,7 +496,13 @@ def open_huggingface_classifier(
     ...     classify(["adorei"])
     """
     hf_model = load_huggingface_model(
-        model_name, device=device, dtype=dtype, token=token, revision=revision
+        model_name,
+        device=device,
+        dtype=dtype,
+        token=token,
+        revision=revision,
+        quantize_int8=quantize_int8,
+        num_threads=num_threads,
     )
     try:
         yield create_huggingface_batch_classifier(hf_model, max_input_tokens=max_input_tokens)

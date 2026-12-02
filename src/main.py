@@ -583,10 +583,15 @@ def _build_huggingface_source(
     )
     gold_config = labeling_config["gold_sets"]
     is_primary = source_name == HUGGINGFACE_SOURCE
+    quantize_int8 = bool(resolved_config.get("quantize_int8", False))
     sample_only = bool(resolved_config.get("gold_sample_only", not is_primary)) and not is_primary
     return LabelingSource(
         name=source_name,
-        model_name=f"{resolved_config['model']}@{resolved_config['revision']}",
+        # a quantização muda as probabilidades: entra no nome (e, portanto, no checkpoint)
+        model_name=(
+            f"{resolved_config['model']}@{resolved_config['revision']}"
+            f"{'+int8dyn' if quantize_int8 else ''}"
+        ),
         # classificador encoder ajustado: não usa prompt nem amostragem (determinístico)
         prompt_name="nenhum",
         prompt_template="",
@@ -600,8 +605,11 @@ def _build_huggingface_source(
             token=settings.huggingface_token,
             revision=resolved_config["revision"],
             max_input_tokens=resolved_config["max_input_tokens"],
+            quantize_int8=quantize_int8,
+            num_threads=resolved_config.get("num_threads"),
         ),
         n_parallel_batches=resolved_config.get("parallel_batches", 2),
+        deduplicate_texts=True,
         sample_size=gold_config["sample_size"] if sample_only else None,
         sample_seed=gold_config["random_state"],
         sort_by_length=True,

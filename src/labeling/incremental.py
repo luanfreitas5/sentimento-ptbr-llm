@@ -214,6 +214,51 @@ def build_length_sorted_batches(
     return batches
 
 
+def _group_duplicate_texts(
+    pending: Sequence[int], texts: Sequence[str]
+) -> tuple[list[int], dict[int, list[int]]]:
+    """Agrupa os índices pendentes de texto idêntico em um representante (o primeiro).
+
+    Returns
+    -------
+    tuple[list[int], dict[int, list[int]]]
+        Representantes (um por texto único, na ordem de ``pending``) e, só para os textos
+        repetidos, o mapa ``representante -> todos os índices do grupo`` (inclui ele mesmo).
+
+    Examples
+    --------
+    >>> _group_duplicate_texts([0, 1, 2], ["a", "b", "a"])
+    ([0, 1], {0: [0, 2]})
+    """
+    groups = (
+        pl.DataFrame({"index": list(pending), "text": [texts[index] for index in pending]})
+        .group_by("text", maintain_order=True)
+        .agg(pl.col("index"))
+    )
+    representatives: list[int] = []
+    duplicates: dict[int, list[int]] = {}
+    for members in groups["index"].to_list():
+        representatives.append(members[0])
+        if len(members) > 1:
+            duplicates[members[0]] = members
+    return representatives, duplicates
+
+
+def _expand_duplicates(
+    batch: Sequence[int],
+    predictions: Sequence[LabelPrediction | None],
+    duplicates: dict[int, list[int]],
+) -> tuple[list[int], list[LabelPrediction | None]]:
+    """Replica a predição de cada representante aos índices de texto idêntico."""
+    expanded_batch: list[int] = []
+    expanded_predictions: list[LabelPrediction | None] = []
+    for index, prediction in zip(batch, predictions, strict=False):
+        members = duplicates.get(index, [index])
+        expanded_batch.extend(members)
+        expanded_predictions.extend([prediction] * len(members))
+    return expanded_batch, expanded_predictions
+
+
 def _label_pending_batches(
     pending: Sequence[int],
     ids: Sequence[str],
@@ -228,6 +273,7 @@ def _label_pending_batches(
     show_progress: bool,
     sort_by_length: bool = False,
     max_padded_chars: int | None = None,
+    deduplicate_texts: bool = False,
 ) -> int:
     """Classifica, em lotes, os tweets pendentes, atualizando ``labeled`` e o checkpoint.
 
@@ -240,8 +286,17 @@ def _label_pending_batches(
     int
         Quantidade de tweets que continuam sem rótulo válido.
     """
+    to_classify, duplicates = (
+        _group_duplicate_texts(pending, texts) if deduplicate_texts else (pending, {})
+    )
+    if duplicates:
+        logger.info(
+            "Deduplicação: %d texto(s) único(s) para %d tweet(s) pendente(s).",
+            len(to_classify),
+            len(pending),
+        )
     batches = _split_pending_into_batches(
-        pending,
+        to_classify,
         texts,
         batch_size=batch_size,
         sort_by_length=sort_by_length,
@@ -260,8 +315,11 @@ def _label_pending_batches(
         try:
             for future in concurrent.futures.as_completed(futures):
                 batch = futures[future]
+                predictions = future.result()
+                if duplicates:
+                    batch, predictions = _expand_duplicates(batch, predictions, duplicates)
                 batch_results = _store_batch_predictions(
-                    future.result(), [ids[index] for index in batch], checkpoint_path
+                    predictions, [ids[index] for index in batch], checkpoint_path
                 )
                 labeled.update(batch_results)
                 n_failed += len(batch) - len(batch_results)
@@ -285,6 +343,7 @@ def run_incremental_labeling(
     show_progress: bool = True,
     sort_by_length: bool = False,
     max_padded_chars: int | None = None,
+    deduplicate_texts: bool = False,
 ) -> pl.DataFrame:
     """Rotula todos os tweets do corpus, retomando de onde parou.
 
@@ -320,6 +379,10 @@ def run_incremental_labeling(
     max_padded_chars : int | None, optional
         Orçamento de caracteres por lote após o preenchimento, usado só com ``sort_by_length``
         (``batch_size`` passa a ser o máximo de tweets por lote), by default None.
+    deduplicate_texts : bool, optional
+        Se ``True``, classifica cada texto idêntico uma só vez e replica o rótulo e a confiança
+        aos duplicados. Use só com classificadores determinísticos (o encoder do Hugging Face);
+        com LLMs gerativos a replicação esconderia a variação entre chamadas, by default False.
 
     Returns
     -------
@@ -378,6 +441,7 @@ def run_incremental_labeling(
         show_progress=show_progress,
         sort_by_length=sort_by_length,
         max_padded_chars=max_padded_chars,
+        deduplicate_texts=deduplicate_texts,
     )
 
     if n_failed:
