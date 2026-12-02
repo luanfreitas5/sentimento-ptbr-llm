@@ -394,6 +394,34 @@ class TestRunLabelingStage:
         assert openai_ids == unb_ids
         assert set(openai_ids) <= set(ids)
 
+    def test_skips_downstream_corpus_when_huggingface_base_has_no_matching_labels(
+        self, pipeline_paths: ProjectPaths
+    ) -> None:
+        """Base do HF sem ids do corpus não derruba a etapa: o corpus rotulado não é gerado."""
+        _write_normalized_corpus(pipeline_paths)
+        write_dataset(
+            pl.DataFrame(
+                {
+                    "id": ["999"],
+                    "text": ["x"],
+                    "text_normalized": ["x"],
+                    "sentiment_label": ["positivo"],
+                    "confidence_score": [0.9],
+                }
+            ),
+            pipeline_paths.huggingface_labeled_file,
+        )
+
+        written = run_labeling_stage(
+            pipeline_paths,
+            [_build_source("gold_unb")],
+            select_for_human_validation=False,
+            show_progress=False,
+        )
+
+        assert "labeled_corpus" not in written
+        assert not pipeline_paths.labeled_corpus_file.exists()
+
     def test_builds_downstream_corpus_from_the_huggingface_base(
         self, pipeline_paths: ProjectPaths
     ) -> None:

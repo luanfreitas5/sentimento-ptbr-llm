@@ -325,7 +325,8 @@ def build_labeled_corpus(
     Returns
     -------
     pl.DataFrame | None
-        Corpus rotulado, ou ``None`` se a base do Hugging Face ainda não existir.
+        Corpus rotulado, ou ``None`` se a base do Hugging Face não existir ou não tiver
+        nenhum tweet com rótulo definido entre os do corpus normalizado.
 
     Examples
     --------
@@ -351,13 +352,28 @@ def build_labeled_corpus(
         pl.col("confidence_score").alias(f"confidence_score_{HUGGINGFACE_SOURCE}"),
     )
     defined_corpus = labeled_corpus.filter(pl.col("sentiment_label").is_not_null())
+    n_matched = source_labels.join(
+        normalized_corpus.select(pl.col("id").cast(pl.String)), on="id", how="inner"
+    ).height
     n_undefined = labeled_corpus.height - defined_corpus.height
     if n_undefined:
         logger.warning(
-            "%d tweet(s) com sentimento indefinido na base '%s' ficaram fora do corpus rotulado.",
+            "%d tweet(s) ficaram fora do corpus rotulado: sem rótulo definido na base '%s' "
+            "(%d de %d linhas da base casam com o corpus normalizado por 'id').",
             n_undefined,
             HUGGINGFACE_SOURCE,
+            n_matched,
+            source_labels.height,
         )
+    if defined_corpus.is_empty():
+        logger.warning(
+            "Nenhum tweet com rótulo definido na base '%s' (%s): o corpus rotulado das etapas "
+            "seguintes não foi gerado. Rode `make label-hf` (ou apague a base se estiver "
+            "desatualizada) e execute a etapa de novo.",
+            HUGGINGFACE_SOURCE,
+            source_path,
+        )
+        return None
     return defined_corpus
 
 
@@ -496,8 +512,8 @@ def run_labeling_stage(
     labeled_corpus = build_labeled_corpus(normalized_corpus, paths)
     if labeled_corpus is None:
         logger.warning(
-            "Base '%s' ainda não existe: o corpus rotulado das etapas seguintes não foi gerado. "
-            "Rotule essa fonte para gerá-la.",
+            "Corpus rotulado das etapas seguintes não gerado: base '%s' ausente ou sem rótulos "
+            "definidos. Rotule essa fonte (`make label-hf`) para gerá-lo.",
             HUGGINGFACE_SOURCE,
         )
         return written
