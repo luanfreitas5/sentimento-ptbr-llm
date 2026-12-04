@@ -1,6 +1,9 @@
 # --- Configuração ----------------------------------------------------------
 PYTHON := python
 RUN := uv run python src/main.py    # 'src' vira raiz do path ao rodar o script
+# SAMPLE=all rotula o corpus inteiro; SAMPLE=<N> rotula uma amostra de N tweets (vale para
+# label-hf-secondary, label-hf-extra, label-gold-openai e label-gold-unb; vazio = labeling.yaml).
+LABEL_SAMPLE_ARG := $(if $(SAMPLE),--label-sample-size $(SAMPLE),)
 
 # PYTHONHASHSEED precisa ser exportado ANTES do interpretador iniciar: definido
 # dentro do processo, não afeta a ordem de iteração de conjuntos já criada.
@@ -218,17 +221,17 @@ label:  ## [3] Rotula com as três fontes: tweets_data_huggingface (todos) + gol
 label-hf:  ## [3] Rotula TODOS os tweets com o modelo do Hugging Face (base tweets_data_huggingface; retoma do checkpoint)
 	$(RUN) --stage labeling --label-source huggingface
 
-label-hf-secondary:  ## [3] Rotula todo o corpus com o 2º modelo do Hugging Face (pysentimiento; retoma do checkpoint)
-	$(RUN) --stage labeling --label-source huggingface_secondary
+label-hf-secondary:  ## [3] Rotula a amostra do labeling.yaml ou SAMPLE=all|N com o 2º modelo do Hugging Face (pysentimiento; retoma do checkpoint)
+	$(RUN) --stage labeling --label-source huggingface_secondary $(LABEL_SAMPLE_ARG)
 
-label-hf-extra:  ## [3] Rotula todo o corpus com os modelos adicionais do Hugging Face (labeling.yaml -> huggingface_extra; retoma do checkpoint)
-	$(RUN) --stage labeling --label-source huggingface_extra
+label-hf-extra:  ## [3] Rotula a amostra do labeling.yaml ou SAMPLE=all|N com os modelos adicionais do Hugging Face (labeling.yaml -> huggingface_extra; retoma do checkpoint)
+	$(RUN) --stage labeling --label-source huggingface_extra $(LABEL_SAMPLE_ARG)
 
 label-gold-openai:  ## [3] Gold set da amostra via API com gpt-6-luna, effort low (requer OPENAI_BASE_URL/OPENAI_KEY no .env; retoma do checkpoint)
-	$(RUN) --stage labeling --label-source gold_openai
+	$(RUN) --stage labeling --label-source gold_openai $(LABEL_SAMPLE_ARG)
 
 label-gold-unb:  ## [3] Gold set da amostra via API com UnB-Llama-3.3-70B-Instruct (requer OPENAI_BASE_URL/OPENAI_KEY no .env; retoma do checkpoint)
-	$(RUN) --stage labeling --label-source gold_unb
+	$(RUN) --stage labeling --label-source gold_unb $(LABEL_SAMPLE_ARG)
 
 consensus:  ## [4] Consenso entre os modelos do Hugging Face e os gold sets (votos, Kappa de Fleiss, tweets em disputa)
 	$(RUN) --stage label_consensus

@@ -162,6 +162,27 @@ class TestBuildLabelingStageKwargs:
             assert sources[gold_name].sample_size == 2000
         assert sources["gold_openai"].sample_seed == sources["gold_unb"].sample_seed
 
+    @pytest.mark.parametrize(("value", "expected"), [("all", None), ("123", 123)])
+    def test_label_sample_size_overrides_secondary_extra_and_gold_but_not_primary(
+        self, value: str, expected: int | None
+    ) -> None:
+        """``--label-sample-size`` (all|N) vale para as fontes não primárias."""
+        sources = _build_kwargs(
+            _build_labeling_stage_kwargs, ["--stage", "labeling", "--label-sample-size", value]
+        )["sources"]
+
+        for source in sources:
+            if source.name == "huggingface":
+                assert source.sample_size is None
+            else:
+                assert source.sample_size == expected, source.name
+
+    @pytest.mark.parametrize("value", ["0", "-3", "abc"])
+    def test_label_sample_size_rejects_invalid_values(self, value: str) -> None:
+        """Valores que não sejam ``all`` ou inteiro positivo são recusados."""
+        with pytest.raises(SystemExit):
+            parse_arguments(["--stage", "labeling", "--label-sample-size", value])
+
     def test_does_not_load_the_huggingface_model_while_building(self) -> None:
         """Montar a fonte não carrega o modelo: isso só ocorre ao abrir o classificador."""
         kwargs = _build_kwargs(

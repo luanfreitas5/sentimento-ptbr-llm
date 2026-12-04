@@ -73,6 +73,7 @@ logger = logging.getLogger(__name__)
 _ALL_STAGES_OPTION = "all"
 _STAGE_CHOICES: tuple[str, ...] = (*STAGE_REGISTRY, _ALL_STAGES_OPTION)
 _ALL_SOURCES_OPTION = "all"
+_ALL_SAMPLE_OPTION = "all"
 _EXTRA_SOURCES_OPTION = "huggingface_extra"
 _LOG_LEVEL_CHOICES: tuple[str, ...] = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 
@@ -188,6 +189,18 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
             "`labeling.yaml -> huggingface_extra`) ou `huggingface_extra:<modelo>` (um só), "
             "`gold_openai` (gpt-6-luna) e `gold_unb` (UnB-Llama-3.3-70B-Instruct) — gold sets "
             "via API, sobre uma amostra do corpus — ou `all` (todas, em sequência)."
+        ),
+    )
+    parser.add_argument(
+        "--label-sample-size",
+        default=None,
+        type=_parse_label_sample_size,
+        metavar="N|all",
+        help=(
+            "Quantos tweets rotular nas fontes `huggingface_secondary`, `huggingface_extra` e "
+            "gold sets (`gold_openai`/`gold_unb`) da etapa `labeling`: `all` (corpus inteiro) "
+            "ou um inteiro N (amostra de N tweets, mesma semente). Omitido, usa "
+            "`labeling.yaml -> gold_sets.sample_size`. Não afeta o `huggingface` primário."
         ),
     )
     parser.add_argument(
@@ -563,20 +576,58 @@ def _parse_label_source(value: str) -> str:
     )
 
 
+def _parse_label_sample_size(value: str) -> int | str:
+    """Valida ``--label-sample-size``: ``all`` (corpus inteiro) ou um inteiro positivo."""
+    if value.lower() == _ALL_SAMPLE_OPTION:
+        return _ALL_SAMPLE_OPTION
+    try:
+        size = int(value)
+    except ValueError:
+        size = 0
+    if size <= 0:
+        raise argparse.ArgumentTypeError(
+            f"tamanho de amostra inválido: '{value}' (use `{_ALL_SAMPLE_OPTION}` ou um inteiro > 0)"
+        )
+    return size
+
+
+def _resolve_sample_size(args: argparse.Namespace, default: int | None) -> int | None:
+    """Resolve o tamanho da amostra de uma fonte secundária ou gold.
+
+    Parameters
+    ----------
+    args : argparse.Namespace
+        Argumentos de linha de comando (``--label-sample-size``).
+    default : int | None
+        Tamanho vindo do YAML (``None`` rotula o corpus inteiro).
+
+    Returns
+    -------
+    int | None
+        ``None`` para rotular todo o corpus; caso contrário, o nº de tweets da amostra.
+    """
+    requested = getattr(args, "label_sample_size", None)
+    if requested is None:
+        return default
+    return None if requested == _ALL_SAMPLE_OPTION else int(requested)
+
+
 def _build_huggingface_source(
     labeling_config: dict[str, Any],
     settings: Settings,
     source_name: str = HUGGINGFACE_SOURCE,
     hf_config: dict[str, Any] | None = None,
+    args: argparse.Namespace | None = None,
 ) -> LabelingSource:
     """Monta uma fonte do Hugging Face, carregada só quando executada.
 
     O ``huggingface`` (primário) rotula todos os tweets e é o único que alimenta as etapas
     seguintes. O secundário e os adicionais, que só entram em consenso e comparação (restritos
     à amostra dos gold sets), rotulam apenas essa amostra quando ``gold_sample_only`` é
-    verdadeiro (padrão deles). Os lotes são agrupados por comprimento, com orçamento de
-    caracteres (``max_padded_chars``) e dois lotes em paralelo (``parallel_batches``) para
-    sobrepor a tokenização à inferência.
+    verdadeiro (padrão deles); ``--label-sample-size`` sobrescreve isso (``all`` rotula o
+    corpus inteiro; um inteiro define o tamanho da amostra). Os lotes são agrupados por
+    comprimento, com orçamento de caracteres (``max_padded_chars``) e dois lotes em paralelo
+    (``parallel_batches``) para sobrepor a tokenização à inferência.
     """
     resolved_config: dict[str, Any] = (
         hf_config if hf_config is not None else labeling_config[source_name]
@@ -585,6 +636,12 @@ def _build_huggingface_source(
     is_primary = source_name == HUGGINGFACE_SOURCE
     quantize_int8 = bool(resolved_config.get("quantize_int8", False))
     sample_only = bool(resolved_config.get("gold_sample_only", not is_primary)) and not is_primary
+    default_sample_size = gold_config["sample_size"] if sample_only else None
+    sample_size = (
+        default_sample_size
+        if is_primary or args is None
+        else _resolve_sample_size(args, default_sample_size)
+    )
     return LabelingSource(
         name=source_name,
         # a quantização muda as probabilidades: entra no nome (e, portanto, no checkpoint)
@@ -610,7 +667,7 @@ def _build_huggingface_source(
         ),
         n_parallel_batches=resolved_config.get("parallel_batches", 2),
         deduplicate_texts=True,
-        sample_size=gold_config["sample_size"] if sample_only else None,
+        sample_size=sample_size,
         sample_seed=gold_config["random_state"],
         sort_by_length=True,
         max_padded_chars=resolved_config.get("max_padded_chars"),
@@ -662,7 +719,7 @@ def _build_gold_source(
         batch_size=oa_config["batch_size"],
         open_classifier=lambda: nullcontext(classifier),
         n_parallel_batches=oa_config.get("parallel_batches", 1),
-        sample_size=gold_config["sample_size"],
+        sample_size=_resolve_sample_size(args, gold_config["sample_size"]),
         sample_seed=gold_config["random_state"],
         reasoning_effort=reasoning_effort,
     )
@@ -741,12 +798,12 @@ def _build_labeling_sources(
     requested = _resolve_requested_sources(args.label_source, extra_configs)
     sources: list[LabelingSource] = []
     sources.extend(
-        _build_huggingface_source(labeling_config, settings, name)
+        _build_huggingface_source(labeling_config, settings, name, args=args)
         for name in (HUGGINGFACE_SOURCE, HUGGINGFACE_SECONDARY_SOURCE)
         if name in requested
     )
     sources.extend(
-        _build_huggingface_source(labeling_config, settings, name, extra_configs[name])
+        _build_huggingface_source(labeling_config, settings, name, extra_configs[name], args=args)
         for name in extra_configs
         if name in requested
     )
