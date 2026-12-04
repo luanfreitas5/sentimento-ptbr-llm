@@ -1,4 +1,4 @@
-"""Executa preprocess, label-hf e label-hf-secondary sobre ``data/bronze/tweets_data.csv``.
+"""Executa preprocess, label-hf, label-hf-secondary e label-hf-extra sobre ``data/bronze/tweets_data.csv``.
 
 A etapa ``preprocessing`` do pipeline (``src/main.py --stage preprocessing``) lê o lote
 Parquet de tweets coletados por usuário em ``data/bronze/*.parquet``. Já o
@@ -10,8 +10,10 @@ Parquet de tweets coletados por usuário em ``data/bronze/*.parquet``. Já o
    tweet; é descartado (minimização, LGPD) e o ``id`` é derivado da posição da linha no CSV;
 2. normaliza o texto e aplica os filtros de inclusão (``preprocess``), gravando o corpus
    em ``paths.normalized_corpus_file`` (silver);
-3. rotula todos os tweets com o modelo do Hugging Face primário (``label-hf``) e com o
-   secundário (``label-hf-secondary``), via ``src/main.py --stage labeling``.
+3. rotula todos os tweets com o modelo do Hugging Face primário (``label-hf``), com o
+   secundário (``label-hf-secondary``) e com os modelos adicionais configurados em
+   ``configs/labeling.yaml -> huggingface_extra`` (``label-hf-extra``), via
+   ``src/main.py --stage labeling``.
 
 Atenção: o corpus normalizado e as bases ``tweets_data_huggingface*`` são sobrescritos. A
 rotulagem retoma do checkpoint (``data/silver/labeling_checkpoints``).
@@ -49,10 +51,20 @@ DEFAULT_CSV_PATH = ROOT / "data" / "bronze" / "tweets_data.csv"
 CSV_SEPARATOR = ";"
 USER_ID_COLUMN = "id_screen_name"
 RAW_TEXT_COLUMN = "full_text"
-STEPS: tuple[str, ...] = ("preprocess", "label-hf", "label-hf-secondary", "pseudonymize-authors")
+STEPS: tuple[str, ...] = (
+    "preprocess",
+    "label-hf",
+    "label-hf-secondary",
+    "label-hf-extra",
+    "pseudonymize-authors",
+)
 # `pseudonymize-authors` exige PSEUDONYMIZATION_KEY no .env, então fica fora do padrão.
-DEFAULT_STEPS: tuple[str, ...] = ("preprocess", "label-hf", "label-hf-secondary")
-_LABEL_SOURCE_BY_STEP = {"label-hf": "huggingface", "label-hf-secondary": "huggingface_secondary"}
+DEFAULT_STEPS: tuple[str, ...] = ("preprocess", "label-hf", "label-hf-secondary", "label-hf-extra")
+_LABEL_SOURCE_BY_STEP = {
+    "label-hf": "huggingface",
+    "label-hf-secondary": "huggingface_secondary",
+    "label-hf-extra": "huggingface_extra",
+}
 
 
 def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
@@ -81,12 +93,22 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         choices=STEPS,
         default=list(DEFAULT_STEPS),
         help=(
-            "Etapas a executar, na ordem informada (padrão: preprocess, label-hf e "
-            "label-hf-secondary). `pseudonymize-authors` grava data/silver/"
+            "Etapas a executar, na ordem informada (padrão: preprocess, label-hf, "
+            "label-hf-secondary e label-hf-extra). `pseudonymize-authors` grava data/silver/"
             "autores_pseudonimizados.parquet e exige PSEUDONYMIZATION_KEY no .env."
         ),
     )
     parser.add_argument("--max-workers", type=int, default=None, help="Máximo de processos.")
+    parser.add_argument(
+        "--label-sample-size",
+        default=None,
+        metavar="N|all",
+        help=(
+            "Tweets rotulados em label-hf-secondary e label-hf-extra: `all` (corpus inteiro) "
+            "ou um inteiro N (amostra). Omitido, usa labeling.yaml -> gold_sets.sample_size. "
+            "Não afeta o label-hf primário."
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -218,6 +240,8 @@ def run_tweets_data_pipeline(argv: Sequence[str] | None = None) -> None:
             run_pseudonymize_authors_step(load_project_paths(), args.csv)
             continue
         pipeline_args = ["--stage", "labeling", "--label-source", _LABEL_SOURCE_BY_STEP[step]]
+        if args.label_sample_size is not None and step != "label-hf":
+            pipeline_args += ["--label-sample-size", args.label_sample_size]
         run_pipeline(pipeline_args)
 
 
