@@ -768,11 +768,11 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         prog="python -m diagnostics.comparison",
         description="Compara os prompts v1 e v2 no gold set (McNemar, Wilcoxon, IC bootstrap).",
     )
-    parser.add_argument("--gold", required=True, choices=GOLD_SOURCE_NAMES)
-    parser.add_argument("--models", nargs="+", help="Modelos classificadores.")
-    parser.add_argument("--config", type=Path, default=DEFAULT_DIAGNOSTICS_CONFIG_FILE)
-    parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--no-mlflow", action="store_true")
+    parser.add_argument("-g", "--gold", required=True, choices=GOLD_SOURCE_NAMES)
+    parser.add_argument("-m", "--models", nargs="+", help="Modelos classificadores.")
+    parser.add_argument("-c", "--config", type=Path, default=DEFAULT_DIAGNOSTICS_CONFIG_FILE)
+    parser.add_argument("-d", "--dry-run", action="store_true")
+    parser.add_argument("-n", "--no-mlflow", action="store_true")
     return parser.parse_args(argv)
 
 

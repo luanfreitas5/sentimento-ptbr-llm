@@ -306,9 +306,9 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         prog="python -m diagnostics.reconstruction",
         description=__doc__.split("\n")[0] if __doc__ else None,
     )
-    parser.add_argument("--config", type=Path, default=DEFAULT_DIAGNOSTICS_CONFIG_FILE)
-    parser.add_argument("--umap-sample", type=int, default=10000)
-    parser.add_argument("--seed", type=int, default=DEFAULT_RANDOM_SEED)
+    parser.add_argument("-c", "--config", type=Path, default=DEFAULT_DIAGNOSTICS_CONFIG_FILE)
+    parser.add_argument("-u", "--umap-sample", type=int, default=10000)
+    parser.add_argument("-s", "--seed", type=int, default=DEFAULT_RANDOM_SEED)
     return parser.parse_args(argv)
 
 

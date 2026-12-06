@@ -56,18 +56,21 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """
     defaults = BronzeSelectionCriteria()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--language", default=defaults.required_language)
-    parser.add_argument("--min-usable-rows", type=int, default=defaults.minimum_usable_rows)
-    parser.add_argument("--min-usable-ratio", type=float, default=defaults.minimum_usable_ratio)
+    parser.add_argument("-l", "--language", default=defaults.required_language)
+    parser.add_argument("-r", "--min-usable-rows", type=int, default=defaults.minimum_usable_rows)
     parser.add_argument(
+        "-u", "--min-usable-ratio", type=float, default=defaults.minimum_usable_ratio
+    )
+    parser.add_argument(
+        "-d",
         "--max-duplicate-ratio",
         type=float,
         default=defaults.maximum_cross_file_duplicate_ratio,
     )
-    parser.add_argument("--volume-weight", type=float, default=defaults.volume_weight)
-    parser.add_argument("--top-k", type=int, default=None)
-    parser.add_argument("--max-total-usable-rows", type=int, default=None)
-    parser.add_argument("--max-workers", type=int, default=None)
+    parser.add_argument("-v", "--volume-weight", type=float, default=defaults.volume_weight)
+    parser.add_argument("-k", "--top-k", type=int, default=None)
+    parser.add_argument("-m", "--max-total-usable-rows", type=int, default=None)
+    parser.add_argument("-w", "--max-workers", type=int, default=None)
     return parser.parse_args(argv)
 
 

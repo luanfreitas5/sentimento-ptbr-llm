@@ -38,9 +38,11 @@ Z_95 = 1.96
 def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """Interpreta os argumentos de linha de comando do script."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--sample-size", type=int, default=2000, help="Tweets da amostra.")
-    parser.add_argument("--seed", type=int, default=42, help="Semente da amostra.")
-    parser.add_argument("--num-threads", default="auto", help="Threads de CPU ('auto' ou inteiro).")
+    parser.add_argument("-n", "--sample-size", type=int, default=2000, help="Tweets da amostra.")
+    parser.add_argument("-s", "--seed", type=int, default=42, help="Semente da amostra.")
+    parser.add_argument(
+        "-t", "--num-threads", default="auto", help="Threads de CPU ('auto' ou inteiro)."
+    )
     return parser.parse_args(argv)
 
 

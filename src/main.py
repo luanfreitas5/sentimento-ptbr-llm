@@ -114,6 +114,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         description="Orquestra as etapas do pipeline de análise de sentimentos pt-BR.",
     )
     parser.add_argument(
+        "-s",
         "--stage",
         required=True,
         choices=_STAGE_CHOICES,
@@ -123,6 +124,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-l",
         "--log-level",
         default=None,
         type=str.upper,
@@ -130,12 +132,14 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Sobrescreve o nível de log de `configs/logging.yaml`.",
     )
     parser.add_argument(
+        "-r",
         "--random-seed",
         type=int,
         default=None,
         help="Sobrescreve a semente de reprodutibilidade de `configs/config.yaml`.",
     )
     parser.add_argument(
+        "-w",
         "--max-workers",
         type=int,
         default=None,
@@ -146,6 +150,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-p",
         "--portuguese-filter",
         action=argparse.BooleanOptionalAction,
         default=True,
@@ -155,6 +160,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-b",
         "--use-bronze-catalog",
         action="store_true",
         help=(
@@ -164,6 +170,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-m",
         "--model-names",
         default=None,
         metavar="MODELO1,MODELO2,...",
@@ -174,11 +181,13 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-t",
         "--track-with-mlflow",
         action="store_true",
         help="Habilita o rastreamento MLflow nas etapas de treino.",
     )
     parser.add_argument(
+        "-L",
         "--label-source",
         default=_ALL_SOURCES_OPTION,
         type=_parse_label_source,
@@ -192,6 +201,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-n",
         "--label-sample-size",
         default=None,
         type=_parse_label_sample_size,
@@ -204,6 +214,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-f",
         "--scrape-func",
         default=None,
         metavar="MODULO:FUNCAO",
@@ -213,6 +224,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-q",
         "--queries",
         nargs="+",
         default=None,
@@ -220,6 +232,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Consultas de coleta (etapa `ingestion`), ex.: --queries termo1 termo2.",
     )
     parser.add_argument(
+        "-g",
         "--group-by-author",
         action="store_true",
         help=(
@@ -229,16 +242,19 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-d",
         "--drop-cross-split-duplicates",
         action="store_true",
         help="Etapa `features`: remove do treino/validação textos que também estão no teste.",
     )
     parser.add_argument(
+        "-k",
         "--skip-hypotheses",
         action="store_true",
         help="Dispensa a etapa `hypotheses` (útil em `--stage all` sem LLM/GPU).",
     )
     parser.add_argument(
+        "-F",
         "--force-hypotheses",
         action="store_true",
         help=(
@@ -247,6 +263,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-M",
         "--hypotheses-models",
         nargs="+",
         default=None,
@@ -258,6 +275,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-G",
         "--hypotheses-golds",
         nargs="+",
         default=None,
@@ -268,6 +286,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-H",
         "--hypotheses-mode",
         default="disagreement",
         choices=HYPOTHESES_MODES,
@@ -279,11 +298,13 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-a",
         "--skip-ablation",
         action="store_true",
         help="Dispensa a ablação do pipeline clássico na etapa `evaluate`.",
     )
     parser.add_argument(
+        "-e",
         "--hypothesaes-evaluate",
         action="store_true",
         help=(
@@ -293,6 +314,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-D",
         "--dry-run",
         action="store_true",
         help=(
@@ -301,6 +323,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-S",
         "--diagnostics-step",
         default="hypotheses",
         choices=DIAGNOSTICS_STEPS,
@@ -312,6 +335,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-T",
         "--diagnostics-target",
         default="disagreement",
         choices=TARGET_NAMES,
@@ -321,6 +345,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-C",
         "--diagnostics-model-column",
         default=None,
         metavar="LAB_MODELO",
@@ -330,12 +355,14 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-B",
         "--diagnostics-label",
         default=None,
         metavar="CLASSE",
         help="Classe positiva do alvo `pseudo_label` (one-vs-rest); por padrão, a do YAML.",
     )
     parser.add_argument(
+        "-c",
         "--diagnostics-corpus",
         type=Path,
         default=None,
@@ -345,6 +372,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         ),
     )
     parser.add_argument(
+        "-O",
         "--diagnostics-gold",
         default=GOLD_SOURCE_NAMES[0],
         choices=DIAGNOSTICS_GOLD_CHOICES,

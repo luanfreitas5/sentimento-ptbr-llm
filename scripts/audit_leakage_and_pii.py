@@ -75,10 +75,10 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument(
-        "--skip-leakage", action="store_true", help="Dispensa a auditoria do split."
+        "-l", "--skip-leakage", action="store_true", help="Dispensa a auditoria do split."
     )
     parser.add_argument(
-        "--skip-pii", action="store_true", help="Dispensa a auditoria de dados pessoais."
+        "-p", "--skip-pii", action="store_true", help="Dispensa a auditoria de dados pessoais."
     )
     return parser.parse_args(argv)
 

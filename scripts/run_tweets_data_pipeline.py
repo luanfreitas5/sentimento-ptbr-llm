@@ -86,8 +86,11 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     ['label-hf']
     """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--csv", type=Path, default=DEFAULT_CSV_PATH, help="CSV bronze de entrada.")
     parser.add_argument(
+        "-c", "--csv", type=Path, default=DEFAULT_CSV_PATH, help="CSV bronze de entrada."
+    )
+    parser.add_argument(
+        "-s",
         "--steps",
         nargs="+",
         choices=STEPS,
@@ -98,8 +101,9 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
             "autores_pseudonimizados.parquet e exige PSEUDONYMIZATION_KEY no .env."
         ),
     )
-    parser.add_argument("--max-workers", type=int, default=None, help="Máximo de processos.")
+    parser.add_argument("-w", "--max-workers", type=int, default=None, help="Máximo de processos.")
     parser.add_argument(
+        "-n",
         "--label-sample-size",
         default=None,
         metavar="N|all",

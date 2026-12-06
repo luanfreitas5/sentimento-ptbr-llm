@@ -148,7 +148,7 @@ def migrate_annotation_caches(directory: Path, old_subdirs: list[str], apply: bo
 def main() -> None:
     """Ponto de entrada da CLI."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--apply", action="store_true", help="aplica os renomeios")
+    parser.add_argument("-a", "--apply", action="store_true", help="aplica os renomeios")
     args = parser.parse_args()
     models = ROOT / "models"
     reports = ROOT / "reports"

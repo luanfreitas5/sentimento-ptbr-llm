@@ -693,23 +693,29 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         prog="python -m diagnostics.hypotheses",
         description="Gera hipóteses HypotheSAEs para um alvo de diagnóstico da rotulagem.",
     )
-    parser.add_argument("--target", required=True, choices=TARGET_NAMES)
-    parser.add_argument("--model-column", help="Coluna lab_<modelo> (pseudo_label/gold_error).")
-    parser.add_argument("--model-columns", nargs="+", help="Colunas lab_<modelo> (disagreement).")
-    parser.add_argument("--label", help="Classe positiva do one-vs-rest (pseudo_label).")
-    parser.add_argument("--corpus", type=Path, help="Parquet já no contrato de diagnóstico.")
-    parser.add_argument("--config", type=Path, default=DEFAULT_DIAGNOSTICS_CONFIG_FILE)
+    parser.add_argument("-t", "--target", required=True, choices=TARGET_NAMES)
     parser.add_argument(
+        "-m", "--model-column", help="Coluna lab_<modelo> (pseudo_label/gold_error)."
+    )
+    parser.add_argument(
+        "-M", "--model-columns", nargs="+", help="Colunas lab_<modelo> (disagreement)."
+    )
+    parser.add_argument("-l", "--label", help="Classe positiva do one-vs-rest (pseudo_label).")
+    parser.add_argument("-c", "--corpus", type=Path, help="Parquet já no contrato de diagnóstico.")
+    parser.add_argument("-C", "--config", type=Path, default=DEFAULT_DIAGNOSTICS_CONFIG_FILE)
+    parser.add_argument(
+        "-p",
         "--llm-provider",
         choices=("openai", "ollama"),
         help="Método de geração das hipóteses (padrão: llm.provider de diagnostics.yaml).",
     )
     parser.add_argument(
+        "-o",
         "--output-dir",
         help="Subpasta de reports/interpretability/ das saídas (ex.: diagnostics/<par>).",
     )
-    parser.add_argument("--dry-run", action="store_true", help="Só estima chamadas e custo.")
-    parser.add_argument("--no-mlflow", action="store_true", help="Não registra no MLflow.")
+    parser.add_argument("-d", "--dry-run", action="store_true", help="Só estima chamadas e custo.")
+    parser.add_argument("-n", "--no-mlflow", action="store_true", help="Não registra no MLflow.")
     return parser.parse_args(argv)
 
 

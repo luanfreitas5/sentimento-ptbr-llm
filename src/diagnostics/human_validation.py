@@ -480,10 +480,10 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         description=__doc__.split("\n")[0] if __doc__ else None,
     )
     parser.add_argument("action", choices=("prepare", "evaluate"))
-    parser.add_argument("--sample-size", type=int, default=500)
-    parser.add_argument("--csv", type=Path, help="CSV preenchido (evaluate).")
-    parser.add_argument("--n-bootstrap", type=int, default=DEFAULT_BOOTSTRAP_ITERATIONS)
-    parser.add_argument("--seed", type=int, default=DEFAULT_RANDOM_SEED)
+    parser.add_argument("-n", "--sample-size", type=int, default=500)
+    parser.add_argument("-c", "--csv", type=Path, help="CSV preenchido (evaluate).")
+    parser.add_argument("-b", "--n-bootstrap", type=int, default=DEFAULT_BOOTSTRAP_ITERATIONS)
+    parser.add_argument("-s", "--seed", type=int, default=DEFAULT_RANDOM_SEED)
     return parser.parse_args(argv)
 
 

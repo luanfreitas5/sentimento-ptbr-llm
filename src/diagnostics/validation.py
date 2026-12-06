@@ -514,18 +514,19 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         prog="python -m diagnostics.validation",
         description="Valida hipóteses no holdout (Bonferroni/FDR) e gera a amostra para rotulagem.",
     )
-    parser.add_argument("--target", required=True, choices=TARGET_NAMES)
-    parser.add_argument("--model-column")
-    parser.add_argument("--model-columns", nargs="+")
-    parser.add_argument("--label")
-    parser.add_argument("--corpus", type=Path, help="Parquet já no contrato de diagnóstico.")
-    parser.add_argument("--config", type=Path, default=DEFAULT_DIAGNOSTICS_CONFIG_FILE)
+    parser.add_argument("-t", "--target", required=True, choices=TARGET_NAMES)
+    parser.add_argument("-m", "--model-column")
+    parser.add_argument("-M", "--model-columns", nargs="+")
+    parser.add_argument("-l", "--label")
+    parser.add_argument("-c", "--corpus", type=Path, help="Parquet já no contrato de diagnóstico.")
+    parser.add_argument("-C", "--config", type=Path, default=DEFAULT_DIAGNOSTICS_CONFIG_FILE)
     parser.add_argument(
+        "-o",
         "--output-dir",
         help="Subpasta de reports/interpretability/ da descoberta (ex.: diagnostics/<par>).",
     )
-    parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--no-mlflow", action="store_true")
+    parser.add_argument("-d", "--dry-run", action="store_true")
+    parser.add_argument("-n", "--no-mlflow", action="store_true")
     return parser.parse_args(argv)
 
 

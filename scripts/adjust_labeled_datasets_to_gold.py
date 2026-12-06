@@ -79,6 +79,7 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     """
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
+        "-f",
         "--full-corpus",
         action="store_true",
         help="Não restringe à amostra dos gold sets (mantém todos os tweets alinhados).",
