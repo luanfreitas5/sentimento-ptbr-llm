@@ -291,6 +291,29 @@ def summarize_consensus_by_class(frame: pl.DataFrame) -> pl.DataFrame:
     return pl.DataFrame(rows)
 
 
+def _take_weights(weights: np.ndarray | None, indices: np.ndarray) -> np.ndarray | None:
+    """Seleciona os pesos de uma reamostra de bootstrap, preservando a ausência de pesos.
+
+    Parameters
+    ----------
+    weights : np.ndarray or None
+        Pesos amostrais por tweet, ou ``None`` quando a amostra não é ponderada.
+    indices : np.ndarray
+        Índices dos tweets da reamostra.
+
+    Returns
+    -------
+    np.ndarray or None
+        ``weights[indices]``, ou ``None`` se ``weights`` for ``None``.
+
+    Examples
+    --------
+    >>> _take_weights(None, np.array([0, 1])) is None
+    True
+    """
+    return None if weights is None else weights[indices]
+
+
 def calculate_pairwise_agreement(
     frame: pl.DataFrame,
     source_names: Sequence[str],
@@ -337,9 +360,7 @@ def calculate_pairwise_agreement(
         agree = labels_a == labels_b
         agreement_boot = np.array(
             [
-                calculate_weighted_rate(
-                    agree[indices], None if weights is None else weights[indices]
-                )
+                calculate_weighted_rate(agree[indices], _take_weights(weights, indices))
                 for indices in resample_indices
             ]
         )
@@ -347,7 +368,7 @@ def calculate_pairwise_agreement(
             calculate_weighted_cohen_kappa(
                 labels_a[indices],
                 labels_b[indices],
-                None if weights is None else weights[indices],
+                _take_weights(weights, indices),
             )
             for indices in resample_indices
         ]
@@ -413,9 +434,7 @@ def calculate_multi_rater_agreement(
     )
     weights = get_weights(frame)
     boot = [
-        calculate_weighted_fleiss_kappa(
-            votes[indices], None if weights is None else weights[indices]
-        )
+        calculate_weighted_fleiss_kappa(votes[indices], _take_weights(weights, indices))
         for indices in resample_indices
     ]
     valid_boot = np.array([value for value in boot if value is not None])
