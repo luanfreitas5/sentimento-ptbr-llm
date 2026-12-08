@@ -82,5 +82,6 @@
   // A documentação do projeto é em pt-BR; os identificadores, em inglês.
   "cSpell.language": "en,pt,pt-BR",
   "basedpyright.disableLanguageServices": true,
-  "python-envs.defaultEnvManager": "ms-python.python:venv"
+  "python-envs.defaultEnvManager": "ms-python.python:venv",
+  "git.ignoreLimitWarning": true
 }
