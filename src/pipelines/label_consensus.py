@@ -23,7 +23,7 @@ import logging
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import polars as pl
 
@@ -38,6 +38,7 @@ from evaluation.label_consensus import (
     summarize_consensus_by_class,
     summarize_consensus_levels,
 )
+from evaluation.weighting import calculate_weighted_rate, get_weights, read_sample_weights
 from exceptions.data import DataNotFoundError, DataValidationError
 from io_utils.csv import write_csv
 from io_utils.json import write_json
@@ -135,6 +136,30 @@ def load_consensus_sources(paths: ProjectPaths) -> dict[str, pl.DataFrame]:
     return available
 
 
+def load_consensus_weights(paths: ProjectPaths) -> pl.DataFrame | None:
+    """Pesos amostrais da amostra híbrida do primeiro gold set gerado, ou ``None``.
+
+    Parameters
+    ----------
+    paths : ProjectPaths
+        Caminhos resolvidos do projeto.
+
+    Returns
+    -------
+    pl.DataFrame | None
+        Colunas ``id`` e ``sample_weight`` (``<gold>.sample.csv``); ``None`` se não houver gold set
+        ou se a amostra for aleatória simples (sem ponderação).
+
+    Examples
+    --------
+    >>> load_consensus_weights(paths)  # doctest: +SKIP
+    """
+    for name, path in _resolve_source_paths(paths).items():
+        if name in GOLD_SOURCE_NAMES and path.is_file():
+            return read_sample_weights(path)
+    return None
+
+
 def _read_available_sources(paths: ProjectPaths) -> dict[str, pl.DataFrame]:
     """Lê as bases já geradas e avisa no log as que ainda não existem."""
     available: dict[str, pl.DataFrame] = {}
@@ -195,6 +220,14 @@ def _build_markdown_summary(
         f"- Rotuladores: **{', '.join(summary['sources'])}**",
         f"- Tweets analisados: **{multi['n_tweets']}**",
         f"- Unanimidade: **{multi['unanimity_rate']:.1%}**",
+        *(
+            [
+                "- Amostra híbrida: proporções, Kappas e unanimidade ponderados (tamanho efetivo "
+                f"de amostra: {multi['weighting']['effective_sample_size']:.0f})"
+            ]
+            if multi["weighting"]["weighted"]
+            else []
+        ),
         f"- Kappa de Fleiss: **{_format_optional(multi['fleiss_kappa'])}**{fleiss_ci}",
         f"- Alpha de Krippendorff: **{multi['krippendorff_alpha']:.3f}**",
         "",
@@ -276,7 +309,7 @@ def run_label_consensus_stage(
     }
     sources = {names[source]: base for source, base in load_consensus_sources(paths).items()}
     source_names = list(sources)
-    frame = build_consensus_frame(sources)
+    frame = build_consensus_frame(sources, load_consensus_weights(paths))
     logger.info(
         "Consenso entre %d rotuladores (%s) sobre %d tweet(s).",
         len(source_names),
@@ -329,7 +362,9 @@ def run_label_consensus_stage(
         "levels": levels.to_dicts(),
         "by_class": by_class.to_dicts(),
         "pairwise": pairwise.to_dicts(),
-        "polarity_conflict_rate": float(cast("float", frame["polarity_conflict"].mean())),
+        "polarity_conflict_rate": calculate_weighted_rate(
+            frame["polarity_conflict"].to_numpy(), get_weights(frame)
+        ),
     }
     write_json(summary, metrics_path)
     (tables_dir / _SUMMARY_MARKDOWN_FILE_NAME).write_text(

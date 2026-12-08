@@ -46,6 +46,7 @@ from constants.labels import (
 from data.loader import read_dataset_file
 from data.sampler import sample_hybrid_subset
 from data.writer import write_dataset, write_labeled_corpus
+from evaluation.weighting import build_sample_manifest_path
 from exceptions.configuration import InvalidConfigurationError
 from exceptions.data import DataNotFoundError
 from io_utils.csv import write_csv
@@ -365,7 +366,7 @@ def _write_sample_manifest(sample: pl.DataFrame, output_path: Path) -> None:
         return
     write_csv(
         sample.select("id", "sampling_part", "stratum", "sample_weight"),
-        output_path.with_suffix(".sample.csv"),
+        build_sample_manifest_path(output_path),
     )
 
 

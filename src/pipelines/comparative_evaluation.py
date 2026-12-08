@@ -70,6 +70,7 @@ from evaluation.reference_agreement import (
     calculate_per_class_metrics,
     compare_confidence_by_agreement,
 )
+from evaluation.weighting import attach_sample_weights, read_sample_weights
 from exceptions.data import DataNotFoundError
 from io_utils.csv import write_csv
 from io_utils.json import write_json
@@ -364,7 +365,25 @@ def load_comparison_frame(
         hf_base = hf_base.filter(pl.col("id").is_in(sample_ids))
         if reference_name not in GOLD_SOURCE_NAMES:
             reference_base = reference_base.filter(pl.col("id").is_in(sample_ids))
-    return build_comparison_frame(hf_base, reference_base)
+    return attach_sample_weights(
+        build_comparison_frame(hf_base, reference_base),
+        _read_comparison_weights(paths, reference_name),
+    )
+
+
+def _read_comparison_weights(paths: ProjectPaths, reference_name: str) -> pl.DataFrame | None:
+    """Pesos amostrais da amostra gold da comparação, ou ``None`` se ela não for ponderada.
+
+    A amostra híbrida (``labeling.yaml -> gold_sets.sampling``) grava ``<gold>.sample.csv``; as
+    comparações entre modelos do Hugging Face usam a amostra do primeiro gold encontrado.
+    """
+    if reference_name in GOLD_SOURCE_NAMES:
+        gold_names = [reference_name]
+    else:
+        gold_names = list_available_gold_names(paths)[:1]
+    if not gold_names:
+        return None
+    return read_sample_weights(resolve_gold_path(paths, gold_names[0]))
 
 
 def _write_tables(
@@ -460,6 +479,21 @@ def _build_markdown_disclaimer(reference_name: str, primary: str, reference: str
     ]
 
 
+def _build_markdown_weighting_note(agreement: dict[str, Any]) -> list[str]:
+    """Nota sobre a ponderação pela amostra híbrida, quando as métricas são ponderadas."""
+    weighting = agreement.get("weighting", {})
+    if not weighting.get("weighted"):
+        return []
+    return [
+        (
+            "Amostra híbrida: concordância, Kappa e F1 são ponderados pelo inverso da "
+            "probabilidade de inclusão "
+            f"(tamanho efetivo: {weighting['effective_sample_size']:.0f})."
+        ),
+        "",
+    ]
+
+
 def _build_markdown_summary(
     summary: dict[str, Any], reference_name: str, primary: str, reference: str
 ) -> str:
@@ -484,6 +518,7 @@ def _build_markdown_summary(
         f"- Divergências de polaridade oposta: {agreement['opposite_polarity_rate']:.1%}",
         (f"- Correlação de Spearman entre as confianças: {confidence['spearman_rho']:.3f}"),
         "",
+        *_build_markdown_weighting_note(agreement),
         *_build_markdown_disclaimer(reference_name, primary, reference),
     ]
     return "\n".join(lines) + "\n"

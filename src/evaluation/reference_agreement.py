@@ -20,11 +20,16 @@ from typing import Any
 import numpy as np
 import polars as pl
 from scipy import stats
-from statsmodels.stats.proportion import proportion_confint
 
 from constants.defaults import DEFAULT_BOOTSTRAP_ITERATIONS, DEFAULT_CONFIDENCE_LEVEL
 from constants.labels import LABEL_TO_ID, SENTIMENT_CLASSES
 from evaluation.llm_comparison import MODEL_NAMES
+from evaluation.weighting import (
+    WEIGHT_COLUMN,
+    calculate_weighted_rate,
+    calculate_weighted_wilson_interval,
+    get_weights,
+)
 from exceptions.data import EmptyDatasetError
 
 _HF, _OA = MODEL_NAMES
@@ -34,12 +39,17 @@ DEFAULT_CONFIDENCE_BAND_EDGES: tuple[float, ...] = (0.0, 0.5, 0.7, 0.8, 0.9, 0.9
 
 
 def _calculate_class_scores(
-    reference_ids: np.ndarray, predicted_ids: np.ndarray
+    reference_ids: np.ndarray, predicted_ids: np.ndarray, weights: np.ndarray | None = None
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Precisão, revocação e F1 de cada classe a partir dos identificadores numéricos."""
+    """Precisão, revocação e F1 de cada classe a partir dos identificadores numéricos.
+
+    Com ``weights``, cada tweet conta com o seu peso amostral na matriz de confusão.
+    """
     n_classes = len(SENTIMENT_CLASSES)
     counts = (
-        np.bincount(reference_ids * n_classes + predicted_ids, minlength=n_classes**2)
+        np.bincount(
+            reference_ids * n_classes + predicted_ids, weights=weights, minlength=n_classes**2
+        )
         .reshape(n_classes, n_classes)
         .astype(float)
     )
@@ -71,7 +81,9 @@ def calculate_per_class_metrics(
     Parameters
     ----------
     frame : pl.DataFrame
-        Saída de :func:`evaluation.llm_comparison.build_comparison_frame`.
+        Saída de :func:`evaluation.llm_comparison.build_comparison_frame`. Com a coluna
+        ``sample_weight`` (amostra híbrida dos gold sets), precisão, revocação e F1 (e o IC)
+        são ponderados; ``support`` continua sendo a contagem de tweets da amostra.
     n_bootstrap : int, optional
         Reamostragens (de tweets, com reposição) do IC do F1, by default
         :data:`constants.defaults.DEFAULT_BOOTSTRAP_ITERATIONS`.
@@ -111,15 +123,20 @@ def calculate_per_class_metrics(
     reference_ids = frame[f"label_{_OA}"].replace_strict(LABEL_TO_ID, return_dtype=pl.Int64)
     predicted_ids = frame[f"label_{_HF}"].replace_strict(LABEL_TO_ID, return_dtype=pl.Int64)
     reference, predicted = reference_ids.to_numpy(), predicted_ids.to_numpy()
+    weights = get_weights(frame)
     n_tweets = len(reference)
     n_classes = len(SENTIMENT_CLASSES)
 
-    precision, recall, f1 = _calculate_class_scores(reference, predicted)
+    precision, recall, f1 = _calculate_class_scores(reference, predicted, weights)
     generator = np.random.default_rng(random_seed)
     f1_samples = np.empty((n_bootstrap, n_classes + 1))
     for iteration in range(n_bootstrap):
         indices = generator.integers(0, n_tweets, size=n_tweets)
-        _, _, sample_f1 = _calculate_class_scores(reference[indices], predicted[indices])
+        _, _, sample_f1 = _calculate_class_scores(
+            reference[indices],
+            predicted[indices],
+            None if weights is None else weights[indices],
+        )
         f1_samples[iteration] = [*sample_f1, sample_f1.mean()]
     tail = 100 * (1 - confidence_level) / 2
     lower, upper = np.percentile(f1_samples, [tail, 100 - tail], axis=0)
@@ -171,7 +188,8 @@ def analyze_agreement_by_confidence(
     Parameters
     ----------
     frame : pl.DataFrame
-        Saída de :func:`evaluation.llm_comparison.build_comparison_frame`.
+        Saída de :func:`evaluation.llm_comparison.build_comparison_frame`. Com
+        ``sample_weight``, a taxa é ponderada e o IC de Wilson usa o tamanho efetivo de amostra.
     band_edges : tuple[float, ...], optional
         Limites crescentes das faixas (``[a, b)``; a última inclui o limite superior), by default
         :data:`DEFAULT_CONFIDENCE_BAND_EDGES`.
@@ -207,6 +225,7 @@ def analyze_agreement_by_confidence(
         raise EmptyDatasetError("frame de comparação")
 
     agree = frame["agree"].to_numpy()
+    weights = get_weights(frame)
     rows: list[dict[str, Any]] = []
     for model in MODEL_NAMES:
         indices, labels = _assign_confidence_bands(
@@ -217,11 +236,11 @@ def analyze_agreement_by_confidence(
             n_tweets = int(in_band.sum())
             if n_tweets == 0:
                 continue
-            n_agree = int(agree[in_band].sum())
-            interval: Any = proportion_confint(
-                n_agree, n_tweets, alpha=1 - confidence_level, method="wilson"
+            band_weights = None if weights is None else weights[in_band]
+            agreement_rate = calculate_weighted_rate(agree[in_band], band_weights)
+            lower, upper = calculate_weighted_wilson_interval(
+                agreement_rate, band_weights, n_tweets, confidence_level
             )
-            lower, upper = interval
             rows.append(
                 {
                     "model": model,
@@ -229,7 +248,7 @@ def analyze_agreement_by_confidence(
                     "band_min": band_edges[band],
                     "band_max": band_edges[band + 1],
                     "n_tweets": n_tweets,
-                    "agreement_rate": n_agree / n_tweets,
+                    "agreement_rate": agreement_rate,
                     "agreement_rate_ci_lower": float(lower),
                     "agreement_rate_ci_upper": float(upper),
                 }
@@ -287,7 +306,12 @@ def analyze_agreement_by_confidence_pair(
         .group_by("_hf_band", "_oa_band")
         .agg(
             pl.len().alias("n_tweets"),
-            pl.col("agree").mean().alias("agreement_rate"),
+            (
+                (pl.col("agree").cast(pl.Float64) * pl.col(WEIGHT_COLUMN)).sum()
+                / pl.col(WEIGHT_COLUMN).sum()
+                if WEIGHT_COLUMN in frame.columns
+                else pl.col("agree").mean()
+            ).alias("agreement_rate"),
         )
         .sort("_hf_band", "_oa_band")
         .select(

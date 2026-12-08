@@ -20,18 +20,22 @@ derivadas só expõem o texto normalizado (sem menções/URLs).
 """
 
 import logging
-import warnings
 from typing import Any
 
 import numpy as np
 import polars as pl
 from scipy import stats
-from sklearn.exceptions import UndefinedMetricWarning
-from sklearn.metrics import cohen_kappa_score
 from statsmodels.stats.contingency_tables import SquareTable
 
 from constants.defaults import DEFAULT_BOOTSTRAP_ITERATIONS, DEFAULT_CONFIDENCE_LEVEL
 from constants.labels import LABEL_TO_ID, SENTIMENT_CLASSES, UNDEFINED_LABEL
+from evaluation.weighting import (
+    calculate_weighted_cohen_kappa,
+    calculate_weighted_rate,
+    calculate_weighted_wilson_interval,
+    describe_weighting,
+    get_weights,
+)
 from exceptions.data import DataValidationError, EmptyDatasetError
 from labeling.validation import calculate_cohen_kappa
 from metrics.classification import calculate_confusion_matrix
@@ -138,13 +142,15 @@ def calculate_class_distribution(frame: pl.DataFrame) -> pl.DataFrame:
     Parameters
     ----------
     frame : pl.DataFrame
-        Saída de :func:`build_comparison_frame`.
+        Saída de :func:`build_comparison_frame`; com ``sample_weight``, ``proportion`` é
+        ponderada.
 
     Returns
     -------
     pl.DataFrame
-        Colunas ``model``, ``sentiment_label``, ``count`` e ``proportion``; todas as
-        classes aparecem para os dois modelos (contagem 0 quando ausentes).
+        Colunas ``model``, ``sentiment_label``, ``count`` (tweets da amostra, sem peso) e
+        ``proportion`` (ponderada, se houver ``sample_weight``); todas as classes aparecem
+        para os dois modelos (contagem 0 quando ausentes).
 
     Examples
     --------
@@ -152,18 +158,18 @@ def calculate_class_distribution(frame: pl.DataFrame) -> pl.DataFrame:
     >>> calculate_class_distribution(frame).height
     6
     """
+    weights = get_weights(frame)
     rows: list[dict[str, Any]] = []
     for model in MODEL_NAMES:
-        counts = frame[f"label_{model}"].value_counts().to_dicts()
-        count_by_label = {row[f"label_{model}"]: row["count"] for row in counts}
+        labels = frame[f"label_{model}"].to_numpy()
         for label in SENTIMENT_CLASSES:
-            count = count_by_label.get(label, 0)
+            is_label = labels == label
             rows.append(
                 {
                     "model": model,
                     "sentiment_label": label,
-                    "count": count,
-                    "proportion": count / frame.height,
+                    "count": int(is_label.sum()),
+                    "proportion": calculate_weighted_rate(is_label, weights),
                 }
             )
     return pl.DataFrame(rows)
@@ -232,7 +238,9 @@ def calculate_agreement_summary(
     Parameters
     ----------
     frame : pl.DataFrame
-        Saída de :func:`build_comparison_frame`.
+        Saída de :func:`build_comparison_frame`. Com a coluna ``sample_weight`` (amostra híbrida
+        dos gold sets), taxas e kappas são ponderados e o bootstrap recalcula a estatística
+        ponderada (ver :mod:`evaluation.weighting`).
     n_bootstrap : int, optional
         Reamostragens (de tweets, com reposição), by default
         :data:`constants.defaults.DEFAULT_BOOTSTRAP_ITERATIONS`.
@@ -248,7 +256,10 @@ def calculate_agreement_summary(
         ``n_tweets``, ``n_agree``, ``n_diverge``, ``agreement_rate``/``divergence_rate``,
         ``cohen_kappa`` e ``weighted_kappa_quadratic`` (as classes são ordinais), cada
         taxa/kappa com ``*_ci`` = ``(inferior, superior)``, ``opposite_polarity_rate`` (fração
-        de divergências positivo-vs-negativo) e ``marginal_homogeneity`` (Stuart-Maxwell).
+        de divergências positivo-vs-negativo), ``marginal_homogeneity`` (Stuart-Maxwell, sobre
+        as contagens da amostra, sem peso) e ``weighting`` (``weighted`` e
+        ``effective_sample_size``). ``n_tweets``/``n_agree``/``n_diverge`` são contagens da
+        amostra; taxas e kappas são ponderados quando há ``sample_weight``.
 
     Raises
     ------
@@ -271,30 +282,19 @@ def calculate_agreement_summary(
 
     hf_labels = np.asarray(frame[f"label_{_HF}"].to_list())
     oa_labels = np.asarray(frame[f"label_{_OA}"].to_list())
+    weights = get_weights(frame)
     n_tweets = len(hf_labels)
-    classes = list(SENTIMENT_CLASSES)
 
-    def weighted_kappa(a: np.ndarray, b: np.ndarray) -> float:
-        """Calcula o kappa quadrático ponderado entre dois vetores de rótulos.
+    def kappa(a: np.ndarray, b: np.ndarray, w: np.ndarray | None, *, quadratic: bool) -> float:
+        """Kappa de Cohen (ou quadrático) ponderado; indefinido vira 1.0 se idênticos, senão 0.0.
 
-        Parameters
-        ----------
-        a : np.ndarray
-            Rótulos do primeiro anotador.
-        b : np.ndarray
-            Rótulos do segundo anotador.
-
-        Returns
-        -------
-        float
-            Kappa; ``1.0`` se idênticos e ``0.0`` se indefinido.
+        Reamostra com uma única classe tem kappa indefinido; usa o mesmo critério de
+        :func:`labeling.validation.calculate_cohen_kappa`.
         """
-        # Kappa indefinido (ex.: reamostra com uma única classe): 1.0 se idênticos, senão 0.0,
-        # o mesmo critério de labeling.validation.calculate_cohen_kappa.
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", UndefinedMetricWarning)
-            value = float(cohen_kappa_score(a, b, labels=classes, weights="quadratic"))
-        if np.isnan(value):
+        if w is None and not quadratic:
+            return calculate_cohen_kappa(a.tolist(), b.tolist())
+        value = calculate_weighted_cohen_kappa(a, b, w, quadratic=quadratic)
+        if value is None:
             return 1.0 if np.array_equal(a, b) else 0.0
         return value
 
@@ -305,15 +305,23 @@ def calculate_agreement_summary(
     for iteration in range(n_bootstrap):
         indices = generator.integers(0, n_tweets, size=n_tweets)
         sample_a, sample_b = hf_labels[indices], oa_labels[indices]
-        agreement_samples[iteration] = float(np.mean(sample_a == sample_b))
-        kappa_samples[iteration] = calculate_cohen_kappa(sample_a.tolist(), sample_b.tolist())
-        weighted_kappa_samples[iteration] = weighted_kappa(sample_a, sample_b)
+        sample_weights = None if weights is None else weights[indices]
+        agreement_samples[iteration] = calculate_weighted_rate(sample_a == sample_b, sample_weights)
+        kappa_samples[iteration] = kappa(sample_a, sample_b, sample_weights, quadratic=False)
+        weighted_kappa_samples[iteration] = kappa(
+            sample_a, sample_b, sample_weights, quadratic=True
+        )
 
-    n_agree = int(np.sum(hf_labels == oa_labels))
+    agree = hf_labels == oa_labels
+    n_agree = int(np.sum(agree))
     n_diverge = n_tweets - n_agree
-    agreement_rate = n_agree / n_tweets
+    agreement_rate = calculate_weighted_rate(agree, weights)
     agreement_interval = _bootstrap_interval(agreement_samples, confidence_level)
-    opposite = int(frame.filter(pl.col("label_distance") == 2).height)
+    opposite_mask = frame["label_distance"].to_numpy() == 2
+    diverge_weights = None if weights is None else weights[~agree]
+    opposite_rate = (
+        calculate_weighted_rate(opposite_mask[~agree], diverge_weights) if n_diverge else 0.0
+    )
 
     return {
         "n_tweets": n_tweets,
@@ -321,18 +329,19 @@ def calculate_agreement_summary(
         "n_diverge": n_diverge,
         "agreement_rate": agreement_rate,
         "agreement_rate_ci": agreement_interval,
-        "divergence_rate": n_diverge / n_tweets,
+        "divergence_rate": 1 - agreement_rate,
         "divergence_rate_ci": (1 - agreement_interval[1], 1 - agreement_interval[0]),
-        "cohen_kappa": calculate_cohen_kappa(hf_labels.tolist(), oa_labels.tolist()),
+        "cohen_kappa": kappa(hf_labels, oa_labels, weights, quadratic=False),
         "cohen_kappa_ci": _bootstrap_interval(kappa_samples, confidence_level),
-        "weighted_kappa_quadratic": weighted_kappa(hf_labels, oa_labels),
+        "weighted_kappa_quadratic": kappa(hf_labels, oa_labels, weights, quadratic=True),
         "weighted_kappa_quadratic_ci": _bootstrap_interval(
             weighted_kappa_samples, confidence_level
         ),
-        "opposite_polarity_rate": opposite / n_diverge if n_diverge else 0.0,
+        "opposite_polarity_rate": opposite_rate,
         "confidence_level": confidence_level,
         "n_bootstrap": n_bootstrap,
         "marginal_homogeneity": _calculate_marginal_homogeneity(build_agreement_matrix(frame)),
+        "weighting": describe_weighting(weights, n_tweets),
     }
 
 
@@ -583,8 +592,11 @@ def analyze_by_text_length(
     rows: list[dict[str, Any]] = []
     for bin_id in sorted(set(bin_index.tolist())):
         group = binned.filter(pl.col("_bin") == bin_id)
-        n_agree = int(group["agree"].sum())
-        lower, upper = _calculate_wilson_interval(n_agree, group.height, confidence_level)
+        group_weights = get_weights(group)
+        agreement_rate = calculate_weighted_rate(group["agree"].to_numpy(), group_weights)
+        lower, upper = calculate_weighted_wilson_interval(
+            agreement_rate, group_weights, group.height, confidence_level
+        )
         min_words, max_words = int(group["word_count"].min()), int(group["word_count"].max())  # type: ignore[arg-type]
         rows.append(
             {
@@ -592,7 +604,7 @@ def analyze_by_text_length(
                 "min_words": min_words,
                 "max_words": max_words,
                 "n_tweets": group.height,
-                "agreement_rate": n_agree / group.height,
+                "agreement_rate": agreement_rate,
                 "agreement_rate_ci_lower": lower,
                 "agreement_rate_ci_upper": upper,
                 f"mean_confidence_{_HF}": float(group[f"confidence_{_HF}"].mean()),  # type: ignore[arg-type]

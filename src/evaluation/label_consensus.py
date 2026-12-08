@@ -21,19 +21,24 @@ completa). Só o texto normalizado (sem menções/URLs) é exposto.
 """
 
 import logging
-import warnings
 from collections.abc import Mapping, Sequence
 from itertools import combinations
-from typing import Any, cast
+from typing import Any
 
 import numpy as np
 import polars as pl
-from sklearn.exceptions import UndefinedMetricWarning
-from sklearn.metrics import cohen_kappa_score
-from statsmodels.stats.inter_rater import fleiss_kappa
 
 from constants.labels import SENTIMENT_CLASSES, UNDEFINED_LABEL
-from evaluation.llm_comparison import _bootstrap_interval, _calculate_wilson_interval
+from evaluation.llm_comparison import _bootstrap_interval
+from evaluation.weighting import (
+    attach_sample_weights,
+    calculate_weighted_cohen_kappa,
+    calculate_weighted_fleiss_kappa,
+    calculate_weighted_rate,
+    calculate_weighted_wilson_interval,
+    describe_weighting,
+    get_weights,
+)
 from exceptions.data import DataValidationError, EmptyDatasetError
 from labeling.validation import calculate_krippendorff_alpha
 from schemas.labeling import validate_labeled_source
@@ -52,7 +57,9 @@ def _label_column(source_name: str) -> str:
     return f"label_{source_name}"
 
 
-def build_consensus_frame(sources: Mapping[str, pl.DataFrame]) -> pl.DataFrame:
+def build_consensus_frame(
+    sources: Mapping[str, pl.DataFrame], sample_weights: pl.DataFrame | None = None
+) -> pl.DataFrame:
     """Valida as bases e as une pelo ``id``, com a contagem de votos e o nível de consenso.
 
     Parameters
@@ -61,6 +68,11 @@ def build_consensus_frame(sources: Mapping[str, pl.DataFrame]) -> pl.DataFrame:
         Base rotulada de cada rotulador, indexada pelo nome da fonte (pelo menos duas;
         contrato :class:`schemas.labeling.LabeledSourceSchema`). Todas devem conter
         exatamente os mesmos ``id``.
+    sample_weights : pl.DataFrame | None, optional
+        Pesos amostrais (``id`` e ``sample_weight``, ver
+        :func:`evaluation.weighting.read_sample_weights`) da amostra híbrida dos gold sets;
+        acrescenta ``sample_weight`` ao quadro, e as métricas passam a ser ponderadas.
+        ``None`` não pondera, by default None.
 
     Returns
     -------
@@ -116,7 +128,8 @@ def build_consensus_frame(sources: Mapping[str, pl.DataFrame]) -> pl.DataFrame:
             "%d tweet(s) com sentimento indefinido em algum rotulador ficaram fora do consenso.",
             joined.height - defined.height,
         )
-    return _add_consensus_columns(defined.sort("id"), label_columns)
+    consensus = _add_consensus_columns(defined.sort("id"), label_columns)
+    return attach_sample_weights(consensus, sample_weights)
 
 
 def _validate_sources(sources: Mapping[str, pl.DataFrame]) -> None:
@@ -204,31 +217,36 @@ def summarize_consensus_levels(
     Parameters
     ----------
     frame : pl.DataFrame
-        Saída de :func:`build_consensus_frame`.
+        Saída de :func:`build_consensus_frame`; com ``sample_weight``, ``proportion`` é ponderada
+        e o intervalo de Wilson usa o tamanho efetivo de amostra.
     confidence_level : float, optional
         Nível de confiança do intervalo de Wilson, by default 0.95.
 
     Returns
     -------
     pl.DataFrame
-        ``consensus_level``, ``n_tweets``, ``proportion``, ``ci_lower`` e ``ci_upper``,
-        com uma linha por nível de :data:`CONSENSUS_LEVELS` (inclusive os de contagem zero).
+        ``consensus_level``, ``n_tweets`` (contagem da amostra), ``proportion``, ``ci_lower`` e
+        ``ci_upper``, com uma linha por nível de :data:`CONSENSUS_LEVELS` (inclusive os de
+        contagem zero).
 
     Examples
     --------
     >>> summarize_consensus_levels(build_consensus_frame({"a": base, "b": base}))  # doctest: +SKIP
     """
-    total = frame.height
-    counts = dict(frame.group_by("consensus_level").len().iter_rows())
+    weights = get_weights(frame)
+    levels = frame["consensus_level"].to_numpy()
     rows: list[dict[str, Any]] = []
     for level in CONSENSUS_LEVELS:
-        n_tweets = counts.get(level, 0)
-        lower, upper = _calculate_wilson_interval(n_tweets, total, confidence_level)
+        is_level = levels == level
+        proportion = calculate_weighted_rate(is_level, weights)
+        lower, upper = calculate_weighted_wilson_interval(
+            proportion, weights, frame.height, confidence_level
+        )
         rows.append(
             {
                 "consensus_level": level,
-                "n_tweets": n_tweets,
-                "proportion": n_tweets / total,
+                "n_tweets": int(is_level.sum()),
+                "proportion": proportion,
                 "ci_lower": lower,
                 "ci_upper": upper,
             }
@@ -261,18 +279,16 @@ def summarize_consensus_by_class(frame: pl.DataFrame) -> pl.DataFrame:
         row: dict[str, Any] = {"consensus_label": label, "n_tweets": subset.height}
         for level in CONSENSUS_LEVELS:
             row[f"n_{level}"] = subset.filter(pl.col("consensus_level") == level).height
-        row["unanimity_rate"] = row["n_unanimidade"] / subset.height if subset.height else None
+        subset_weights = get_weights(subset)
+        row["unanimity_rate"] = (
+            calculate_weighted_rate(
+                (subset["consensus_level"] == "unanimidade").to_numpy(), subset_weights
+            )
+            if subset.height
+            else None
+        )
         rows.append(row)
     return pl.DataFrame(rows)
-
-
-def _safe_cohen_kappa(labels_a: np.ndarray, labels_b: np.ndarray) -> float | None:
-    """Kappa de Cohen sobre as três classes; ``None`` quando indefinido (sem variação)."""
-    with warnings.catch_warnings():
-        # reamostras com uma única classe em comum são esperadas no bootstrap
-        warnings.simplefilter("ignore", UndefinedMetricWarning)
-        kappa = float(cohen_kappa_score(labels_a, labels_b, labels=list(SENTIMENT_CLASSES)))
-    return None if np.isnan(kappa) else kappa
 
 
 def calculate_pairwise_agreement(
@@ -288,7 +304,8 @@ def calculate_pairwise_agreement(
     Parameters
     ----------
     frame : pl.DataFrame
-        Saída de :func:`build_consensus_frame`.
+        Saída de :func:`build_consensus_frame`; com ``sample_weight``, taxa e Kappa (e os IC por
+        bootstrap) são ponderados. ``n_tweets`` é a contagem da amostra.
     source_names : Sequence[str]
         Rotuladores a comparar par a par.
     n_bootstrap : int, optional
@@ -311,18 +328,31 @@ def calculate_pairwise_agreement(
     """
     rng = np.random.default_rng(random_seed)
     n_tweets = frame.height
+    weights = get_weights(frame)
     resample_indices = rng.integers(0, n_tweets, size=(n_bootstrap, n_tweets))
     rows: list[dict[str, Any]] = []
     for name_a, name_b in combinations(source_names, 2):
         labels_a = frame[_label_column(name_a)].to_numpy()
         labels_b = frame[_label_column(name_b)].to_numpy()
         agree = labels_a == labels_b
-        agreement_boot = agree[resample_indices].mean(axis=1)
+        agreement_boot = np.array(
+            [
+                calculate_weighted_rate(
+                    agree[indices], None if weights is None else weights[indices]
+                )
+                for indices in resample_indices
+            ]
+        )
         kappa_boot = [
-            _safe_cohen_kappa(labels_a[indices], labels_b[indices]) for indices in resample_indices
+            calculate_weighted_cohen_kappa(
+                labels_a[indices],
+                labels_b[indices],
+                None if weights is None else weights[indices],
+            )
+            for indices in resample_indices
         ]
         valid_kappa = np.array([k for k in kappa_boot if k is not None])
-        kappa = _safe_cohen_kappa(labels_a, labels_b)
+        kappa = calculate_weighted_cohen_kappa(labels_a, labels_b, weights)
         agreement_ci = _bootstrap_interval(agreement_boot, confidence_level)
         kappa_ci = (
             _bootstrap_interval(valid_kappa, confidence_level) if valid_kappa.size else (None, None)
@@ -332,7 +362,7 @@ def calculate_pairwise_agreement(
                 "source_a": name_a,
                 "source_b": name_b,
                 "n_tweets": n_tweets,
-                "agreement_rate": float(agree.mean()),
+                "agreement_rate": calculate_weighted_rate(agree, weights),
                 "agreement_ci_lower": agreement_ci[0],
                 "agreement_ci_upper": agreement_ci[1],
                 "cohen_kappa": kappa,
@@ -341,12 +371,6 @@ def calculate_pairwise_agreement(
             }
         )
     return pl.DataFrame(rows, schema_overrides={"cohen_kappa": pl.Float64})
-
-
-def _calculate_fleiss(votes: np.ndarray) -> float | None:
-    """Kappa de Fleiss da tabela tweets x classes; ``None`` quando indefinido."""
-    kappa = float(fleiss_kappa(votes, method="fleiss"))
-    return None if np.isnan(kappa) else kappa
 
 
 def calculate_multi_rater_agreement(
@@ -376,7 +400,8 @@ def calculate_multi_rater_agreement(
     -------
     dict[str, Any]
         ``n_tweets``, ``n_raters``, ``fleiss_kappa`` (+ ``fleiss_kappa_ci``),
-        ``krippendorff_alpha`` e ``unanimity_rate``.
+        ``krippendorff_alpha`` (sem peso), ``unanimity_rate`` e ``weighting``; com
+        ``sample_weight``, Fleiss e unanimidade são ponderados.
 
     Examples
     --------
@@ -386,19 +411,29 @@ def calculate_multi_rater_agreement(
     resample_indices = np.random.default_rng(random_seed).integers(
         0, frame.height, size=(n_bootstrap, frame.height)
     )
-    boot = [_calculate_fleiss(votes[indices]) for indices in resample_indices]
+    weights = get_weights(frame)
+    boot = [
+        calculate_weighted_fleiss_kappa(
+            votes[indices], None if weights is None else weights[indices]
+        )
+        for indices in resample_indices
+    ]
     valid_boot = np.array([value for value in boot if value is not None])
     reliability_data = [frame[_label_column(name)].to_list() for name in source_names]
     return {
         "n_tweets": frame.height,
         "n_raters": len(source_names),
-        "fleiss_kappa": _calculate_fleiss(votes),
+        "fleiss_kappa": calculate_weighted_fleiss_kappa(votes, weights),
         "fleiss_kappa_ci": (
             list(_bootstrap_interval(valid_boot, confidence_level)) if valid_boot.size else None
         ),
+        # o Alpha de Krippendorff não é ponderado: descreve a amostra, não o corpus
         "krippendorff_alpha": calculate_krippendorff_alpha(reliability_data),
-        "unanimity_rate": float(cast("float", (frame["consensus_level"] == "unanimidade").mean())),
+        "unanimity_rate": calculate_weighted_rate(
+            (frame["consensus_level"] == "unanimidade").to_numpy(), weights
+        ),
         "confidence_level": confidence_level,
+        "weighting": describe_weighting(weights, frame.height),
     }
 
 

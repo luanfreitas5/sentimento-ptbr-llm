@@ -45,6 +45,7 @@ from pipelines.comparative_evaluation import (
 from pipelines.features import LEAKAGE_AUDIT_FILE_NAME, run_features_stage
 from pipelines.hypothesaes_analysis import run_hypothesaes_analysis_stage
 from pipelines.ingestion import run_ingestion_stage
+from pipelines.label_consensus import run_label_consensus_stage
 from pipelines.labeling import LabelingSource, run_labeling_stage
 from pipelines.preprocessing import run_preprocessing_stage
 from pipelines.training_classical import run_training_classical_stage
@@ -1023,6 +1024,30 @@ class TestRunComparativeEvaluationStage:
             "huggingface_secondary_vs_gold_unb",
         }
         assert results["huggingface_secondary"].summary["agreement"]["n_tweets"] == 60
+
+    def test_comparison_and_consensus_use_the_gold_sample_weights(
+        self, pipeline_paths: ProjectPaths
+    ) -> None:
+        """Com ``<gold>.sample.csv``, comparação e consenso ponderam pelos pesos amostrais."""
+        _write_comparison_bases(pipeline_paths)
+        gold_ids = read_dataset_file(pipeline_paths.gold_openai_file)["id"].to_list()
+        weights = [float(1 + index % 4) for index in range(len(gold_ids))]
+        pl.DataFrame(
+            {
+                "id": gold_ids,
+                "sampling_part": ["random"] * len(gold_ids),
+                "stratum": ["s"] * len(gold_ids),
+                "sample_weight": weights,
+            }
+        ).write_csv(pipeline_paths.gold_openai_file.with_suffix(".sample.csv"))
+
+        comparison = run_comparative_evaluation_stage(pipeline_paths, n_bootstrap=20)["gold_openai"]
+        consensus = run_label_consensus_stage(pipeline_paths, n_bootstrap=20)
+
+        assert comparison.summary["agreement"]["weighting"]["weighted"] is True
+        assert "sample_weight" in comparison.comparison_frame.columns
+        assert consensus.summary["multi_rater"]["weighting"]["weighted"] is True
+        assert "sample_weight" in consensus.consensus_frame.columns
 
     def test_compares_every_extra_huggingface_model_with_the_primary_and_the_gold_sets(
         self, pipeline_paths: ProjectPaths
