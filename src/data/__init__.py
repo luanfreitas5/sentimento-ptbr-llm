@@ -26,7 +26,7 @@ leakage
 authors
     Tabela ``id -> author_key`` com o autor pseudonimizado (HMAC), usada no split por autor.
 sampler
-    Amostragem aleatória e estratificada para validação humana.
+    Amostragem aleatória, estratificada e híbrida (gold sets) para validação humana.
 writer
     Escrita validada e padronizada em ``data/silver``/``data/gold``.
 catalog
@@ -55,7 +55,7 @@ from data.loader import (
     load_training_example_dataset,
     read_dataset_file,
 )
-from data.sampler import sample_random_subset, sample_stratified_subset
+from data.sampler import sample_hybrid_subset, sample_random_subset, sample_stratified_subset
 from data.splitter import create_stratified_split
 from data.writer import write_dataset, write_labeled_corpus, write_training_example_dataset
 
@@ -74,6 +74,7 @@ __all__: list[str] = [
     "rank_bronze_files",
     "read_dataset_file",
     "read_selected_bronze_paths",
+    "sample_hybrid_subset",
     "sample_random_subset",
     "sample_stratified_subset",
     "write_bronze_catalog",

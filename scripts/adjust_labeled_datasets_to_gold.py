@@ -43,7 +43,7 @@ from exceptions.data import DataNotFoundError, DataValidationError
 from io_utils.csv import read_csv
 from io_utils.json import write_json
 from io_utils.yaml import read_yaml
-from pipelines.labeling import select_gold_sample
+from pipelines.labeling import select_gold_sample_for
 from schemas.labeling import validate_labeled_source
 from utils.hashing import calculate_file_hash
 
@@ -259,10 +259,13 @@ def run_adjustment(paths: ProjectPaths, *, full_corpus: bool = False) -> list[Pa
     sample_ids = (
         None
         if full_corpus
-        else select_gold_sample(
+        else select_gold_sample_for(
+            paths,
             corpus,
             sample_size=gold_config["sample_size"],
             random_seed=gold_config["random_state"],
+            random_fraction=gold_config.get("sampling", {}).get("random_fraction", 1.0),
+            confidence_bins=gold_config.get("sampling", {}).get("confidence_bins", 3),
         )["id"]
     )
     corpus_hash = calculate_file_hash(paths.normalized_corpus_file)

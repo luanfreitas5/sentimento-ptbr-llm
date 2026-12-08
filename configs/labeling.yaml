@@ -120,6 +120,14 @@ confidence:
 gold_sets:
   sample_size: 2000 # tweets da amostra (limitada ao tamanho do corpus)
   random_state: 42
+  # Amostra HÍBRIDA: `random_fraction` da amostra é aleatória simples (estimativas sem ponderar) e o
+  # restante é estratificado por rótulo x faixa de confiança do `huggingface` primário, com o mesmo
+  # número de tweets por estrato (garante classes e faixas raras). Exige `make label-hf` antes dos
+  # gold sets. Os pesos de cada tweet (soma = tamanho do corpus) vão em `<base>.sample.csv`.
+  # `random_fraction: 1.0` volta à amostra aleatória simples. Mudar isso muda os tweets da amostra.
+  sampling:
+    random_fraction: 0.5
+    confidence_bins: 3 # faixas por quantis da confiança do HF primário
   openai:
     model: "gpt-6-luna"
     alias: "GPT-6"

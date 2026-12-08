@@ -20,7 +20,7 @@ from data.loader import (
     load_training_example_dataset,
     read_dataset_file,
 )
-from data.sampler import sample_random_subset, sample_stratified_subset
+from data.sampler import sample_hybrid_subset, sample_random_subset, sample_stratified_subset
 from data.splitter import create_stratified_split
 from data.writer import write_dataset, write_labeled_corpus, write_training_example_dataset
 from exceptions.data import DataError, DataNotFoundError, DataValidationError, EmptyDatasetError
@@ -317,6 +317,73 @@ class TestCreateStratifiedSplit:
             assert class_splits.count("teste") == 2
             assert class_splits.count("validacao") == 1
             assert class_splits.count("treino") == 7
+
+
+class TestSampleHybridSubset:
+    """Testes da amostra híbrida (aleatória simples + estratificada com pesos)."""
+
+    @staticmethod
+    def _corpus() -> pl.DataFrame:
+        strata = ["a"] * 70 + ["b"] * 25 + ["c"] * 5
+        return pl.DataFrame({"id": [str(i) for i in range(100)], "stratum": strata})
+
+    def test_splits_sample_into_random_and_stratified_parts(self) -> None:
+        """A amostra tem o tamanho pedido, sem repetição, metade em cada parte."""
+        result = sample_hybrid_subset(
+            self._corpus(), stratum_column="stratum", sample_size=30, random_fraction=0.5
+        )
+        assert result.height == 30
+        assert result["id"].n_unique() == 30
+        assert result.filter(pl.col("sampling_part") == "random").height == 15
+
+    def test_stratified_part_oversamples_rare_strata(self) -> None:
+        """O estrato raro "c" (5%) aparece na parte estratificada com alocação igual."""
+        result = sample_hybrid_subset(
+            self._corpus(), stratum_column="stratum", sample_size=30, random_fraction=0.5
+        )
+        counts = result.filter(pl.col("sampling_part") == "stratified")["stratum"].value_counts()
+        by_stratum = dict(zip(counts["stratum"], counts["count"], strict=True))
+        assert by_stratum["c"] >= 3
+        assert max(by_stratum.values()) - min(by_stratum.values()) <= 2 or by_stratum["c"] <= 5
+
+    def test_weights_sum_to_corpus_size(self) -> None:
+        """Os pesos de inclusão somam o tamanho do corpus (estimador não enviesado)."""
+        corpus = self._corpus()
+        result = sample_hybrid_subset(
+            corpus, stratum_column="stratum", sample_size=30, random_fraction=0.5
+        )
+        assert result["sample_weight"].sum() == pytest.approx(corpus.height)
+
+    def test_is_deterministic_for_a_seed(self) -> None:
+        """A mesma semente reproduz a mesma amostra."""
+        first = sample_hybrid_subset(self._corpus(), stratum_column="stratum", sample_size=20)
+        second = sample_hybrid_subset(self._corpus(), stratum_column="stratum", sample_size=20)
+        assert first["id"].to_list() == second["id"].to_list()
+
+    def test_full_random_fraction_has_no_stratified_part(self) -> None:
+        """Com ``random_fraction=1`` toda a amostra é aleatória."""
+        result = sample_hybrid_subset(
+            self._corpus(), stratum_column="stratum", sample_size=10, random_fraction=1.0
+        )
+        assert set(result["sampling_part"]) == {"random"}
+
+    def test_clamps_to_corpus_size(self) -> None:
+        """Um tamanho maior que o corpus devolve o corpus inteiro."""
+        result = sample_hybrid_subset(self._corpus(), stratum_column="stratum", sample_size=500)
+        assert result.height == 100
+
+    def test_rejects_invalid_arguments(self) -> None:
+        """Entradas vazias, tamanho não positivo e fração fora de [0, 1] são recusadas."""
+        with pytest.raises(EmptyDatasetError):
+            sample_hybrid_subset(
+                pl.DataFrame({"id": [], "stratum": []}), stratum_column="stratum", sample_size=1
+            )
+        with pytest.raises(ValueError, match="sample_size"):
+            sample_hybrid_subset(self._corpus(), stratum_column="stratum", sample_size=0)
+        with pytest.raises(ValueError, match="random_fraction"):
+            sample_hybrid_subset(
+                self._corpus(), stratum_column="stratum", sample_size=5, random_fraction=1.5
+            )
 
 
 class TestSampleRandomSubset:

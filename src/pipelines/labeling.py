@@ -33,6 +33,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 
 from config.paths import ProjectPaths
@@ -43,8 +44,10 @@ from constants.labels import (
     UNDEFINED_LABEL,
 )
 from data.loader import read_dataset_file
+from data.sampler import sample_hybrid_subset
 from data.writer import write_dataset, write_labeled_corpus
 from exceptions.configuration import InvalidConfigurationError
+from exceptions.data import DataNotFoundError
 from io_utils.csv import write_csv
 from io_utils.json import write_json
 from labeling.checkpoint import build_checkpoint_path
@@ -92,6 +95,12 @@ class LabelingSource:
         ``None`` rotula todo o corpus, by default None.
     sample_seed : int, optional
         Semente da amostra, by default 42.
+    random_fraction : float, optional
+        Fração da amostra sorteada de forma aleatória simples; o restante é estratificado por
+        rótulo × faixa de confiança do ``huggingface`` primário (amostra híbrida, ver
+        :func:`select_gold_sample`). ``1.0`` mantém a amostra aleatória simples, by default 1.0.
+    confidence_bins : int, optional
+        Faixas (por quantis) de confiança do estrato da parte estratificada, by default 3.
     reasoning_effort : str | None, optional
         Esforço de raciocínio do modelo (registrado nos metadados), by default None.
     sort_by_length : bool, optional
@@ -116,6 +125,8 @@ class LabelingSource:
     n_parallel_batches: int = 1
     sample_size: int | None = None
     sample_seed: int = 42
+    random_fraction: float = 1.0
+    confidence_bins: int = 3
     reasoning_effort: str | None = None
     sort_by_length: bool = False
     max_padded_chars: int | None = None
@@ -165,13 +176,56 @@ def resolve_labeled_source_path(paths: ProjectPaths, source_name: str) -> Path:
     )
 
 
+_NO_LABEL_STRATUM = "sem_rotulo"
+
+
+def _build_strata(
+    corpus: pl.DataFrame, reference: pl.DataFrame, *, confidence_bins: int
+) -> pl.Series:
+    """Estrato de cada tweet: rótulo × faixa de confiança do rotulador de referência.
+
+    As faixas são quantis da confiança em toda a referência; tweets sem rótulo na
+    referência caem no estrato ``sem_rotulo``.
+    """
+    labels = reference.select(
+        pl.col("id").cast(pl.String), "sentiment_label", "confidence_score"
+    ).unique(subset=["id"], keep="first")
+    confidence = labels["confidence_score"].drop_nulls().to_numpy()
+    edges = (
+        np.quantile(confidence, np.linspace(0, 1, confidence_bins + 1)[1:-1])
+        if confidence.size and confidence_bins > 1
+        else np.array([])
+    )
+    joined = corpus.select("id").join(labels, on="id", how="left")
+    bin_index = np.searchsorted(
+        edges, joined["confidence_score"].fill_null(0.0).to_numpy(), side="right"
+    )
+    return pl.Series(
+        "stratum",
+        [
+            _NO_LABEL_STRATUM if label is None else f"{label}|c{bin_}"
+            for label, bin_ in zip(joined["sentiment_label"].to_list(), bin_index, strict=True)
+        ],
+    )
+
+
 def select_gold_sample(
-    normalized_corpus: pl.DataFrame, *, sample_size: int, random_seed: int
+    normalized_corpus: pl.DataFrame,
+    *,
+    sample_size: int,
+    random_seed: int,
+    random_fraction: float = 1.0,
+    reference: pl.DataFrame | None = None,
+    confidence_bins: int = 3,
 ) -> pl.DataFrame:
     """Seleciona a amostra do corpus rotulada pelos gold sets.
 
     A amostra é determinística (ordena por ``id`` antes de sortear), logo os dois gold sets
-    cobrem exatamente os mesmos tweets.
+    cobrem exatamente os mesmos tweets. Com ``random_fraction < 1`` ela é **híbrida**
+    (:func:`data.sampler.sample_hybrid_subset`): parte aleatória simples e parte estratificada
+    por rótulo × faixa de confiança do rotulador de referência (``huggingface`` primário),
+    com igual número de tweets por estrato. Nesse caso o resultado traz ``sampling_part`` e
+    ``sample_weight`` (pesos que somam o tamanho do corpus, para estimativas não enviesadas).
 
     Parameters
     ----------
@@ -181,11 +235,23 @@ def select_gold_sample(
         Tamanho da amostra; limitado ao tamanho do corpus.
     random_seed : int
         Semente do sorteio.
+    random_fraction : float, optional
+        Fração aleatória simples da amostra; ``1.0`` é a amostra aleatória simples, by default 1.0.
+    reference : pl.DataFrame | None, optional
+        Base rotulada de todo o corpus (``id``, ``sentiment_label``, ``confidence_score``);
+        obrigatória quando ``random_fraction < 1``, by default None.
+    confidence_bins : int, optional
+        Faixas de confiança dos estratos, by default 3.
 
     Returns
     -------
     pl.DataFrame
         Amostra ordenada por ``id``.
+
+    Raises
+    ------
+    ValueError
+        Se ``random_fraction < 1`` e ``reference`` não for informada.
 
     Examples
     --------
@@ -193,8 +259,78 @@ def select_gold_sample(
     1
     """
     ordered = normalized_corpus.with_columns(pl.col("id").cast(pl.String)).sort("id")
-    n_rows = min(sample_size, ordered.height)
-    return ordered.sample(n=n_rows, seed=random_seed).sort("id")
+    if random_fraction >= 1.0:
+        n_rows = min(sample_size, ordered.height)
+        return ordered.sample(n=n_rows, seed=random_seed).sort("id")
+    if reference is None:
+        raise ValueError("a amostra híbrida (random_fraction < 1) exige a base de referência")
+    stratified = ordered.with_columns(
+        _build_strata(ordered, reference, confidence_bins=confidence_bins)
+    )
+    sampled = sample_hybrid_subset(
+        stratified,
+        stratum_column="stratum",
+        sample_size=sample_size,
+        random_fraction=random_fraction,
+        random_seed=random_seed,
+    )
+    return sampled.sort("id")
+
+
+def _read_reference_labels(paths: ProjectPaths) -> pl.DataFrame:
+    """Lê a base do ``huggingface`` primário (rotula todo o corpus) usada para estratificar."""
+    reference_path = paths.huggingface_labeled_file
+    if not reference_path.is_file():
+        raise DataNotFoundError(
+            f"{reference_path} — a amostra híbrida dos gold sets estratifica pelo rótulo e pela "
+            "confiança do `huggingface` primário: rode antes `make label-hf`"
+        )
+    return read_dataset_file(reference_path)
+
+
+def select_gold_sample_for(
+    paths: ProjectPaths,
+    normalized_corpus: pl.DataFrame,
+    *,
+    sample_size: int,
+    random_seed: int,
+    random_fraction: float = 1.0,
+    confidence_bins: int = 3,
+) -> pl.DataFrame:
+    """Seleciona a amostra dos gold sets, lendo a base de referência quando ela é híbrida.
+
+    Parameters
+    ----------
+    paths : ProjectPaths
+        Caminhos resolvidos do projeto.
+    normalized_corpus : pl.DataFrame
+        Corpus normalizado.
+    sample_size, random_seed, random_fraction, confidence_bins
+        Como em :func:`select_gold_sample`.
+
+    Returns
+    -------
+    pl.DataFrame
+        Amostra ordenada por ``id``.
+
+    Raises
+    ------
+    DataNotFoundError
+        Se a amostra for híbrida e ``tweets_data_huggingface`` ainda não existir.
+
+    Examples
+    --------
+    >>> select_gold_sample_for(paths, corpus, sample_size=2000, random_seed=42)  # doctest: +SKIP
+    """
+    reference = _read_reference_labels(paths) if random_fraction < 1.0 else None
+    return select_gold_sample(
+        normalized_corpus,
+        sample_size=sample_size,
+        random_seed=random_seed,
+        random_fraction=random_fraction,
+        reference=reference,
+        confidence_bins=confidence_bins,
+    )
 
 
 def _build_metadata_path(labeled_source_path: Path) -> Path:
@@ -220,6 +356,16 @@ def _write_source_metadata(
             "generated_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         },
         _build_metadata_path(output_path),
+    )
+
+
+def _write_sample_manifest(sample: pl.DataFrame, output_path: Path) -> None:
+    """Grava ``<base>.sample.csv`` (``id``, parte, estrato, peso) quando a amostra é híbrida."""
+    if "sample_weight" not in sample.columns:
+        return
+    write_csv(
+        sample.select("id", "sampling_part", "stratum", "sample_weight"),
+        output_path.with_suffix(".sample.csv"),
     )
 
 
@@ -264,9 +410,15 @@ def label_source(
     """
     output_path = resolve_labeled_source_path(paths, source.name)
     if source.sample_size is not None:
-        normalized_corpus = select_gold_sample(
-            normalized_corpus, sample_size=source.sample_size, random_seed=source.sample_seed
+        normalized_corpus = select_gold_sample_for(
+            paths,
+            normalized_corpus,
+            sample_size=source.sample_size,
+            random_seed=source.sample_seed,
+            random_fraction=source.random_fraction,
+            confidence_bins=source.confidence_bins,
         )
+        _write_sample_manifest(normalized_corpus, output_path)
         logger.info(
             "Gold set '%s': amostra de %d tweet(s) (semente %d).",
             source.name,

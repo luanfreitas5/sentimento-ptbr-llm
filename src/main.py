@@ -640,6 +640,12 @@ def _resolve_sample_size(args: argparse.Namespace, default: int | None) -> int |
     return None if requested == _ALL_SAMPLE_OPTION else int(requested)
 
 
+def _read_sampling_config(gold_config: dict[str, Any]) -> tuple[float, int]:
+    """Lê ``gold_sets.sampling``: fração aleatória e faixas de confiança da amostra híbrida."""
+    sampling = gold_config.get("sampling", {})
+    return float(sampling.get("random_fraction", 1.0)), int(sampling.get("confidence_bins", 3))
+
+
 def _build_huggingface_source(
     labeling_config: dict[str, Any],
     settings: Settings,
@@ -697,6 +703,8 @@ def _build_huggingface_source(
         deduplicate_texts=True,
         sample_size=sample_size,
         sample_seed=gold_config["random_state"],
+        random_fraction=_read_sampling_config(gold_config)[0],
+        confidence_bins=_read_sampling_config(gold_config)[1],
         sort_by_length=True,
         max_padded_chars=resolved_config.get("max_padded_chars"),
     )
@@ -749,6 +757,8 @@ def _build_gold_source(
         n_parallel_batches=oa_config.get("parallel_batches", 1),
         sample_size=_resolve_sample_size(args, gold_config["sample_size"]),
         sample_seed=gold_config["random_state"],
+        random_fraction=_read_sampling_config(gold_config)[0],
+        confidence_bins=_read_sampling_config(gold_config)[1],
         reasoning_effort=reasoning_effort,
     )
 

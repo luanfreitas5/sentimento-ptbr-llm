@@ -394,6 +394,86 @@ class TestRunLabelingStage:
         assert openai_ids == unb_ids
         assert set(openai_ids) <= set(ids)
 
+    def test_hybrid_gold_sample_is_shared_and_writes_weights(
+        self, pipeline_paths: ProjectPaths
+    ) -> None:
+        """Com ``random_fraction < 1`` os gold sets usam a mesma amostra e gravam os pesos."""
+        ids = [str(index) for index in range(40)]
+        write_dataset(
+            pl.DataFrame({"id": ids, "text": ids, "text_normalized": ids}),
+            pipeline_paths.normalized_corpus_file,
+        )
+        write_dataset(
+            pl.DataFrame(
+                {
+                    "id": ids,
+                    "text": ids,
+                    "text_normalized": ids,
+                    "sentiment_label": ["positivo"] * 30 + ["negativo"] * 10,
+                    "confidence_score": [0.5 + index / 100 for index in range(40)],
+                }
+            ),
+            pipeline_paths.huggingface_labeled_file,
+        )
+
+        def _gold(name: str) -> LabelingSource:
+            return LabelingSource(
+                name=name,
+                model_name=f"modelo-{name}",
+                prompt_name="prompt_de_teste",
+                prompt_template='Tweet: "{{TEXTO}}"',
+                temperature=0.0,
+                batch_size=8,
+                open_classifier=lambda: nullcontext(_keyword_classifier),
+                sample_size=10,
+                sample_seed=7,
+                random_fraction=0.5,
+            )
+
+        run_labeling_stage(
+            pipeline_paths,
+            [_gold("gold_openai"), _gold("gold_unb")],
+            select_for_human_validation=False,
+            show_progress=False,
+        )
+
+        openai_ids = read_dataset_file(pipeline_paths.gold_openai_file)["id"].to_list()
+        assert len(openai_ids) == 10
+        assert openai_ids == read_dataset_file(pipeline_paths.gold_unb_file)["id"].to_list()
+        manifest = pl.read_csv(
+            pipeline_paths.gold_openai_file.with_suffix(".sample.csv"),
+            schema_overrides={"id": pl.String},
+        )
+        assert sorted(manifest["id"].to_list()) == openai_ids
+        assert set(manifest["sampling_part"]) == {"random", "stratified"}
+        assert manifest["sample_weight"].sum() == pytest.approx(40)
+
+    def test_hybrid_gold_sample_requires_the_primary_huggingface_base(
+        self, pipeline_paths: ProjectPaths
+    ) -> None:
+        """Sem ``tweets_data_huggingface`` a amostra híbrida falha cedo e orienta a gerá-lo."""
+        ids = [str(index) for index in range(10)]
+        write_dataset(
+            pl.DataFrame({"id": ids, "text": ids, "text_normalized": ids}),
+            pipeline_paths.normalized_corpus_file,
+        )
+        source = LabelingSource(
+            name="gold_openai",
+            model_name="m",
+            prompt_name="p",
+            prompt_template='Tweet: "{{TEXTO}}"',
+            temperature=0.0,
+            batch_size=8,
+            open_classifier=lambda: nullcontext(_keyword_classifier),
+            sample_size=4,
+            random_fraction=0.5,
+        )
+
+        with pytest.raises(DataNotFoundError, match="label-hf"):
+            run_labeling_stage(
+                pipeline_paths, [source], select_for_human_validation=False, show_progress=False
+            )
+
     def test_skips_downstream_corpus_when_huggingface_base_has_no_matching_labels(
         self, pipeline_paths: ProjectPaths
     ) -> None:
