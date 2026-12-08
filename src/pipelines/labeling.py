@@ -268,14 +268,13 @@ def select_gold_sample(
     stratified = ordered.with_columns(
         _build_strata(ordered, reference, confidence_bins=confidence_bins)
     )
-    sampled = sample_hybrid_subset(
+    return sample_hybrid_subset(
         stratified,
         stratum_column="stratum",
         sample_size=sample_size,
         random_fraction=random_fraction,
         random_seed=random_seed,
-    )
-    return sampled.sort("id")
+    ).sort("id")
 
 
 def _read_reference_labels(paths: ProjectPaths) -> pl.DataFrame:

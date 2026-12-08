@@ -6,6 +6,7 @@ da rotulagem automática antes do uso em treinamento.
 """
 
 import logging
+from operator import itemgetter
 
 import polars as pl
 
@@ -162,7 +163,7 @@ def _allocate_equally(capacities: dict[str, int], total: int) -> dict[str, int]:
     """
     allocation: dict[str, int] = {}
     remaining = min(total, sum(capacities.values()))
-    ordered = sorted(capacities.items(), key=lambda item: (item[1], item[0]))
+    ordered = sorted(capacities.items(), key=itemgetter(1, 0))
     for position, (stratum, capacity) in enumerate(ordered):
         quota = remaining // (len(ordered) - position)
         allocation[stratum] = min(capacity, quota)
