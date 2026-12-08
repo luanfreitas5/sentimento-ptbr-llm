@@ -103,6 +103,16 @@ def parse_arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument("-w", "--max-workers", type=int, default=None, help="Máximo de processos.")
     parser.add_argument(
+        "-p",
+        "--portuguese-filter",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help=(
+            "Aplica (padrão) ou desliga (--no-portuguese-filter) o filtro heurístico de "
+            "idioma por stopwords no preprocess. Desligado, mantém textos em pt e não pt."
+        ),
+    )
+    parser.add_argument(
         "-n",
         "--label-sample-size",
         default=None,
@@ -152,7 +162,11 @@ def load_tweets_csv(csv_path: Path) -> pl.DataFrame:
 
 
 def run_preprocess_step(
-    paths: ProjectPaths, csv_path: Path, *, max_workers: int | None = None
+    paths: ProjectPaths,
+    csv_path: Path,
+    *,
+    max_workers: int | None = None,
+    apply_portuguese_filter: bool = True,
 ) -> Path:
     """Normaliza o CSV bronze e grava o corpus normalizado (silver).
 
@@ -164,6 +178,8 @@ def run_preprocess_step(
         Caminho do ``tweets_data.csv``.
     max_workers : int | None, optional
         Repassado a :func:`preprocessing.pipeline.run_preprocessing_pipeline`, by default None.
+    apply_portuguese_filter : bool, optional
+        Se ``False``, desliga o filtro heurístico de idioma, by default True.
 
     Returns
     -------
@@ -175,7 +191,9 @@ def run_preprocess_step(
     >>> run_preprocess_step(paths, DEFAULT_CSV_PATH)  # doctest: +SKIP
     """
     tweets = load_tweets_csv(csv_path)
-    normalized = run_preprocessing_pipeline(tweets, max_workers=max_workers)
+    normalized = run_preprocessing_pipeline(
+        tweets, max_workers=max_workers, apply_portuguese_filter=apply_portuguese_filter
+    )
     write_dataset(normalized, paths.normalized_corpus_file)
     logger.info(
         "preprocess concluído: %d/%d tweet(s) mantido(s) -> %s",
@@ -238,7 +256,12 @@ def run_tweets_data_pipeline(argv: Sequence[str] | None = None) -> None:
     for step in args.steps:
         logger.info("Executando etapa '%s'...", step)
         if step == "preprocess":
-            run_preprocess_step(load_project_paths(), args.csv, max_workers=args.max_workers)
+            run_preprocess_step(
+                load_project_paths(),
+                args.csv,
+                max_workers=args.max_workers,
+                apply_portuguese_filter=args.portuguese_filter,
+            )
             continue
         if step == "pseudonymize-authors":
             run_pseudonymize_authors_step(load_project_paths(), args.csv)
