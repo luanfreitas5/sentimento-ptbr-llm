@@ -1,0 +1,34 @@
+{
+  "title": "sentimento-ptbr-llm: análise de sentimentos em tweets em português brasileiro com ML clássico, Transformers e LLMs locais",
+  "upload_type": "software",
+  "description": "Estudo comparativo entre aprendizado de máquina clássico, Deep Learning/Transformers e LLMs locais para análise de sentimentos (positivo, negativo e neutro) em tweets em português brasileiro, com avaliação contra conjuntos de referência (gold sets), intervalos de confiança e testes de significância estatística.",
+  "version": "0.6.0",
+  "language": "por",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Freitas, Luan"
+    }
+  ],
+  "keywords": [
+    "nlp",
+    "sentiment-analysis",
+    "portuguese",
+    "pt-br",
+    "twitter",
+    "llm",
+    "transformers",
+    "bertimbau",
+    "machine-learning",
+    "deep-learning",
+    "ollama",
+    "mlops"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/luanfreitas5/sentimento-ptbr-llm",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

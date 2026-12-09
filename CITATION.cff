@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "Se você utilizar este software ou os resultados dele derivados em trabalhos acadêmicos, cite-o conforme os metadados abaixo."
+title: "sentimento-ptbr-llm: análise de sentimentos em tweets em português brasileiro com ML clássico, Transformers e LLMs locais"
+type: software
+version: 0.6.0
+date-released: "2026-11-17"
+authors:
+  - family-names: Freitas
+    given-names: Luan
+    email: luan.mgf@gmail.com
+    # orcid: "https://orcid.org/0000-0000-0000-0000"  # TODO: preencher
+    # affiliation: "..."                               # TODO: preencher
+repository-code: "https://github.com/luanfreitas5/sentimento-ptbr-llm"
+license: MIT
+abstract: >-
+  Estudo comparativo entre aprendizado de máquina clássico, Deep Learning/Transformers
+  e LLMs locais para análise de sentimentos (positivo, negativo e neutro) em tweets
+  em português brasileiro, com avaliação contra conjuntos de referência (gold sets),
+  intervalos de confiança e testes de significância estatística.
+keywords:
+  - nlp
+  - sentiment-analysis
+  - portuguese
+  - pt-br
+  - twitter
+  - llm
+  - transformers
+  - bertimbau
+  - machine-learning
+  - deep-learning
+  - ollama
+  - mlops
+# Após criar a release no GitHub e o Zenodo gerar o DOI, descomente e preencha:
+# doi: "10.5281/zenodo.XXXXXXX"

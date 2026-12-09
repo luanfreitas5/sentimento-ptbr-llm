@@ -494,8 +494,11 @@ version = "0.6.0"
 version_files = [
     "pyproject.toml:version",
     "src/__init__.py:__version__",
-    "configs/config.yaml:version"
+    "configs/config.yaml:version",
+    "CITATION.cff:^version:",
+    ".zenodo.json:\"version\""
 ]
 tag_format = "v$version"
+pre_bump_hooks = ["python scripts/update_citation_date.py"]  # atualiza date-released no CITATION.cff
 update_changelog_on_bump = true
 major_version_zero = true  # remove quando sair do 0.x
