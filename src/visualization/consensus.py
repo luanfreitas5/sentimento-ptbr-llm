@@ -68,23 +68,36 @@ def plot_pairwise_kappa_heatmap(pairwise: pl.DataFrame, source_names: list[str])
     """
     if pairwise.is_empty():
         raise EmptyDatasetError("concordância par a par")
-    figure, axis = plt.subplots(figsize=(7, 6))
+    # Matriz triangular inferior sem a diagonal: a simetria dobraria os números e a diagonal
+    # (Kappa = 1) não informa nada. Descartam-se a primeira linha e a última coluna (vazias).
+    matrix = _build_kappa_matrix(pairwise, source_names)
+    n_sources = len(source_names)
+    lower = matrix[1:, :-1]
+    mask = np.triu(np.ones((n_sources - 1, n_sources - 1), dtype=bool), k=1)
+    figure, axis = plt.subplots(figsize=(10, 8))
     sns.heatmap(
-        _build_kappa_matrix(pairwise, source_names),
+        lower,
+        mask=mask,
         annot=True,
         fmt=".2f",
+        annot_kws={"fontsize": 12, "fontweight": "bold"},
         vmin=0.0,
         vmax=1.0,
-        cmap="Blues",
-        xticklabels=source_names,
-        yticklabels=source_names,
-        cbar_kws={"label": "Kappa de Cohen"},
+        cmap="viridis",
+        linewidths=1.5,
+        linecolor="white",
+        square=True,
+        xticklabels=source_names[:-1],
+        yticklabels=source_names[1:],
+        cbar_kws={"label": "Kappa de Cohen", "shrink": 0.8},
         ax=axis,
     )
-    axis.set_title("Concordância par a par entre os rotuladores (Kappa de Cohen)")
-    axis.set_xlabel("Rotulador")
-    axis.set_ylabel("Rotulador")
-    axis.tick_params(axis="x", rotation=30)
+    axis.set_title("Concordância par a par entre os rotuladores (Kappa de Cohen)", fontsize=14)
+    axis.set_xlabel("")
+    axis.set_ylabel("")
+    axis.tick_params(axis="both", labelsize=12, length=0)
+    plt.setp(axis.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
+    axis.grid(False)
     figure.tight_layout()
     return figure
 
