@@ -16,7 +16,7 @@ export PYTHONHASHSEED := 42
 	lint typecheck security deadcode complexity docstrings modernize quality \
 	test test-ci install-ci smoke test-all coverage hooks pre-commit update-hooks release docs docs-serve docs-deploy profile clean cache jupyter notebook add remove tree \
 	clean-gold clean-reports clean-outputs clean-notebooks \
-	ingest preprocess rank-bronze preprocess-selected labellabel-hf label-hf-secondary label-hf-extra label-openai compare consensus hypotheses features \
+	ingest preprocess rank-bronze preprocess-selected label label-hf label-hf-secondary label-hf-extra label-openai compare consensus hypotheses features \
 	classical deep transformer llm evaluate report all \
 	patterns diagnostics human-sample human-eval reconstruction install-hypothesaes diag-dry-run diag-hypotheses diag-validate diag-compare gate-figure diag-prompt-v2 diag-all \
 	mlflow app \
