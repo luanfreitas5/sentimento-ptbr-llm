@@ -66,7 +66,8 @@ llm:
   interpreter_model_openai: UnB-Llama-3.3-70B-Instruct
   annotator_model_openai: UnB-Llama-3.3-70B-Instruct
   # ATENÇÃO: llama3.2:1b NÃO segue o formato de anotação (smoke test: 0/6 respostas parseáveis).
-  # Em CPU (Xeon 96 threads), qwen2.5:7b-instruct segue o formato com o prompt curto.
+  # qwen2.5:7b-instruct segue o formato com o prompt curto; o Ollama o executa na GPU quando
+  # disponível (verifique com `ollama ps`) e cai para CPU caso contrário.
   interpreter_model_ollama: qwen2.5:7b-instruct
   annotator_model_ollama: qwen2.5:7b-instruct
   max_concurrency: 4                # limite de requisições simultâneas (semáforo)
