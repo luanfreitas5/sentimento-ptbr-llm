@@ -18,7 +18,7 @@ export PYTHONHASHSEED := 42
 	clean-gold clean-reports clean-outputs clean-notebooks \
 	ingest preprocess rank-bronze preprocess-selected labellabel-hf label-hf-secondary label-hf-extra label-openai compare consensus hypotheses features \
 	classical deep transformer llm evaluate report all \
-	patterns diagnostics human-sample human-eval reconstruction install-hypothesaes diag-dry-run diag-hypotheses diag-validate diag-compare gate-figure \
+	patterns diagnostics human-sample human-eval reconstruction install-hypothesaes diag-dry-run diag-hypotheses diag-validate diag-compare gate-figure diag-prompt-v2 diag-all \
 	mlflow app \
 	docker-build docker-up docker-down docker-ollama \
 	dvc-repro dvc-dag dvc-push dvc-pull \
@@ -273,6 +273,8 @@ export PYTHONPATH := src
 DIAG := uv run python -m diagnostics
 TARGET ?= disagreement
 GOLD ?= gold_openai
+DIAG_TARGETS ?= uncertainty   # alvos percorridos por `make diag-all` (disagreement/gold_error exigem CORPUS=...)
+V2_TARGETS ?= uncertainty     # alvos cujas hipóteses sobreviventes alimentam o prompts/v2.md
 
 patterns:  ## Hipóteses sobre padrões/inconsistências nos rótulos de baixa confiança (HypotheSAEs, modo patterns)
 	$(RUN) --stage hypotheses --hypotheses-mode patterns
@@ -294,6 +296,17 @@ diag-validate:  ## Valida as hipóteses no holdout (Bonferroni) e gera reports/t
 
 diag-compare:  ## Compara os prompts v1 e v2 no gold (GOLD=gold_openai|gold_unb)
 	$(DIAG).comparison --gold $(GOLD)
+
+diag-prompt-v2:  ## Gera prompts/v2.md das hipóteses sobreviventes (V2_TARGETS=...; DRY_RUN=--dry-run só mostra; RULES=<arquivo> usa regras revisadas; OVERWRITE=1 sobrescreve)
+	uv run python scripts/generate_prompt_v2.py --targets $(V2_TARGETS) $(DRY_RUN) $(if $(RULES),--rules-file $(RULES)) $(if $(OVERWRITE),--overwrite)
+
+diag-all:  ## Pipeline do diagnóstico na ordem: hypotheses (pares) -> diag-hypotheses -> diag-validate por alvo (DIAG_TARGETS=...) -> gate-figure. Não gera o v2 (exige rotulagem humana antes)
+	$(MAKE) hypotheses MODE=disagreement
+	@for target in $(DIAG_TARGETS); do \
+		$(MAKE) diag-hypotheses TARGET=$$target || exit 1; \
+		$(MAKE) diag-validate TARGET=$$target || exit 1; \
+	done
+	$(MAKE) gate-figure
 
 gate-figure:  ## Figura-resumo do gate de sanidade (todos os pares modelo x gold) a partir dos resumos de diag-hypotheses
 	$(DIAG).gate_figure
