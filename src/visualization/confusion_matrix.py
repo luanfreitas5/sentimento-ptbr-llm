@@ -85,12 +85,12 @@ def plot_confusion_matrix_heatmap(
             [[format_decimal(value) for value in row] for row in matrix_to_plot]
         )
         value_format = ""
-        color_range: dict[str, float | None] = {"vmin": 0.0, "vmax": 1.0}
+        vmax: float | None = 1.0
     else:
         matrix_to_plot = confusion_matrix
         annotations = True
         value_format = "d"
-        color_range = {"vmin": 0.0, "vmax": None}
+        vmax = None
 
     figure, axis = plt.subplots(figsize=(7, 5.8))
     sns.heatmap(
@@ -106,10 +106,13 @@ def plot_confusion_matrix_heatmap(
         yticklabels=list(labels),
         cbar_kws={"label": "Proporção da linha" if normalize else "Tweets", "shrink": 0.8},
         ax=axis,
-        **color_range,
+        vmin=0.0,
+        vmax=vmax,
     )
     if normalize:
-        axis.collections[0].colorbar.ax.yaxis.set_major_formatter(build_decimal_comma_formatter(1))
+        colorbar = axis.collections[0].colorbar
+        if colorbar is not None:
+            colorbar.ax.yaxis.set_major_formatter(build_decimal_comma_formatter(1))
     axis.tick_params(axis="both", labelsize=12, length=0)
     plt.setp(axis.get_yticklabels(), rotation=0)
     axis.grid(False)

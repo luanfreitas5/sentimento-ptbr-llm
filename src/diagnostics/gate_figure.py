@@ -124,7 +124,10 @@ def read_gate_summaries(diagnostics_dir: Path, golds: Sequence[str]) -> pl.DataF
                 continue
             gate = parse_gate_summary(summary_file.read_text(encoding="utf-8"))
             rows.append(
-                {"model": pair["model"], "gold": pair["gold"], "target": target["target"], **gate}
+                {"model": pair["model"]}
+                | {"gold": pair["gold"]}
+                | {"target": target["target"]}
+                | gate
             )
     if not rows:
         raise DataNotFoundError(f"resumos do gate em {diagnostics_dir}")
@@ -186,7 +189,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     >>> main([])  # doctest: +SKIP
     0
     """
-    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args(argv)
+    argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0]).parse_args(argv)
     configure_environment_variables()
     configure_logging()
     run_gate_figure(load_project_paths())
