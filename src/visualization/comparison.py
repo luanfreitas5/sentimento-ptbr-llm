@@ -15,13 +15,20 @@ import numpy as np
 import polars as pl
 import seaborn as sns
 from matplotlib.figure import Figure
+from matplotlib.patches import Patch
 
 from constants.labels import SENTIMENT_CLASSES
 from evaluation.llm_comparison import MODEL_NAMES
 from exceptions.data import EmptyDatasetError
-from visualization.theme import MODEL_COLOR_PALETTE, SENTIMENT_COLOR_PALETTE
+from visualization.theme import (
+    MODEL_COLOR_PALETTE,
+    SENTIMENT_COLOR_PALETTE,
+    format_decimal,
+)
 
 _HF, _OA = MODEL_NAMES
+_OPPOSITE_POLARITY_COLOR = "#D55E00"
+_NEUTRAL_INVOLVED_COLOR = "#56B4E9"
 DEFAULT_REFERENCE_LABEL = "Gold set (API)"
 DEFAULT_PRIMARY_LABEL = "LLM Hugging Face"
 
@@ -216,10 +223,16 @@ def plot_agreement_by_text_length(length_analysis: pl.DataFrame) -> Figure:
         color=SENTIMENT_COLOR_PALETTE["positivo"],
     )
     axis.set_title("Concordância entre os modelos por tamanho do texto (IC de Wilson)")
-    axis.set_xlabel("Faixa de tamanho do texto normalizado")
+    axis.set_xticks(
+        range(len(length_analysis)),
+        [
+            str(name).replace(" palavras", "").replace("-", "–")
+            for name in length_analysis["length_bin"]
+        ],
+    )
+    axis.set_xlabel("Tamanho do texto normalizado (palavras)")
     axis.set_ylabel("Concordância (%)")
     axis.set_ylim(0, 100)
-    axis.tick_params(axis="x", rotation=20)
     figure.tight_layout()
     return figure
 
@@ -270,8 +283,31 @@ def plot_divergence_transitions(
         f"{hf} → {oa}"
         for hf, oa in zip(top[f"label_{_HF}"].to_list(), top[f"label_{_OA}"].to_list(), strict=True)
     ]
-    figure, axis = plt.subplots(figsize=(8, 4.5))
-    axis.barh(names[::-1], top["n_tweets"].to_list()[::-1], color=MODEL_COLOR_PALETTE[_HF])
+    counts = top["n_tweets"].to_list()
+    # destaque: troca de polaridade (negativo <-> positivo) vs. trocas que envolvem o neutro
+    opposite = [
+        {hf, oa} == {"negativo", "positivo"}
+        for hf, oa in zip(top[f"label_{_HF}"].to_list(), top[f"label_{_OA}"].to_list(), strict=True)
+    ]
+    colors = [_OPPOSITE_POLARITY_COLOR if flag else _NEUTRAL_INVOLVED_COLOR for flag in opposite]
+    total = int(transitions["n_tweets"].sum())
+    figure, axis = plt.subplots(figsize=(8.5, 4.8))
+    bars = axis.barh(names[::-1], counts[::-1], color=colors[::-1])
+    axis.bar_label(
+        bars,
+        labels=[f"{n} ({format_decimal(100 * n / total, 1)}%)" for n in counts[::-1]],
+        padding=4,
+        fontsize=10,
+    )
+    axis.set_xlim(0, max(counts) * 1.25)
+    axis.grid(axis="y", visible=False)
+    axis.legend(
+        handles=[
+            Patch(color=_OPPOSITE_POLARITY_COLOR, label="Polaridade oposta"),
+            Patch(color=_NEUTRAL_INVOLVED_COLOR, label="Envolve o neutro"),
+        ],
+        loc="lower right",
+    )
     axis.set_title(f"Principais diferenças de classificação ({primary_label} → {reference_label})")
     axis.set_xlabel("Tweets divergentes")
     axis.set_ylabel(f"Classe atribuída ({primary_label} → {reference_label})")

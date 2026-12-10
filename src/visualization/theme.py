@@ -12,6 +12,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import seaborn as sns
 from matplotlib.figure import Figure
+from matplotlib.ticker import FuncFormatter
 
 from config.paths import load_project_paths
 from constants.labels import NEGATIVE_LABEL, NEUTRAL_LABEL, POSITIVE_LABEL
@@ -43,6 +44,50 @@ CATEGORY_COLOR_PALETTE: dict[str, str] = {
 FIGURE_DPI = 300
 
 
+def format_decimal(value: float, digits: int = 2) -> str:
+    """Formata um número com vírgula decimal (padrão pt-BR), para rótulos e anotações.
+
+    Parameters
+    ----------
+    value : float
+        Valor a formatar.
+    digits : int, optional
+        Casas decimais, by default 2.
+
+    Returns
+    -------
+    str
+        Número com vírgula decimal (ex.: ``"0,79"``).
+
+    Examples
+    --------
+    >>> format_decimal(0.789)
+    '0,79'
+    """
+    return f"{value:.{digits}f}".replace(".", ",")
+
+
+def build_decimal_comma_formatter(digits: int = 2) -> FuncFormatter:
+    """Formatador de eixo que mostra os valores com vírgula decimal (padrão pt-BR).
+
+    Parameters
+    ----------
+    digits : int, optional
+        Casas decimais, by default 2.
+
+    Returns
+    -------
+    matplotlib.ticker.FuncFormatter
+        Para ``axis.xaxis.set_major_formatter`` ou ``axis.yaxis.set_major_formatter``.
+
+    Examples
+    --------
+    >>> build_decimal_comma_formatter(1)(0.5, 0)
+    '0,5'
+    """
+    return FuncFormatter(lambda value, _position: format_decimal(value, digits))
+
+
 def apply_project_theme() -> None:
     """Aplica o tema visual padrão do projeto (``seaborn``) aos gráficos subsequentes.
 
@@ -57,6 +102,8 @@ def apply_project_theme() -> None:
     sns.set_theme(
         style="whitegrid", context="notebook", palette=list(SENTIMENT_COLOR_PALETTE.values())
     )
+    # grade discreta: não compete com os dados (grade padrão do seaborn é espessa e escura)
+    plt.rcParams.update({"grid.color": "#DDDDDD", "grid.linewidth": 0.6})
 
 
 def save_figure(

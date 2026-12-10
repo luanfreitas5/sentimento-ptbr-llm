@@ -15,11 +15,20 @@ from evaluation.llm_comparison import MODEL_NAMES
 from evaluation.reference_agreement import MACRO_LABEL
 from exceptions.data import EmptyDatasetError
 from visualization.comparison import DEFAULT_PRIMARY_LABEL, DEFAULT_REFERENCE_LABEL
-from visualization.theme import MODEL_COLOR_PALETTE
+from visualization.theme import (
+    MODEL_COLOR_PALETTE,
+    build_decimal_comma_formatter,
+    format_decimal,
+)
 
 _HF, _OA = MODEL_NAMES
 _METRIC_COLORS: dict[str, str] = {"precision": "#56B4E9", "recall": "#E69F00", "f1": "#009E73"}
 _METRIC_LABELS: dict[str, str] = {"precision": "Precisão", "recall": "Revocação", "f1": "F1"}
+# hachuras: a métrica também é distinguível em escala de cinza
+_METRIC_HATCHES: dict[str, str] = {"precision": "", "recall": "//", "f1": ".."}
+_MODEL_MARKERS: dict[str, str] = {"huggingface": "o", "openai": "s"}
+_MODEL_LINESTYLES: dict[str, str] = {"huggingface": "-", "openai": "--"}
+_CONFIDENCE_DODGE = 0.06
 DEFAULT_MINIMUM_CELL_TWEETS = 30
 
 
@@ -97,18 +106,22 @@ def plot_per_class_metrics(
             yerr=error,
             capsize=3,
             color=_METRIC_COLORS[metric],
+            hatch=_METRIC_HATCHES[metric],
+            edgecolor="white",
             label=_METRIC_LABELS[metric],
         )
-        axis.bar_label(bars, fmt="%.2f", fontsize=8, padding=2)
+        axis.bar_label(
+            bars, labels=[format_decimal(value) for value in values], fontsize=10, padding=2
+        )
     axis.axvline(labels.index(MACRO_LABEL) - 0.5, color="#555555", linewidth=0.8, linestyle=":")
     axis.set_xticks(positions, labels)
     axis.set_ylim(0, 1.1)
+    axis.set_yticks(np.arange(0, 1.01, 0.2))
+    axis.yaxis.set_major_formatter(build_decimal_comma_formatter(1))
     axis.set_title(f"{primary_label} vs. {reference_label}: métricas por classe (F1 com IC)")
     axis.set_xlabel(f"Classe atribuída por {reference_label}")
     axis.set_ylabel("Valor da métrica")
-    axis.legend(
-        title="Métrica", loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3, frameon=False
-    )
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3, frameon=False)
     figure.tight_layout()
     return figure
 
@@ -164,11 +177,13 @@ def plot_agreement_by_confidence(
         .to_list()
     )
     figure, axis = plt.subplots(figsize=(9, 5))
-    for model in MODEL_NAMES:
+    for position, model in enumerate(MODEL_NAMES):
         rows = agreement_by_confidence.filter(pl.col("model") == model)
         rates = rows["agreement_rate"].to_numpy() * 100
+        # deslocamento horizontal: evita que os ICs dos dois modelos se sobreponham
+        shift = (position - (len(MODEL_NAMES) - 1) / 2) * 2 * _CONFIDENCE_DODGE
         axis.errorbar(
-            [bands.index(band) for band in rows["confidence_band"]],
+            [bands.index(band) + shift for band in rows["confidence_band"]],
             rates,
             yerr=np.clip(
                 [
@@ -178,17 +193,18 @@ def plot_agreement_by_confidence(
                 0.0,
                 None,
             ),
-            marker="o",
+            marker=_MODEL_MARKERS[model],
+            linestyle=_MODEL_LINESTYLES[model],
             capsize=4,
             color=MODEL_COLOR_PALETTE[model],
             label=display_names[model],
         )
-    axis.set_xticks(range(len(bands)), bands)
+    axis.set_xticks(range(len(bands)), [band.replace(".", ",") for band in bands])
     axis.set_ylim(0, 100)
     axis.set_title("Concordância entre os modelos por faixa de confiança (IC de Wilson)")
     axis.set_xlabel("Faixa de confiança do próprio modelo")
     axis.set_ylabel("Concordância (%)")
-    axis.legend(title="Confiança de")
+    axis.legend(title="Confiança de", loc="lower right")
     figure.tight_layout()
     return figure
 

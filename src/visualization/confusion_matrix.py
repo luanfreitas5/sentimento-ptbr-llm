@@ -16,6 +16,7 @@ from matplotlib.figure import Figure
 
 from constants.labels import SENTIMENT_CLASSES
 from exceptions.data import EmptyDatasetError
+from visualization.theme import build_decimal_comma_formatter, format_decimal
 
 logger = logging.getLogger(__name__)
 
@@ -80,21 +81,38 @@ def plot_confusion_matrix_heatmap(
             out=np.zeros(confusion_matrix.shape, dtype=float),
             where=row_sums != 0,
         )
-        value_format = ".2f"
+        annotations: np.ndarray | bool = np.array(
+            [[format_decimal(value) for value in row] for row in matrix_to_plot]
+        )
+        value_format = ""
+        color_range: dict[str, float | None] = {"vmin": 0.0, "vmax": 1.0}
     else:
         matrix_to_plot = confusion_matrix
+        annotations = True
         value_format = "d"
+        color_range = {"vmin": 0.0, "vmax": None}
 
-    figure, axis = plt.subplots(figsize=(6, 5))
+    figure, axis = plt.subplots(figsize=(7, 5.8))
     sns.heatmap(
         matrix_to_plot,
-        annot=True,
+        annot=annotations,
         fmt=value_format,
+        annot_kws={"fontsize": 14, "fontweight": "bold"},
         cmap="Blues",
+        square=True,
+        linewidths=1.5,
+        linecolor="white",
         xticklabels=list(labels),
         yticklabels=list(labels),
+        cbar_kws={"label": "Proporção da linha" if normalize else "Tweets", "shrink": 0.8},
         ax=axis,
+        **color_range,
     )
+    if normalize:
+        axis.collections[0].colorbar.ax.yaxis.set_major_formatter(build_decimal_comma_formatter(1))
+    axis.tick_params(axis="both", labelsize=12, length=0)
+    plt.setp(axis.get_yticklabels(), rotation=0)
+    axis.grid(False)
     axis.set_title(title)
     axis.set_xlabel(x_label)
     axis.set_ylabel(y_label)

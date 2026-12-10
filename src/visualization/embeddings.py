@@ -13,9 +13,10 @@ from typing import Any
 
 import matplotlib.pyplot as plt
 import numpy as np
+import seaborn as sns
 from matplotlib.figure import Figure
 
-from constants.labels import SENTIMENT_CLASSES
+from constants.labels import NEUTRAL_LABEL, SENTIMENT_CLASSES
 from exceptions.data import EmptyDatasetError
 from visualization.theme import SENTIMENT_COLOR_PALETTE
 
@@ -72,7 +73,9 @@ def _plot_class_scatter_points(
     class_order : Sequence[str]
         Ordem das classes desenhadas (e da legenda).
     """
-    for class_label in class_order:
+    # o neutro (cinza) é desenhado primeiro, ao fundo: as classes polarizadas ficam visíveis
+    drawing_order = sorted(class_order, key=lambda name: name != NEUTRAL_LABEL)
+    for class_label in drawing_order:
         class_mask = labels_array == class_label
         if not np.any(class_mask):
             continue
@@ -81,8 +84,10 @@ def _plot_class_scatter_points(
             coordinates_2d[class_mask, 1],
             label=class_label,
             color=SENTIMENT_COLOR_PALETTE.get(class_label, "#666666"),
-            alpha=0.7,
-            s=20,
+            alpha=0.55,
+            s=8,
+            linewidths=0,
+            rasterized=True,
         )
 
 
@@ -139,6 +144,16 @@ def plot_embedding_scatter(
     axis.set_xlabel("Dimensão 1")
     axis.set_ylabel("Dimensão 2")
     axis.set_title(title)
-    axis.legend()
+    handles, names = axis.get_legend_handles_labels()
+    ordered = sorted(
+        zip(handles, names, strict=True), key=lambda pair: list(class_order).index(pair[1])
+    )
+    axis.legend(
+        [handle for handle, _ in ordered],
+        [name for _, name in ordered],
+        markerscale=3,
+        frameon=True,
+    )
+    sns.despine(ax=axis)
     figure.tight_layout()
     return figure
