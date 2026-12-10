@@ -189,7 +189,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     >>> main([])  # doctest: +SKIP
     0
     """
-    argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0]).parse_args(argv)
+    argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None).parse_args(
+        argv
+    )
     configure_environment_variables()
     configure_logging()
     run_gate_figure(load_project_paths())
