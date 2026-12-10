@@ -12,6 +12,7 @@ from collections.abc import Sequence
 import matplotlib.pyplot as plt
 import numpy as np
 import seaborn as sns
+from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
 from constants.labels import SENTIMENT_CLASSES
@@ -19,6 +20,30 @@ from exceptions.data import EmptyDatasetError
 from visualization.theme import build_decimal_comma_formatter, format_decimal
 
 logger = logging.getLogger(__name__)
+
+
+def _prepare_matrix(
+    confusion_matrix: np.ndarray, normalize: bool
+) -> tuple[np.ndarray, np.ndarray | bool, str, float | None]:
+    """Devolve matriz, anotações, formato e ``vmax`` do mapa de calor."""
+    if not normalize:
+        return confusion_matrix, True, "d", None
+    row_sums = confusion_matrix.sum(axis=1, keepdims=True)
+    normalized = np.divide(
+        confusion_matrix.astype(float),
+        row_sums,
+        out=np.zeros(confusion_matrix.shape, dtype=float),
+        where=row_sums != 0,
+    )
+    annotations = np.array([[format_decimal(value) for value in row] for row in normalized])
+    return normalized, annotations, "", 1.0
+
+
+def _format_colorbar(axis: Axes) -> None:
+    """Formata a barra de cores com vírgula decimal."""
+    colorbar = axis.collections[0].colorbar
+    if colorbar is not None:
+        colorbar.ax.yaxis.set_major_formatter(build_decimal_comma_formatter(1))
 
 
 def plot_confusion_matrix_heatmap(
@@ -73,24 +98,7 @@ def plot_confusion_matrix_heatmap(
     if confusion_matrix.size == 0:
         raise EmptyDatasetError("confusion_matrix")
 
-    if normalize:
-        row_sums = confusion_matrix.sum(axis=1, keepdims=True)
-        matrix_to_plot = np.divide(
-            confusion_matrix.astype(float),
-            row_sums,
-            out=np.zeros(confusion_matrix.shape, dtype=float),
-            where=row_sums != 0,
-        )
-        annotations: np.ndarray | bool = np.array(
-            [[format_decimal(value) for value in row] for row in matrix_to_plot]
-        )
-        value_format = ""
-        vmax: float | None = 1.0
-    else:
-        matrix_to_plot = confusion_matrix
-        annotations = True
-        value_format = "d"
-        vmax = None
+    matrix_to_plot, annotations, value_format, vmax = _prepare_matrix(confusion_matrix, normalize)
 
     figure, axis = plt.subplots(figsize=(7, 5.8))
     sns.heatmap(
@@ -110,9 +118,7 @@ def plot_confusion_matrix_heatmap(
         vmax=vmax,
     )
     if normalize:
-        colorbar = axis.collections[0].colorbar
-        if colorbar is not None:
-            colorbar.ax.yaxis.set_major_formatter(build_decimal_comma_formatter(1))
+        _format_colorbar(axis)
     axis.tick_params(axis="both", labelsize=12, length=0)
     plt.setp(axis.get_yticklabels(), rotation=0)
     axis.grid(False)

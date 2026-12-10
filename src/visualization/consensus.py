@@ -5,10 +5,13 @@ Desenham as tabelas de :mod:`evaluation.label_consensus` com a paleta do projeto
 para :func:`visualization.theme.save_figure` (PNG 300 dpi + SVG).
 """
 
+from typing import Any
+
 import matplotlib.pyplot as plt
 import numpy as np
 import polars as pl
 import seaborn as sns
+from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 
 from constants.labels import SENTIMENT_CLASSES
@@ -108,6 +111,34 @@ def plot_pairwise_kappa_heatmap(pairwise: pl.DataFrame, source_names: list[str])
     return figure
 
 
+def _compute_error_bars(
+    rows: dict[str, dict[str, Any]], names: list[str]
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Proporções (%) e erros inferior/superior do IC de Wilson, sem valores negativos."""
+    proportions = np.array([100 * rows[name]["proportion"] for name in names])
+    # clip: arredondamento pode deixar a proporção fora do intervalo de Wilson (erro negativo)
+    lower = np.clip(
+        proportions - np.array([100 * rows[name]["ci_lower"] for name in names]), 0, None
+    )
+    upper = np.clip(
+        np.array([100 * rows[name]["ci_upper"] for name in names]) - proportions, 0, None
+    )
+    return proportions, lower, upper
+
+
+def _annotate_bars(axis: Axes, proportions: np.ndarray, upper: np.ndarray) -> None:
+    """Anota a proporção (%) acima de cada barra."""
+    for position, (value, error) in enumerate(zip(proportions, upper, strict=True)):
+        axis.annotate(
+            f"{value:.1f}%",
+            (position, value + error),
+            xytext=(0, 4),
+            textcoords="offset points",
+            ha="center",
+            fontsize=10,
+        )
+
+
 def plot_consensus_levels(levels: pl.DataFrame, n_raters: int) -> Figure:
     """Barras da proporção de tweets em cada nível de consenso, com IC de 95%.
 
@@ -138,14 +169,7 @@ def plot_consensus_levels(levels: pl.DataFrame, n_raters: int) -> Figure:
         raise EmptyDatasetError("níveis de consenso")
     rows = {row["consensus_level"]: row for row in levels.iter_rows(named=True)}
     names = [level for level in CONSENSUS_LEVELS if level in rows]
-    proportions = np.array([100 * rows[name]["proportion"] for name in names])
-    # clip: arredondamento pode deixar a proporção fora do intervalo de Wilson (erro negativo)
-    lower = np.clip(
-        proportions - np.array([100 * rows[name]["ci_lower"] for name in names]), 0, None
-    )
-    upper = np.clip(
-        np.array([100 * rows[name]["ci_upper"] for name in names]) - proportions, 0, None
-    )
+    proportions, lower, upper = _compute_error_bars(rows, names)
     n_tweets = sum(row["n_tweets"] for row in rows.values())
     figure, axis = plt.subplots(figsize=(7, 3.6))
     axis.bar(
@@ -156,15 +180,7 @@ def plot_consensus_levels(levels: pl.DataFrame, n_raters: int) -> Figure:
         color=[_LEVEL_COLORS[name] for name in names],
         edgecolor="white",
     )
-    for position, (value, error) in enumerate(zip(proportions, upper, strict=True)):
-        axis.annotate(
-            f"{value:.1f}%",
-            (position, value + error),
-            xytext=(0, 4),
-            textcoords="offset points",
-            ha="center",
-            fontsize=10,
-        )
+    _annotate_bars(axis, proportions, upper)
     axis.set_ylim(0, float(np.max(proportions + upper)) * 1.15)
     axis.set_title(
         f"Consenso entre {n_raters} rotuladores (n = {n_tweets:,}; IC 95%)".replace(",", ".")

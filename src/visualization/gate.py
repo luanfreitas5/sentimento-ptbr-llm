@@ -5,6 +5,8 @@ do projeto (:mod:`visualization.theme`). A função devolve uma
 :class:`matplotlib.figure.Figure` pronta para :func:`visualization.theme.save_figure`.
 """
 
+from typing import Any
+
 import matplotlib.pyplot as plt
 import polars as pl
 from matplotlib.axes import Axes
@@ -84,23 +86,32 @@ def _draw_panel(axis: Axes, panel: pl.DataFrame, models: list[str], golds: list[
     """Desenha os pontos com IC de cada gold em um painel (deslocados verticalmente)."""
     offsets = [(index - (len(golds) - 1) / 2) * 0.28 for index in range(len(golds))]
     for gold, color, offset in zip(golds, _GOLD_COLORS, offsets, strict=False):
-        rows = {
-            row["model"]: row for row in panel.filter(pl.col("gold") == gold).iter_rows(named=True)
-        }
-        present = [
-            (position, rows[model]) for position, model in enumerate(models) if model in rows
-        ]
-        if not present:
-            continue
-        axis.errorbar(
-            [row["holdout_score"] for _, row in present],
-            [position + offset for position, _ in present],
-            xerr=[
-                [row["holdout_score"] - row["ci_lower"] for _, row in present],
-                [row["ci_upper"] - row["holdout_score"] for _, row in present],
-            ],
-            fmt="o",
-            color=color,
-            capsize=4,
-            label=gold,
-        )
+        present = _collect_present_rows(panel, gold, models)
+        if present:
+            _draw_gold_series(axis, present, gold, color, offset)
+
+
+def _collect_present_rows(
+    panel: pl.DataFrame, gold: str, models: list[str]
+) -> list[tuple[int, dict[str, Any]]]:
+    """Devolve (posição, linha) dos modelos presentes no painel para o gold."""
+    rows = {row["model"]: row for row in panel.filter(pl.col("gold") == gold).iter_rows(named=True)}
+    return [(position, rows[model]) for position, model in enumerate(models) if model in rows]
+
+
+def _draw_gold_series(
+    axis: Axes, present: list[tuple[int, dict[str, Any]]], gold: str, color: str, offset: float
+) -> None:
+    """Desenha os pontos com barras de erro de um gold."""
+    axis.errorbar(
+        [row["holdout_score"] for _, row in present],
+        [position + offset for position, _ in present],
+        xerr=[
+            [row["holdout_score"] - row["ci_lower"] for _, row in present],
+            [row["ci_upper"] - row["holdout_score"] for _, row in present],
+        ],
+        fmt="o",
+        color=color,
+        capsize=4,
+        label=gold,
+    )
