@@ -5,81 +5,85 @@
   },
   "agreement": {
     "n_tweets": 1926,
-    "n_agree": 1179,
-    "n_diverge": 747,
-    "agreement_rate": 0.6121495327102804,
+    "n_agree": 1215,
+    "n_diverge": 711,
+    "agreement_rate": 0.6308411214953271,
     "agreement_rate_ci": [
-      0.5903426791277259,
-      0.632398753894081
+      0.6095534787123572,
+      0.6510903426791277
     ],
-    "divergence_rate": 0.3878504672897196,
+    "divergence_rate": 0.3691588785046729,
     "divergence_rate_ci": [
-      0.36760124610591904,
-      0.40965732087227413
+      0.3489096573208723,
+      0.3904465212876428
     ],
-    "cohen_kappa": 0.3479028237320401,
+    "cohen_kappa": 0.35153664750395414,
     "cohen_kappa_ci": [
-      0.31281042251802965,
-      0.3803647199156484
+      0.31939595021822825,
+      0.3832731613265403
     ],
-    "weighted_kappa_quadratic": 0.43061133571641363,
+    "weighted_kappa_quadratic": 0.4264771726927694,
     "weighted_kappa_quadratic_ci": [
-      0.3916258392784114,
-      0.46949487539513013
+      0.3889459350225366,
+      0.46252209017283485
     ],
-    "opposite_polarity_rate": 0.535475234270415,
+    "opposite_polarity_rate": 0.6413502109704642,
     "confidence_level": 0.95,
     "n_bootstrap": 1000,
     "marginal_homogeneity": {
-      "statistic": 17.555797650625223,
+      "statistic": 207.20726064596383,
       "df": 2.0,
-      "p_value": 0.0001541015395168932
+      "p_value": 0.0
+    },
+    "weighting": {
+      "weighted": false,
+      "effective_sample_size": 1926.0
     }
   },
   "confidence": {
-    "spearman_rho": 0.23532665719669957,
-    "spearman_p_value": 1.2086872990117548e-25,
+    "spearman_rho": 0.2244482942522867,
+    "spearman_p_value": 2.035989024202614e-23,
     "wilcoxon_paired": {
-      "statistic": 65.0,
-      "p_value": 0.0
+      "statistic": 28033.5,
+      "p_value": 1.806934106605619e-297
     },
-    "mean_absolute_difference": 0.43626495327102804,
-    "mean_difference_NLPTown-BERT_minus_UnB-Llama": -0.4361171858774663
+    "mean_absolute_difference": 0.24113026998961576,
+    "mean_difference_NLPTown-BERT_minus_UnB-Llama": -0.23493431983385255
   },
   "confidence_by_agreement": {
     "NLPTown-BERT": {
-      "median_when_agree": 0.4707,
-      "median_when_diverge": 0.3659,
-      "mannwhitney_p_value": 3.2072151095962854e-48,
-      "rank_biserial": 0.39404664175503257
+      "median_when_agree": 0.7092,
+      "median_when_diverge": 0.5691,
+      "mannwhitney_p_value": 7.728619679630105e-46,
+      "rank_biserial": 0.3875350893947549
     },
     "UnB-Llama": {
       "median_when_agree": 0.92,
       "median_when_diverge": 0.87,
-      "mannwhitney_p_value": 3.451863956267265e-24,
-      "rank_biserial": 0.2717389206245395
+      "mannwhitney_p_value": 6.660647325747092e-24,
+      "rank_biserial": 0.2726351918413179
     }
   },
   "per_class_f1": {
     "negativo": {
-      "f1": 0.6504854368932038,
-      "f1_ci_lower": 0.6229296820629386,
-      "f1_ci_upper": 0.6760828405436249
+      "f1": 0.6670305676855895,
+      "f1_ci_lower": 0.642933656486088,
+      "f1_ci_upper": 0.6906519581445933
     },
     "neutro": {
-      "f1": 0.20594965675057209,
-      "f1_ci_lower": 0.15302788771621226,
-      "f1_ci_upper": 0.25346725442098667
+      "f1": 0.022988505747126436,
+      "f1_ci_lower": 0.0,
+      "f1_ci_upper": 0.050546094281379156
     },
     "positivo": {
-      "f1": 0.6768534238822863,
-      "f1_ci_lower": 0.6524791636461448,
-      "f1_ci_upper": 0.7000058548009367
+      "f1": 0.6833428084138714,
+      "f1_ci_lower": 0.6581744100134731,
+      "f1_ci_upper": 0.7071718898539453
     },
     "macro": {
-      "f1": 0.5110961725086874,
-      "f1_ci_lower": 0.4883033119544579,
-      "f1_ci_upper": 0.5328370711365596
+      "f1": 0.4577872939488625,
+      "f1_ci_lower": 0.44228535744783265,
+      "f1_ci_upper": 0.4737471162754562
     }
   },
   "thresholds": {
@@ -88,19 +92,19 @@
   },
   "ambiguity": [
     {
-      "ambiguity_type": "concordante_baixa_confianca_um",
-      "n_tweets": 670,
-      "proportion": 0.347871235721703
+      "ambiguity_type": "divergente_alta_confianca",
+      "n_tweets": 458,
+      "proportion": 0.23779854620976115
     },
     {
       "ambiguity_type": "divergente_baixa_confianca",
-      "n_tweets": 619,
-      "proportion": 0.32139148494288683
+      "n_tweets": 253,
+      "proportion": 0.13136033229491173
     },
     {
-      "ambiguity_type": "divergente_alta_confianca",
-      "n_tweets": 128,
-      "proportion": 0.06645898234683281
+      "ambiguity_type": "concordante_baixa_confianca_um",
+      "n_tweets": 179,
+      "proportion": 0.09293873312564901
     }
   ]
 }

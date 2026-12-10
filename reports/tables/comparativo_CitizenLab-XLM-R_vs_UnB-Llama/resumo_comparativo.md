@@ -1,11 +1,11 @@
 # Comparação CitizenLab-XLM-R × UnB-Llama
 
 - Tweets comparados: **1926**
-- Concordância: **51.5%** (IC 95%: 49.3%–53.7%)
-- Divergência: **48.5%**
-- Kappa de Cohen: **0.340** (IC: 0.316–0.365); ponderado (quadrático): 0.560
-- Divergências de polaridade oposta: 6.7%
-- Correlação de Spearman entre as confianças: -0.001
+- Concordância: **42.1%** (IC 95%: 39.8%–44.2%)
+- Divergência: **57.9%**
+- Kappa de Cohen: **0.251** (IC: 0.230–0.273); ponderado (quadrático): 0.468
+- Divergências de polaridade oposta: 3.9%
+- Correlação de Spearman entre as confianças: -0.176
 
 O gold set é rotulado pelo LLM UnB-Llama (não por humanos): estes números medem a
 concordância com esse LLM, não o acerto absoluto.

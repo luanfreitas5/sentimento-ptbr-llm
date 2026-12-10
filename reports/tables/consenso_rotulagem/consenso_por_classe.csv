@@ -1,5 +1,5 @@
 consensus_label,n_tweets,n_unanimidade,n_maioria,n_pluralidade,n_empate,unanimity_rate
-negativo,702,110,453,139,0,0.15669515669515668
-neutro,417,1,263,153,0,0.002398081534772182
-positivo,636,13,494,129,0,0.020440251572327043
-sem_consenso,171,0,0,0,171,0.0
+negativo,716,104,463,149,0,0.1452513966480447
+neutro,430,0,247,183,0,0.0
+positivo,620,6,473,141,0,0.00967741935483871
+sem_consenso,160,0,0,0,160,0.0

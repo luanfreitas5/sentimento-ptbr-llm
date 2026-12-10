@@ -1,3 +1,4 @@
 ambiguity_type,n_tweets,proportion
-divergente_alta_confianca,923,0.4792315680166147
-divergente_baixa_confianca,12,0.006230529595015576
+divergente_alta_confianca,1111,0.5768431983385254
+divergente_baixa_confianca,5,0.0025960539979231565
+concordante_baixa_confianca_um,3,0.001557632398753894

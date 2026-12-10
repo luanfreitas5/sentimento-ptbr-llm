@@ -10,76 +10,80 @@
     "agreement_rate": 0.6783867631851086,
     "agreement_rate_ci": [
       0.6587383660806618,
-      0.6990692864529473
+      0.6995863495346433
     ],
     "divergence_rate": 0.3216132368148914,
     "divergence_rate_ci": [
-      0.3009307135470527,
+      0.30041365046535673,
       0.34126163391933817
     ],
-    "cohen_kappa": 0.5245011097430101,
+    "cohen_kappa": 0.5243459969000095,
     "cohen_kappa_ci": [
-      0.49656413343307965,
-      0.5534567337601043
+      0.4961260965958599,
+      0.5534748158338758
     ],
-    "weighted_kappa_quadratic": 0.6600084397903596,
+    "weighted_kappa_quadratic": 0.6602166925198372,
     "weighted_kappa_quadratic_ci": [
-      0.6293943036388783,
-      0.6916200238069182
+      0.6301451527002732,
+      0.6916260497622847
     ],
     "opposite_polarity_rate": 0.15916398713826366,
     "confidence_level": 0.95,
     "n_bootstrap": 1000,
     "marginal_homogeneity": {
-      "statistic": 219.91193586253402,
+      "statistic": 216.60839597432758,
       "df": 2.0,
       "p_value": 0.0
+    },
+    "weighting": {
+      "weighted": false,
+      "effective_sample_size": 1934.0
     }
   },
   "confidence": {
-    "spearman_rho": 0.3076550342994032,
-    "spearman_p_value": 1.1289851937263417e-43,
+    "spearman_rho": 0.30654816354166753,
+    "spearman_p_value": 2.3396483990406395e-43,
     "wilcoxon_paired": {
-      "statistic": 909148.5,
-      "p_value": 0.31796897553338155
+      "statistic": 912871.5,
+      "p_value": 0.3970905197471497
     },
-    "mean_absolute_difference": 0.11144513960703205,
-    "mean_difference_XLM-R_minus_GPT-6": -0.012276783867631843
+    "mean_absolute_difference": 0.11170299896587384,
+    "mean_difference_XLM-R_minus_GPT-6": -0.012058634953464315
   },
   "confidence_by_agreement": {
     "XLM-R": {
-      "median_when_agree": 0.9525,
-      "median_when_diverge": 0.84595,
-      "mannwhitney_p_value": 4.539855535348584e-46,
-      "rank_biserial": 0.40059603168378954
+      "median_when_agree": 0.953,
+      "median_when_diverge": 0.8477,
+      "mannwhitney_p_value": 9.704499311471952e-44,
+      "rank_biserial": 0.38992162379421225
     },
     "GPT-6": {
       "median_when_agree": 0.92,
       "median_when_diverge": 0.84,
-      "mannwhitney_p_value": 3.1689524184091932e-40,
-      "rank_biserial": 0.3723163869500432
+      "mannwhitney_p_value": 2.899019830921591e-39,
+      "rank_biserial": 0.3676378323268763
     }
   },
   "per_class_f1": {
     "negativo": {
-      "f1": 0.7362146050670642,
-      "f1_ci_lower": 0.709876315933017,
-      "f1_ci_upper": 0.7637690050680181
+      "f1": 0.7352721849366144,
+      "f1_ci_lower": 0.7084773470096355,
+      "f1_ci_upper": 0.7627306470745799
     },
     "neutro": {
-      "f1": 0.5533731853116994,
-      "f1_ci_lower": 0.5199564662821651,
-      "f1_ci_upper": 0.5858851986527597
+      "f1": 0.5526090675791275,
+      "f1_ci_lower": 0.5199232193713631,
+      "f1_ci_upper": 0.5844965399953085
     },
     "positivo": {
-      "f1": 0.7291512915129151,
-      "f1_ci_lower": 0.7023355551800021,
-      "f1_ci_upper": 0.7554647696946591
+      "f1": 0.7304860088365244,
+      "f1_ci_lower": 0.7032729799979034,
+      "f1_ci_upper": 0.7574432999526265
     },
     "macro": {
-      "f1": 0.6729130272972262,
-      "f1_ci_lower": 0.6531053180991215,
-      "f1_ci_upper": 0.6936398520215441
+      "f1": 0.6727890871174221,
+      "f1_ci_lower": 0.6531780117026228,
+      "f1_ci_upper": 0.6933790587990118
     }
   },
   "thresholds": {
@@ -89,13 +93,13 @@
   "ambiguity": [
     {
       "ambiguity_type": "divergente_alta_confianca",
-      "n_tweets": 600,
-      "proportion": 0.31023784901758017
+      "n_tweets": 601,
+      "proportion": 0.31075491209927614
     },
     {
       "ambiguity_type": "divergente_baixa_confianca",
-      "n_tweets": 22,
-      "proportion": 0.011375387797311273
+      "n_tweets": 21,
+      "proportion": 0.010858324715615306
     },
     {
       "ambiguity_type": "concordante_baixa_confianca_um",

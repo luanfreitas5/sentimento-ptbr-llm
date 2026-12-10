@@ -12,7 +12,7 @@
       0.4833722741433022,
       0.5264927310488058
     ],
-    "divergence_rate": 0.4948078920041537,
+    "divergence_rate": 0.49480789200415365,
     "divergence_rate_ci": [
       0.4735072689511942,
       0.5166277258566978
@@ -34,17 +34,21 @@
       "statistic": 793.9512243584143,
       "df": 2.0,
       "p_value": 0.0
+    },
+    "weighting": {
+      "weighted": false,
+      "effective_sample_size": 1926.0
     }
   },
   "confidence": {
     "spearman_rho": 0.14906083268966605,
-    "spearman_p_value": 4.890605551669925e-11,
+    "spearman_p_value": 4.890605551669924e-11,
     "wilcoxon_paired": {
       "statistic": 360684.0,
       "p_value": 2.0046064098840107e-119
     },
-    "mean_absolute_difference": 0.1428410176531672,
-    "mean_difference_BERTweet-pt_minus_UnB-Llama": -0.10442627206645898
+    "mean_absolute_difference": 0.1428409657320872,
+    "mean_difference_BERTweet-pt_minus_UnB-Llama": -0.10442622014537903
   },
   "confidence_by_agreement": {
     "BERTweet-pt": {

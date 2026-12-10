@@ -34,17 +34,21 @@
       "statistic": 558.9581356450135,
       "df": 2.0,
       "p_value": 0.0
+    },
+    "weighting": {
+      "weighted": false,
+      "effective_sample_size": 1934.0
     }
   },
   "confidence": {
     "spearman_rho": 0.23833084982776365,
     "spearman_p_value": 2.2110682470270953e-26,
     "wilcoxon_paired": {
-      "statistic": 438001.0,
-      "p_value": 4.899628505899439e-91
+      "statistic": 438002.0,
+      "p_value": 4.9036796564070354e-91
     },
-    "mean_absolute_difference": 0.14299570837642195,
-    "mean_difference_BERTweet-pt_minus_GPT-6": -0.09025124095139607
+    "mean_absolute_difference": 0.1429957600827301,
+    "mean_difference_BERTweet-pt_minus_GPT-6": -0.09025118924508789
   },
   "confidence_by_agreement": {
     "BERTweet-pt": {
