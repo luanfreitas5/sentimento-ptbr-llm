@@ -15,6 +15,7 @@ nunca do YAML. Loops ``asyncio`` diferentes não compartilham clientes: crie um
 
 import asyncio
 import hashlib
+import inspect
 import json
 import logging
 import os
@@ -275,6 +276,27 @@ class AsyncLLMClient:
         if self._client is None:
             self._client = self._client_factory(self._settings)
         return self._client
+
+    async def aclose(self) -> None:
+        """Fecha o cliente HTTP subjacente, se já tiver sido criado.
+
+        Deve ser chamado dentro do mesmo ``asyncio.run`` que usou o cliente. Sem isso, o
+        ``httpx.AsyncClient`` é coletado depois que o loop fecha e agenda um ``aclose`` num
+        loop morto (``RuntimeError: Event loop is closed``). Idempotente.
+
+        Examples
+        --------
+        >>> await client.aclose()  # doctest: +SKIP
+        """
+        client, self._client = self._client, None
+        if client is None:
+            return
+        closer = getattr(client, "close", None) or getattr(client, "aclose", None)
+        if closer is None:
+            return
+        result = closer()
+        if inspect.isawaitable(result):
+            await result
 
     def _get_semaphore(self) -> asyncio.Semaphore:
         """Cria o semáforo de concorrência sob demanda no loop de eventos atual.

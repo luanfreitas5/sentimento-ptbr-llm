@@ -330,14 +330,18 @@ def annotate_concepts(
             cache=DiskCompletionCache(resolve_project_path(settings.llm.cache_dir)),
             dry_run=dry_run,
         )
-        result = await annotate_concepts_async(
-            active,
-            texts,
-            concepts,
-            model=settings.llm.annotator_model,
-            template=resolved_template,
-            max_words=settings.hypotheses.max_words_per_example,
-        )
+        try:
+            result = await annotate_concepts_async(
+                active,
+                texts,
+                concepts,
+                model=settings.llm.annotator_model,
+                template=resolved_template,
+                max_words=settings.hypotheses.max_words_per_example,
+            )
+        finally:
+            if client is None:
+                await active.aclose()
         return result, active.stats
 
     result, stats = asyncio.run(_run())

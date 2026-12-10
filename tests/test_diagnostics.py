@@ -1242,6 +1242,29 @@ class TestAsyncLLMClient:
         assert client.stats.output_tokens == 50
         assert client.stats.input_tokens >= 1
 
+    def test_aclose_closes_http_client_once(self, diagnostics_settings: Any) -> None:
+        """``aclose`` fecha o cliente HTTP criado, é idempotente e ignora cliente não criado."""
+        closed: list[bool] = []
+
+        class _Closable:
+            """Cliente falso com ``close`` assíncrono, como o ``AsyncOpenAI``."""
+
+            async def close(self) -> None:
+                """Registra o fechamento."""
+                closed.append(True)
+
+        client = AsyncLLMClient(diagnostics_settings.llm, client_factory=lambda _s: _Closable())
+
+        async def _use_and_close() -> None:
+            """Cria o cliente, fecha duas vezes e confirma que só fechou uma."""
+            client._get_client()
+            await client.aclose()
+            await client.aclose()
+
+        asyncio.run(AsyncLLMClient(diagnostics_settings.llm).aclose())
+        asyncio.run(_use_and_close())
+        assert closed == [True]
+
     def test_concurrency_is_limited_by_semaphore(self, diagnostics_settings: Any) -> None:
         """Nunca há mais requisições simultâneas que ``max_concurrency``."""
         settings = diagnostics_settings.llm.model_copy(update={"max_concurrency": 2})

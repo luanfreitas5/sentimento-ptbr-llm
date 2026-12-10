@@ -196,9 +196,13 @@ def classify_texts(
         active = client or AsyncLLMClient(
             settings.llm, cache=DiskCompletionCache(resolve_project_path(settings.llm.cache_dir))
         )
-        return await classify_texts_async(
-            active, texts, template, model=model, namespace=namespace
-        ), active.stats
+        try:
+            return await classify_texts_async(
+                active, texts, template, model=model, namespace=namespace
+            ), active.stats
+        finally:
+            if client is None:
+                await active.aclose()
 
     return asyncio.run(_run())
 

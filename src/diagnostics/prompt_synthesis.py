@@ -208,9 +208,13 @@ def synthesize_rules(
         active = client or AsyncLLMClient(
             settings.llm, cache=DiskCompletionCache(resolve_project_path(settings.llm.cache_dir))
         )
-        return await synthesize_rules_async(
-            active, hypotheses, model=settings.llm.interpreter_model, max_rules=max_rules
-        )
+        try:
+            return await synthesize_rules_async(
+                active, hypotheses, model=settings.llm.interpreter_model, max_rules=max_rules
+            )
+        finally:
+            if client is None:
+                await active.aclose()
 
     return asyncio.run(_run())
 
