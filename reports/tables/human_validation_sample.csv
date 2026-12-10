@@ -1,0 +1,714 @@
+id,text,text_normalized,sentiment_label,confidence_score,sentiment_label_huggingface,confidence_score_huggingface,requires_human_validation
+t0058708,ta bom,ta bom,positivo,0.429,positivo,0.429,true
+t0023358,"“Fazendo um acordo com o próprio passado. Está na minha juventude, no meu sangue, nos meus 30 anos, na oportunidade de uma palavra não dita, um oásis para quem realmente te credita e te… https://t.co/mws1a2cEOg","“Fazendo um acordo com o próprio passado. Está na minha juventude, no meu sangue, nos meus 30 anos, na oportunidade de uma palavra não dita, um oásis para quem realmente te credita e te… [URL]",positivo,0.496,positivo,0.496,true
+t0071112,"Que nesta noite eu durma e não acorde mais, não aguentaria ver o sol brilhando mais um dia!","Que nesta noite eu durma e não acorde mais, não aguentaria ver o sol brilhando mais um dia!",negativo,0.4778,negativo,0.4778,true
+t0048457,Recebi uma mensagem bem inesperada hoje..,Recebi uma mensagem bem inesperada hoje..,negativo,0.4325,negativo,0.4325,true
+t0056132,"aí, vou dormir","aí, vou dormir",neutro,0.478,neutro,0.478,true
+t0039836,ser bonito agr resolveria tds os meus problemas,ser bonito agr resolveria tds os meus problemas,neutro,0.4493,neutro,0.4493,true
+t0010190,"Aaaaaaaah, eu quero mais férias","Aah, eu quero mais férias",negativo,0.4337,negativo,0.4337,true
+t0041006,"@JanainaDoBrasil Parabéns está na hora de ensinar está moçada o necessário para o futuro, a esquerda com sua ideologia nefasta formam zumbis .a direita tem que acabar com isto e formar profissionais .
+Só formando profissionais o Brasil se tornará uma nação forte ...","[MENCAO] Parabéns está na hora de ensinar está moçada o necessário para o futuro, a esquerda com sua ideologia nefasta formam zumbis .a direita tem que acabar com isto e formar profissionais . Só formando profissionais o Brasil se tornará uma nação forte ...",negativo,0.385,negativo,0.385,true
+t0015744,Ser criança era tão mais fácil.,Ser criança era tão mais fácil.,negativo,0.4185,negativo,0.4185,true
+t0068115,Vocês não tem noção da saudade que tô sentindo dela fml..,Vocês não tem noção da saudade que tô sentindo dela fml..,negativo,0.4626,negativo,0.4626,true
+t0038229,"Que recibimiento más grato  en Cabañitas, Sector sur este, Barrio Cabañas de SPS.
+Nuestro candidato a Alcalde, Osman Chávez Orellana, organizó junto a los candidatos a diputados de la 41 a la 60 de la NC.
+#angelicabanegascasilla46
+#votacasilla46 https://t.co/DRCRoFvhdh","Que recibimiento más grato en Cabañitas, Sector sur este, Barrio Cabañas de SPS. Nuestro candidato a Alcalde, Osman Chávez Orellana, organizó junto a los candidatos a diputados de la 41 a la 60 de la NC. angelicabanegascasilla46 votacasilla46 [URL]",positivo,0.4415,positivo,0.4415,true
+t0061716,"então, era só isso, e peço desculpas por ter engano vocês sério, por favor não me xinguem eu tenho depressão e ansiedade, era só para parabenizar o meu bff que eu amo. eu espero que vc aproveite bastante esse dia, não se esqueça que eu lhe amo, desfrute de todos os momentos+","então, era só isso, e peço desculpas por ter engano vocês sério, por favor não me xinguem eu tenho depressão e ansiedade, era só para parabenizar o meu bff que eu amo. eu espero que vc aproveite bastante esse dia, não se esqueça que eu lhe amo, desfrute de todos os momentos+",neutro,0.4636,neutro,0.4636,true
+t0047245,"Cada pessoa tem o seu tempo , não se compare aos outros valorize o que conquistou na sua própria velocidade .📍","Cada pessoa tem o seu tempo , não se compare aos outros valorize o que conquistou na sua própria velocidade .[EMOJI]",positivo,0.489,positivo,0.489,true
+t0006259,"Não vivo de indireta, gostei, postei... ser tá se doendo é pq tem a consciência pesada  neh? Você que lute!!! 🤗","Não vivo de indireta, gostei, postei... ser tá se doendo é pq tem a consciência pesada neh? Você que lute!!! [EMOJI]",neutro,0.4797,neutro,0.4797,true
+t0028881,"Eu só quero alguém que me escute sabe? Um ser que me salve desta doença,que finalmente me tire deste inferno.","Eu só quero alguém que me escute sabe? Um ser que me salve desta doença,que finalmente me tire deste inferno.",negativo,0.4981,negativo,0.4981,true
+t0037609,DEUS TÁ VENDO VC FAZENDO CAMPANHA DO BEM MAS TAVA ADORANDO A TRETA DO MOMENTO https://t.co/aamdJC8Ji2,DEUS TÁ VENDO VC FAZENDO CAMPANHA DO BEM MAS TAVA ADORANDO A TRETA DO MOMENTO [URL],neutro,0.4024,neutro,0.4024,true
+t0016509,@Rubiu5 xdxd,[MENCAO] xdxd,negativo,0.4898,negativo,0.4898,true
+t0005204,"“mi padre no era un hombre nada agradable, me dijo.
+a lo mejor es que los padres se creen que tienen que ser así, dije yo.
+a lo mejor. sí. a lo mejor”","“mi padre no era un hombre nada agradable, me dijo. a lo mejor es que los padres se creen que tienen que ser así, dije yo. a lo mejor. sí. a lo mejor”",positivo,0.4587,positivo,0.4587,true
+t0039321,than the sun whoaaaa aaaa,than the sun whoa a,neutro,0.4041,neutro,0.4041,true
+t0032537,@RealDaireb @BronzePiece_ Daireb help me my game has been reset and it hasn't come back yet I love this game but I won't start from the beginning because I had a shiny secret and just thinking about it I don't have it turns me off.,[MENCAO] [MENCAO] Daireb help me my game has been reset and it hasn't come back yet I love this game but I won't start from the beginning because I had a shiny secret and just thinking about it I don't have it turns me off.,negativo,0.4968,negativo,0.4968,true
+t0013085,"Se existe algo mlr do que limpar toda minha casa cedinho, tomar um banho enquanto passa meu café, depois tomar ele quente com um cigarrinho. Desconheço!","Se existe algo mlr do que limpar toda minha casa cedinho, tomar um banho enquanto passa meu café, depois tomar ele quente com um cigarrinho. Desconheço!",neutro,0.4718,neutro,0.4718,true
+t0063039,"Um artigo obrigatório - apesar de extenso (desculpa lá, internet) - sobre a forma como os brasileiros estão a ficar psicologicamente doentes sob o domínio de Bolsonaro.:https://t.co/YVjJ73uDMM","Um artigo obrigatório - apesar de extenso (desculpa lá, internet) - sobre a forma como os brasileiros estão a ficar psicologicamente doentes sob o domínio de Bolsonaro.:[URL]",negativo,0.4962,negativo,0.4962,true
+t0045068,eu sinto q quando eu faço um tweet chega dar eco,eu sinto q quando eu faço um tweet chega dar eco,neutro,0.4775,neutro,0.4775,true
+t0036538,@SerOuNaoSerTT @brttOficial Manoo Eu qria mto essa figurinha pqp ;--;,[MENCAO] [MENCAO] Manoo Eu qria mto essa figurinha pqp ;--;,neutro,0.4757,neutro,0.4757,true
+t0059165,Eu só queria te desconhecer.,Eu só queria te desconhecer.,neutro,0.4998,neutro,0.4998,true
+t0012163,Po nesse clima friozinho só faltou você,Po nesse clima friozinho só faltou você,neutro,0.4589,neutro,0.4589,true
+t0030749,"@silascardoso_ Agr q vi isso anjo, coitadinho rsrsrs","[MENCAO] Agr q vi isso anjo, coitadinho rsrsrs",positivo,0.3872,positivo,0.3872,true
+t0069034,"@Lumex__ Q isso eem , princesa da Disney tá diferente em kkkk soudades gata","[MENCAO] Q isso eem , princesa da Disney tá diferente em k soudades gata",positivo,0.4501,positivo,0.4501,true
+t0036587,"cds, moletons, kits...
+Mas, para fazer tudo isso elas precisam muito da nossa ajuda com isso também, mas tudo bem se você não puder, tem outra maneira de ajudar! Apenas seguindo o projeto já é um grande avanço...","cds, moletons, kits... Mas, para fazer tudo isso elas precisam muito da nossa ajuda com isso também, mas tudo bem se você não puder, tem outra maneira de ajudar! Apenas seguindo o projeto já é um grande avanço...",positivo,0.4661,positivo,0.4661,true
+t0064220,mó vontade de beijar,mó vontade de beijar,neutro,0.4661,neutro,0.4661,true
+t0008323,"Porque as pessoas loucas o bastante para acreditar que podem mudar o mundo, são as que o mudam!","Porque as pessoas loucas o bastante para acreditar que podem mudar o mundo, são as que o mudam!",neutro,0.4615,neutro,0.4615,true
+t0044590,"Eu sei que dói. E que ainda vai demorar muito para cicatrizar, mas foi melhor assim. Se não tivesse acabado você só iria se machucar mais.
+
+Eu sei que vai ser difícil esquecer os momentos, mas faz o seu melhor. Vai fazer muito bem para sua sanidade mental.","Eu sei que dói. E que ainda vai demorar muito para cicatrizar, mas foi melhor assim. Se não tivesse acabado você só iria se machucar mais. Eu sei que vai ser difícil esquecer os momentos, mas faz o seu melhor. Vai fazer muito bem para sua sanidade mental.",positivo,0.4483,positivo,0.4483,true
+t0051057,"Sabe aquelas crianças que dizem "" Eu quero ser você quando crescer!"" Sou eu agora. Desculpa pelos desorganizados
+6 Tweets. E de novo, obrigado por tudo, mesmo.
+
+-Ana.","Sabe aquelas crianças que dizem "" Eu quero ser você quando crescer!"" Sou eu agora. Desculpa pelos desorganizados 6 Tweets. E de novo, obrigado por tudo, mesmo. -Ana.",positivo,0.4532,positivo,0.4532,true
+t0022547,td que eu queria hoje era dormir com meu lovin,td que eu queria hoje era dormir com meu lovin,positivo,0.4973,positivo,0.4973,true
+t0071126,Cuando Damiano dijo que Harry Styles era una de las inspiraciones de la banda morí ME RE MORÍ,Cuando Damiano dijo que Harry Styles era una de las inspiraciones de la banda morí ME RE MORÍ,neutro,0.4133,neutro,0.4133,true
+t0050849,"No se como decírtelo, pero me generas algo que no puedo ni explicar…😻","No se como decírtelo, pero me generas algo que no puedo ni explicar…[EMOJI]",negativo,0.4778,negativo,0.4778,true
+t0056204,"Por um mundo onde as pessoa não fiquem comparando as outras
+Vamos por na cabeça que cada indivíduo é diferente do outro.
+Exceto o povo que maratona série, esses já são outra espécie de puro amor e evolução humana.","Por um mundo onde as pessoa não fiquem comparando as outras Vamos por na cabeça que cada indivíduo é diferente do outro. Exceto o povo que maratona série, esses já são outra espécie de puro amor e evolução humana.",neutro,0.4962,neutro,0.4962,true
+t0029997,vorrei qualcuno che mi amasse,vorrei qualcuno che mi amasse,neutro,0.4559,neutro,0.4559,true
+t0037939,"Nação Rubro Negra tem uma ótima notícia, O volante @_fabinhotavares do @LFC (Liverpool) lesiona o ligamento do tornozelo e é desfalque para enfrentar o Mengão no Mundial de Clubes
+Ps: Não estamos comemorando a lesão de nenhum jogador! https://t.co/m8FiNGpegG","Nação Rubro Negra tem uma ótima notícia, O volante [MENCAO] do [MENCAO] (Liverpool) lesiona o ligamento do tornozelo e é desfalque para enfrentar o Mengão no Mundial de Clubes Ps: Não estamos comemorando a lesão de nenhum jogador! [URL]",neutro,0.4712,neutro,0.4712,true
+t0057377,"Todos nós temos qualidades, só precisamos achá-las.","Todos nós temos qualidades, só precisamos achá-las.",positivo,0.4989,positivo,0.4989,true
+t0062488,só queira estar deitada cm ela dando beijinhos e olhando no olhinho dela,só queira estar deitada cm ela dando beijinhos e olhando no olhinho dela,neutro,0.4903,neutro,0.4903,true
+t0014755,"“Se a mulher pode ir para a praia e vestir quase nada, então por que ela não pode vestir qualquer coisa?”","“Se a mulher pode ir para a praia e vestir quase nada, então por que ela não pode vestir qualquer coisa?”",negativo,0.4967,negativo,0.4967,true
+t0033027,"Tentando ficar good vibes,mesmo com surtos de ansiedade ...","Tentando ficar good vibes,mesmo com surtos de ansiedade ...",neutro,0.4753,neutro,0.4753,true
+t0000919,Curta a vida..do melhor do jeito que vc poder...a vida e passageira a aproveite....🤔🤔 https://t.co/Ys0NDw0mMt,Curta a vida..do melhor do jeito que vc poder...a vida e passageira a aproveite....[EMOJI_NEUTRO][EMOJI_NEUTRO] [URL],positivo,0.4974,positivo,0.4974,true
+t0006640,"@astefanibays wave your flag,na na na,baila","[MENCAO] wave your flag,na na na,baila",negativo,0.4835,negativo,0.4835,true
+t0030747,Vontade mesmo de voltar no tempo e conseguir mudar certas coisas,Vontade mesmo de voltar no tempo e conseguir mudar certas coisas,neutro,0.4948,neutro,0.4948,true
+t0001774,É mais fácil obter um sorriso que uma lágrima.,É mais fácil obter um sorriso que uma lágrima.,neutro,0.4888,neutro,0.4888,true
+t0040408,When there isn't enough places in the car and you are the one who doesn't go and stay at home. When your friends hangout without you. When all of your sisters come to you. When your mom says that she hugged you because she though that you were your sister.,When there isn't enough places in the car and you are the one who doesn't go and stay at home. When your friends hangout without you. When all of your sisters come to you. When your mom says that she hugged you because she though that you were your sister.,negativo,0.4933,negativo,0.4933,true
+t0053591,"Oxi, traduziu..kkkkk","Oxi, traduziu..k",positivo,0.4968,positivo,0.4968,true
+t0020752,@_Liixohumano Fique não more,[MENCAO] Fique não more,negativo,0.497,negativo,0.497,true
+t0052441,"Nossa vou falar, Tô explodindo... comi muita Pizza 🤢 Mais tô  satisfeita kkkkk","Nossa vou falar, Tô explodindo... comi muita Pizza [EMOJI_NEGATIVO] Mais tô satisfeita k",neutro,0.4685,neutro,0.4685,true
+t0035101,@angellbiel Quer atenção vc né.,[MENCAO] Quer atenção vc né.,negativo,0.4989,negativo,0.4989,true
+t0032645,"Hoje 28 de Junho ,domingão chegou e nós tá como? Em casa mesmo, se cuidem meus amores o diabo do corona tá solto por ae.","Hoje 28 de Junho ,domingão chegou e nós tá como? Em casa mesmo, se cuidem meus amores o diabo do corona tá solto por ae.",neutro,0.4895,neutro,0.4895,true
+t0059100,"Ê quem diria que de tanta coisas que passamos, de tantas desavenças, de tanta inveja, íamos estar firmes e fortes, só sinto informa que o nosso amor e bem maior que isso tudo é nada abala nos abala, o que Deus uniu ninguem separa.💑😍 https://t.co/jL5G8PX30U","Ê quem diria que de tanta coisas que passamos, de tantas desavenças, de tanta inveja, íamos estar firmes e fortes, só sinto informa que o nosso amor e bem maior que isso tudo é nada abala nos abala, o que Deus uniu ninguem separa.[EMOJI][EMOJI_POSITIVO] [URL]",neutro,0.4714,neutro,0.4714,true
+t0044522,Eu queria ser conhecida na cidade assim alguém me arrumar um emprego por interesse social e não por quem tem um currículo melhor q o meu.,Eu queria ser conhecida na cidade assim alguém me arrumar um emprego por interesse social e não por quem tem um currículo melhor q o meu.,negativo,0.4976,negativo,0.4976,true
+t0015889,quando eu acho que as coisas tão se acertando e eu vou poder ficar feliz sla velho cansei,quando eu acho que as coisas tão se acertando e eu vou poder ficar feliz sla velho cansei,negativo,0.4654,negativo,0.4654,true
+t0052379,hahahahaha que vontade de morrer,hahahahaha que vontade de morrer,negativo,0.4525,negativo,0.4525,true
+t0016648,@JulietteCornu1 Prends pas le seum 😝,[MENCAO] Prends pas le seum [EMOJI],neutro,0.4504,neutro,0.4504,true
+t0045952,"De verdad?
+Y pretendes que luego me digas alguna gilipollez sobre lo nuestro???
+Anda y que te jodan muchacha...
+Yo me enamoré de alguien que reía... Disfrutaba de la vida.... Siempre con una sonrisa en los labios...",De verdad? Y pretendes que luego me digas alguna gilipollez sobre lo nuestro??? Anda y que te jodan muchacha... Yo me enamoré de alguien que reía... Disfrutaba de la vida.... Siempre con una sonrisa en los labios...,negativo,0.4674,negativo,0.4674,true
+t0008444,@Rubiu5 Dale Rubius xfa que sea lo primero que gane algo xk nunca gane nada 😢 espero que sea lo primero que gane,[MENCAO] Dale Rubius xfa que sea lo primero que gane algo xk nunca gane nada [EMOJI_NEGATIVO] espero que sea lo primero que gane,positivo,0.4834,positivo,0.4834,true
+t0046166,@Gongas_Vitor Vou chamar a bófia,[MENCAO] Vou chamar a bófia,neutro,0.4906,neutro,0.4906,true
+t0070272,"Em época de pandemia estamos reencontrando quem estava distante msm estando perto, ausentes presentes.
+Já não se lê mais livros, a net está dominando as mentes mais frágeis em meio a um iceberg de emoções. Mesmo sem poder abraçar acariciar isso td está nos obrigando...","Em época de pandemia estamos reencontrando quem estava distante msm estando perto, ausentes presentes. Já não se lê mais livros, a net está dominando as mentes mais frágeis em meio a um iceberg de emoções. Mesmo sem poder abraçar acariciar isso td está nos obrigando...",neutro,0.487,neutro,0.487,true
+t0062000,"Eu quero te ver feliz, pena que não vai ser comigo. Aparentemente você está decidida à trocar quem te ama de verdade, por alguém que vai te tratar como mais uma, não foi dessa vez.","Eu quero te ver feliz, pena que não vai ser comigo. Aparentemente você está decidida à trocar quem te ama de verdade, por alguém que vai te tratar como mais uma, não foi dessa vez.",neutro,0.4736,neutro,0.4736,true
+t0070072,@morenaloiraRay Que  tesão,[MENCAO] Que tesão,positivo,0.4346,positivo,0.4346,true
+t0070111,"Que friozinho ,credo ❄","Que friozinho ,credo [EMOJI]",negativo,0.3975,negativo,0.3975,true
+t0044979,Jesus me ajuda,Jesus me ajuda,negativo,0.4731,negativo,0.4731,true
+t0041722,"A única distância que eu queria entre eu e ela era de 3cm 0cm, mas a vida complicou e colocou 1.000km entre a gente","A única distância que eu queria entre eu e ela era de 3cm 0cm, mas a vida complicou e colocou 1.0km entre a gente",positivo,0.4964,positivo,0.4964,true
+t0059348,"Aiaai
+Cada coisa que aparece",Aiaai Cada coisa que aparece,negativo,0.4778,negativo,0.4778,true
+t0022823,@loud_victor Eu mudaria minha depressão é fod@,[MENCAO] Eu mudaria minha depressão é fod@,neutro,0.4949,neutro,0.4949,true
+t0006294,"Não têm inveja,fofoca,macumba, que estrague um relacionamento quando têm amor verdadeiro e reciprocidade 💓","Não têm inveja,fofoca,macumba, que estrague um relacionamento quando têm amor verdadeiro e reciprocidade [EMOJI]",negativo,0.4956,negativo,0.4956,true
+t0010194,Talvez eu tenha me animado demais com o especial de halloween da minha fic do Hoshiumi e agora eu já não sei mais se devo postar ou não asuhauhsaus,Talvez eu tenha me animado demais com o especial de halloween da minha fic do Hoshiumi e agora eu já não sei mais se devo postar ou não asuhauhsaus,negativo,0.4686,negativo,0.4686,true
+t0070303,"E então, meu coração começou a bater diferente a partir do dia em que te conheci.","E então, meu coração começou a bater diferente a partir do dia em que te conheci.",neutro,0.4656,neutro,0.4656,true
+t0063934,@lucoscardoso Fora babu,[MENCAO] Fora babu,positivo,0.4734,positivo,0.4734,true
+t0013830,"É bom se sentir amado, querido, no lugar onde devia estar, eu tive isso durante um bom tempo, mas nem percebia. Quando me dei conta, a situação já era a oposta, em um outro lugar. Válido o ""Era feliz e não sabia"".","É bom se sentir amado, querido, no lugar onde devia estar, eu tive isso durante um bom tempo, mas nem percebia. Quando me dei conta, a situação já era a oposta, em um outro lugar. Válido o ""Era feliz e não sabia"".",positivo,0.4661,positivo,0.4661,true
+t0016671,@7MZoficial Manos esse vcs mandaram de mais. Foi muito difícil escolher quem venceu mas por alguns detalhes escolhi o Mordecai 😎😉🤗,[MENCAO] Manos esse vcs mandaram de mais. Foi muito difícil escolher quem venceu mas por alguns detalhes escolhi o Mordecai [EMOJI],positivo,0.4344,positivo,0.4344,true
+t0032854,Hey people,Hey people,positivo,0.4804,positivo,0.4804,true
+t0007583,Eu juro que tava achando que isso dia tava muito bom pra ser vdd,Eu juro que tava achando que isso dia tava muito bom pra ser vdd,neutro,0.4896,neutro,0.4896,true
+t0024866,Preciso me amar mais...,Preciso me amar mais...,neutro,0.4982,neutro,0.4982,true
+t0071691,"Olhando meus twettes eu devo parecer que sou uma falsa, não sou não, EU ERA,eu sou um amorzin de pessoa na vdd, eu queria apagar esse passado, eu n pensei nas consequências ;-;","Olhando meus twettes eu devo parecer que sou uma falsa, não sou não, EU ERA,eu sou um amorzin de pessoa na vdd, eu queria apagar esse passado, eu n pensei nas consequências ;-;",positivo,0.4529,positivo,0.4529,true
+t0026294,@caroggomez_ tenes razón,[MENCAO] tenes razón,positivo,0.4959,positivo,0.4959,true
+t0047554,@JL2edicao Um dono de panificadora pode ser um dos assassinos da chacina do Guamá. Uma arma foi encontrada na panificadora.,[MENCAO] Um dono de panificadora pode ser um dos assassinos da chacina do Guamá. Uma arma foi encontrada na panificadora.,negativo,0.4994,negativo,0.4994,true
+t0030635,@SrtaLuly03 @ByDerank guaposss por dios😍😍😍😍,[MENCAO] [MENCAO] guapos por dios[EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_POSITIVO],neutro,0.4933,neutro,0.4933,true
+t0005542,"juro q se pudesse vender as medalhas de persistência q o khan me deu só essa semana, eu já tava morando em maldivas de tão rico.","juro q se pudesse vender as medalhas de persistência q o khan me deu só essa semana, eu já tava morando em maldivas de tão rico.",negativo,0.4851,negativo,0.4851,true
+t0023875,"◤◥￣◤◥￣◤◥￣◤◥￣◤◥
+SELENA VAI LANÇAR O SG2
+◤◥￣◤◥￣◤◥￣◤◥￣◤◥
+É MENTIRAAAAA
+◤◥￣◤◥￣◤◥￣◤◥￣◤◥",◤◥￣◤◥￣◤◥￣◤◥￣◤◥ SELENA VAI LANÇAR O SG2 ◤◥￣◤◥￣◤◥￣◤◥￣◤◥ É MENTIRA ◤◥￣◤◥￣◤◥￣◤◥￣◤◥,neutro,0.4982,neutro,0.4982,true
+t0007746,@RobleisIUTU Wacho que capo que sos,[MENCAO] Wacho que capo que sos,negativo,0.4851,negativo,0.4851,true
+t0030196,"Si le miracle  n'arrive pas, alors deviens le miracle.","Si le miracle n'arrive pas, alors deviens le miracle.",positivo,0.4788,positivo,0.4788,true
+t0025211,"But every time you hurt me, the less that I cry
+And every time you leave me, the quicker these tears dry
+And every time you walk out, the less I love you
+Baby, we don't stand a chance, it's sad but it's true","But every time you hurt me, the less that I cry And every time you leave me, the quicker these tears dry And every time you walk out, the less I love you Baby, we don't stand a chance, it's sad but it's true",neutro,0.425,neutro,0.425,true
+t0028241,cá estou de novo,cá estou de novo,positivo,0.4821,positivo,0.4821,true
+t0002067,@FePaesLeme Imagino alguém com depressão fazendo a inscrição pro BBB. Não bate. Achonque ela tem depressão na hora de limpar casa e lavar roupa só né? Tipo....aí é normal pq eu tb tenho.,[MENCAO] Imagino alguém com depressão fazendo a inscrição pro B. Não bate. Achonque ela tem depressão na hora de limpar casa e lavar roupa só né? Tipo....aí é normal pq eu tb tenho.,negativo,0.4989,negativo,0.4989,true
+t0046399,"ANDO SOZINHO, MAIS NÃO ANDO COM VACILÃO.","ANDO SOZINHO, MAIS NÃO ANDO COM VACILÃO.",negativo,0.4894,negativo,0.4894,true
+t0066475,"Que filme Brasilllll . Chorei , gritei , xinguei obrigada Marvel  , nunca fui triste assistindo miranha .","Que filme Brasil . Chorei , gritei , xinguei obrigada Marvel , nunca fui triste assistindo miranha .",negativo,0.4586,negativo,0.4586,true
+t0014467,"@NepentheZ hey dude. I respect your opinion, so my question is... I want to buy this team and i wonder if this is a WL ready... rn i have no team and only a milion coins. thank u &lt;3 https://t.co/hlvtWVodP4","[MENCAO] hey dude. I respect your opinion, so my question is... I want to buy this team and i wonder if this is a WL ready... rn i have no team and only a milion coins. thank u &lt;3 [URL]",neutro,0.4746,neutro,0.4746,true
+t0053698,"#Expocrato2019 está boa, mas esta demora entre um show e outro e brochante!","Expocrato2019 está boa, mas esta demora entre um show e outro e brochante!",neutro,0.3498,neutro,0.3498,true
+t0043489,"Grandes são os sonhos dos homens,mais o tempo é de Deus...","Grandes são os sonhos dos homens,mais o tempo é de Deus...",positivo,0.4898,positivo,0.4898,true
+t0061313,"Não quero um amor passageiro. Quero um amor que faça planos, caminhe comigo é acima de tudo, fique.❤","Não quero um amor passageiro. Quero um amor que faça planos, caminhe comigo é acima de tudo, fique.[EMOJI_POSITIVO]",positivo,0.4958,positivo,0.4958,true
+t0038482,"Mano, como esse povo consegue comer tanta pizza? Eu como 15 pedaços e já tô satisfeito","Mano, como esse povo consegue comer tanta pizza? Eu como 15 pedaços e já tô satisfeito",negativo,0.4371,negativo,0.4371,true
+t0014383,@Maria_luizasexy @nazareth_sexy @maria_sexyof Vc e mto gostosa  mais se mudasse  a posse  de mostra seu corpo ia ficar melor aou seu fã,[MENCAO] [MENCAO] [MENCAO] Vc e mto gostosa mais se mudasse a posse de mostra seu corpo ia ficar melor aou seu fã,positivo,0.481,positivo,0.481,true
+t0051495,Nunca entendi o pq de tanta implicância cmg 💔,Nunca entendi o pq de tanta implicância cmg [EMOJI_NEGATIVO],negativo,0.499,negativo,0.499,true
+t0023322,"Minha mãe ensina cruelmente o valor de não beber, ela acha que ressaca não existe essa bonita","Minha mãe ensina cruelmente o valor de não beber, ela acha que ressaca não existe essa bonita",negativo,0.4136,negativo,0.4136,true
+t0019935,"Quanto mais se pensa no que já passou ou passa, acabamos não olhando pra o que se pode mudar e ser melhor ou concertar aquilo que já se foi feito... better than yourself...","Quanto mais se pensa no que já passou ou passa, acabamos não olhando pra o que se pode mudar e ser melhor ou concertar aquilo que já se foi feito... better than yourself...",neutro,0.4774,neutro,0.4774,true
+t0051015,@fazendarecord Ana Paula sendo colocada no seu devido lugar #RoçaAFazenda,[MENCAO] Ana Paula sendo colocada no seu devido lugar RoçaAFazenda,neutro,0.4478,neutro,0.4478,true
+t0029646,@felipeneto nao e nao lindo eu tenho mais que agradeçer a vc por terme tirado de uma depres,[MENCAO] nao e nao lindo eu tenho mais que agradeçer a vc por terme tirado de uma depres,negativo,0.4794,negativo,0.4794,true
+t0008134,"@LuanSperandio 1 - Vejo mais gente achando que imposto é roubo
+2 - Vejo menos força contra empregos informais
+3 - O https://t.co/oH5OYF03bP tá demais esse ano",[MENCAO] 1 - Vejo mais gente achando que imposto é roubo 2 - Vejo menos força contra empregos informais 3 - O [URL] tá demais esse ano,positivo,0.4002,positivo,0.4002,true
+t0022496,O amor dos deuses invejei,O amor dos deuses invejei,negativo,0.4913,negativo,0.4913,true
+t0068391,Comme sa ma pote et sheyma ba ils restent ensemble vu que moi je comptais grave rester qu’avec mon gars quoi,Comme sa ma pote et sheyma ba ils restent ensemble vu que moi je comptais grave rester qu’avec mon gars quoi,negativo,0.4458,negativo,0.4458,true
+t0022873,Q vontade de lhe beijar😩,Q vontade de lhe beijar[EMOJI],neutro,0.427,neutro,0.427,true
+t0064970,"Bro que divertido cuando me humillan, ósea ni puta gracia pero todos se ríen","Bro que divertido cuando me humillan, ósea ni puta gracia pero todos se ríen",negativo,0.4582,negativo,0.4582,true
+t0071249,"@rohasoft Sabe por que andam escuros, minha luz? Porque tu é a luz que falta no mundo. Fica difícil ver tudo na escuridão, né? Mas eu te vejo; vejo a enorme luz que encanta a todos 💚
+
+Eu não desejo agradrcimentos. Nunca. Desejo que sintas o amor e a felicidade de novo mesmo em meio a dor","[MENCAO] Sabe por que andam escuros, minha luz? Porque tu é a luz que falta no mundo. Fica difícil ver tudo na escuridão, né? Mas eu te vejo; vejo a enorme luz que encanta a todos [EMOJI] Eu não desejo agradrcimentos. Nunca. Desejo que sintas o amor e a felicidade de novo mesmo em meio a dor",positivo,0.4628,positivo,0.4628,true
+t0052899,"Sdds já 😔,se a morena tivesse junto ia ser melhor ainda https://t.co/anEKSypSfz","Sdds já [EMOJI_NEGATIVO],se a morena tivesse junto ia ser melhor ainda [URL]",neutro,0.4872,neutro,0.4872,true
+t0033119,cêgod queij,cêgod queij,negativo,0.4011,negativo,0.4011,true
+t0051361,@gimarquesmoura São os que realmente merecem ser chamados de ÍDOLOS!,[MENCAO] São os que realmente merecem ser chamados de ÍDOLOS!,positivo,0.426,positivo,0.426,true
+t0048265,Eu só queria poder volta no passado e fazer tudo diferente,Eu só queria poder volta no passado e fazer tudo diferente,neutro,0.4624,neutro,0.4624,true
+t0071922,Meu homenzinho gostoso da mamãe 😍😍😍😍😍 https://t.co/ZFCuqtj3oG,Meu homenzinho gostoso da mamãe [EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_POSITIVO] [URL],neutro,0.4943,neutro,0.4943,true
+t0044873,"""Melhor estar preparado para uma oportunidade e não ter nenhuma, do que ter uma e não estar preparado.""","""Melhor estar preparado para uma oportunidade e não ter nenhuma, do que ter uma e não estar preparado.""",negativo,0.4921,negativo,0.4921,true
+t0024977,"Você não precisa ter medo de amar alguém que morreu e morreria novamente por você; Jesus Cristo.
+Nós o amamos porque ele nos amou primeiro",Você não precisa ter medo de amar alguém que morreu e morreria novamente por você; Jesus Cristo. Nós o amamos porque ele nos amou primeiro,positivo,0.4962,positivo,0.4962,true
+t0025824,@amattosandressa Fala sério,[MENCAO] Fala sério,negativo,0.4994,negativo,0.4994,true
+t0037144,"@ParanaClube....""O que fazemos na vida ecoa na eternidade""...PRA CIMA DELES TRICOLOR SEJA QUEM FOR!!!!","[MENCAO]....""O que fazemos na vida ecoa na eternidade""...PRA CIMA DELES TRICOLOR SEJA QUEM FOR!!!!",neutro,0.4984,neutro,0.4984,true
+t0005275,"Tem uma frase que diz assim
+Vão errar contigo
+E ainda vão querer fazer você pensar
+Que o errado é você
+É isso e muito real
+#relaçaonociva
+#relaçaoqueadoece
+#seame",Tem uma frase que diz assim Vão errar contigo E ainda vão querer fazer você pensar Que o errado é você É isso e muito real relaçaonociva relaçaoqueadoece seame,neutro,0.4841,neutro,0.4841,true
+t0046444,"@Fatima57356657 @s_assbague Ce n’est pas la même choses , les enfants atteints de Naevus géant congénitale mettent l’écran totale sur le corps quand il y a soleil et certain mettent les vêtements UV .","[MENCAO] [MENCAO] Ce n’est pas la même choses , les enfants atteints de Naevus géant congénitale mettent l’écran totale sur le corps quand il y a soleil et certain mettent les vêtements UV .",negativo,0.4863,negativo,0.4863,true
+t0026942,só deu pra ver uma coisa,só deu pra ver uma coisa,negativo,0.4976,negativo,0.4976,true
+t0028314,"@Minedicas20k DEUS PFV
+ME DA PELO MENOS UMA COISA BOA",[MENCAO] DEUS PFV ME DA PELO MENOS UMA COISA BOA,neutro,0.484,neutro,0.484,true
+t0032949,"Eu duvidei da minha capacidade de encontrar alguém por medo de ser quem eu sou ,pelo simples fato que meu ex me disse que precisava ficar longe de mim ,por que não me aguentava mais .","Eu duvidei da minha capacidade de encontrar alguém por medo de ser quem eu sou ,pelo simples fato que meu ex me disse que precisava ficar longe de mim ,por que não me aguentava mais .",negativo,0.499,negativo,0.499,true
+t0048733,"I Tessalonicenses Cap. 4.
+7 Porque não nos chamou Deus para a imundícia, mas para a santificação.
+
+Tenha um ótimo dia","I Tessalonicenses Cap. 4. 7 Porque não nos chamou Deus para a imundícia, mas para a santificação. Tenha um ótimo dia",positivo,0.495,positivo,0.495,true
+t0063152,Bueno hola...no tengo palabras para describir lo feliz que me sentiré esos meses. Lamentablemente como todo tiene su inicio también su final. Me duele demasiado enserio pero quiero ser yo. 2021 no va nada buen en mi caso necesito aire quiero ser yo+,Bueno hola...no tengo palabras para describir lo feliz que me sentiré esos meses. Lamentablemente como todo tiene su inicio también su final. Me duele demasiado enserio pero quiero ser yo. 2021 no va nada buen en mi caso necesito aire quiero ser yo+,neutro,0.3899,neutro,0.3899,true
+t0067510,"FELIZ AÑO NUEVO PARA TODOS, por las dudas si me mato antes de las 12 :).","FELIZ AÑO NUEVO PARA TODOS, por las dudas si me mato antes de las 12 :).",neutro,0.4738,neutro,0.4738,true
+t0068857,@LokinDlx Dm karaio poha loki,[MENCAO] Dm karaio poha loki,negativo,0.4982,negativo,0.4982,true
+t0059842,Ir Ju vende siriri,Ir Ju vende siriri,neutro,0.4772,neutro,0.4772,true
+t0027822,"-Essa porra de arrumar a casa nn é para mim, minha inteligência é superior, vou mandar meu neto arrumar. kkkkkk","-Essa porra de arrumar a casa nn é para mim, minha inteligência é superior, vou mandar meu neto arrumar. k",neutro,0.4687,neutro,0.4687,true
+t0007381,"a real é q vc ainda esta aqui
+com seu jeitinho
+falando por dentro do meu coraçao
+por carinhos e gestos q lembro de ti
+
+sinto falta dos teus abraços
+sinto falta dos teus beijos
+apesar de tudo isso
+eu te amo demais",a real é q vc ainda esta aqui com seu jeitinho falando por dentro do meu coraçao por carinhos e gestos q lembro de ti sinto falta dos teus abraços sinto falta dos teus beijos apesar de tudo isso eu te amo demais,neutro,0.4136,neutro,0.4136,true
+t0047216,Pronto .mais uma batalha vencida,Pronto .mais uma batalha vencida,negativo,0.3808,negativo,0.3808,true
+t0031636,só esse nevou amanhã msm 👨🏻‍🦳❄️🥶,só esse nevou amanhã msm [EMOJI]‍[EMOJI]️[EMOJI],neutro,0.4847,neutro,0.4847,true
+t0033444,"Krlh acho q to apaixonado por ela, qq eu faço?","Krlh acho q to apaixonado por ela, qq eu faço?",neutro,0.4959,neutro,0.4959,true
+t0046213,Tô meia hora pensando o que pode fazer eles ficarem assim.....com as outras meninas pois comigo https://t.co/1IXtDX3PDJ,Tô meia hora pensando o que pode fazer eles ficarem assim.....com as outras meninas pois comigo [URL],negativo,0.4919,negativo,0.4919,true
+t0067616,"@cirogomes Sou seu  eleitor ,admiro sua postura firme, seu preparo para assumir tal poto e entendo que todos temos limites para aguentar certos tipos de insultos, mas no momento decisivo  será que você não consegue controlar seu impeto com aqueles que estão só esperando um deslize seu?","[MENCAO] Sou seu eleitor ,admiro sua postura firme, seu preparo para assumir tal poto e entendo que todos temos limites para aguentar certos tipos de insultos, mas no momento decisivo será que você não consegue controlar seu impeto com aqueles que estão só esperando um deslize seu?",neutro,0.4359,neutro,0.4359,true
+t0031209,meu deus meu deus meu deus,meu deus meu deus meu deus,neutro,0.3588,neutro,0.3588,true
+t0036068,“Rien n'est aussi contagieux que l'exemple.”,“Rien n'est aussi contagieux que l'exemple.”,positivo,0.4702,positivo,0.4702,true
+t0021156,"Parabéns para o Twitter, por se colocar contra as postagens desse louco, lunático  do  Bolsonaro...","Parabéns para o Twitter, por se colocar contra as postagens desse louco, lunático do Bolsonaro...",negativo,0.4799,negativo,0.4799,true
+t0034951,"@whindersson Lá é um bom lugar
+Parece o whats
+Eu faço atendimento psicológico todo mês
+Pois tenho depressão.
+
+Sou muito sua fã
+Me dá atenção help",[MENCAO] Lá é um bom lugar Parece o whats Eu faço atendimento psicológico todo mês Pois tenho depressão. Sou muito sua fã Me dá atenção help,neutro,0.4972,neutro,0.4972,true
+t0068131,"Así estoy yo porque #AmoSN
+LOS AMO HIJOS DE PUTA https://t.co/ae3MegbWEN",Así estoy yo porque AmoSN LOS AMO HIJOS DE PUTA [URL],positivo,0.4482,positivo,0.4482,true
+t0048540,# resterg s.b.t,# resterg s.b.t,neutro,0.4819,neutro,0.4819,true
+t0004258,"As vezes eu me acho tão desnecessário,  mas aí penso que minha desnecessáriedade é necessária para ser quem eu sou.","As vezes eu me acho tão desnecessário, mas aí penso que minha desnecessáriedade é necessária para ser quem eu sou.",neutro,0.4668,neutro,0.4668,true
+t0024826,@jairbolsonaro Meu presidente amado,[MENCAO] Meu presidente amado,neutro,0.4972,neutro,0.4972,true
+t0031965,"""Estudo aponta que quanto mais vc beija, mais vida vc tem pela frente""
+
+Ah pronto, vou morrer cedo","""Estudo aponta que quanto mais vc beija, mais vida vc tem pela frente"" Ah pronto, vou morrer cedo",neutro,0.493,neutro,0.493,true
+t0020551,Preciso de 7 empregos pra bancar a cerveja que eu tomo 🤷🏻‍♀️🍺,Preciso de 7 empregos pra bancar a cerveja que eu tomo [EMOJI]‍[EMOJI]️[EMOJI],negativo,0.4975,negativo,0.4975,true
+t0042376,Queria msm e durmi e muito,Queria msm e durmi e muito,neutro,0.4434,neutro,0.4434,true
+t0023038,"Minha cadelinha morreu e eu só queria pedir perdão por ser ausente com ela. Amei ela desde o primeiro dia, mas deixei mej tempo me consumir, só queria que ela soubesse o quanto amei ela","Minha cadelinha morreu e eu só queria pedir perdão por ser ausente com ela. Amei ela desde o primeiro dia, mas deixei mej tempo me consumir, só queria que ela soubesse o quanto amei ela",neutro,0.3658,neutro,0.3658,true
+t0037464,Coragem eu tenho demais...,Coragem eu tenho demais...,neutro,0.3583,neutro,0.3583,true
+t0012104,"@alanzoka Alan eu vo me matar
+Não é mentira
+Não é drama
+Medo
+É depressão
+Sinto vontade de me cortar
+Depois que minha vó morreu Só penso em me matar Pra vê éla dnv não tenho motivos para levantar minha mãe tá com câncer e não sai do hospital e eu fico em casa só meu pai é fumante e bat",[MENCAO] Alan eu vo me matar Não é mentira Não é drama Medo É depressão Sinto vontade de me cortar Depois que minha vó morreu Só penso em me matar Pra vê éla dnv não tenho motivos para levantar minha mãe tá com câncer e não sai do hospital e eu fico em casa só meu pai é fumante e bat,negativo,0.4974,negativo,0.4974,true
+t0040972,Chorei que nem criança pequena kkkkkkkk,Chorei que nem criança pequena k,neutro,0.4507,neutro,0.4507,true
+t0000799,"Tô começando a ficar preocupada com o nível que minha depressão tá chegando, eu tô voltando a ter vontades e gatilhos que já não tinha mais","Tô começando a ficar preocupada com o nível que minha depressão tá chegando, eu tô voltando a ter vontades e gatilhos que já não tinha mais",neutro,0.4707,neutro,0.4707,true
+t0047889,"Bonitinha vocês até acham, agora, mais doida  queo próprio bagulho doido, jamais! #fogonaparquinho #leoa #naomexecomminhafamilia","Bonitinha vocês até acham, agora, mais doida queo próprio bagulho doido, jamais! fogonaparquinho leoa naomexecomminhafamilia",negativo,0.4448,negativo,0.4448,true
+t0068117,"intensa..,do eu te amo ao fod@-se.","intensa..,do eu te amo ao fod@-se.",neutro,0.4762,neutro,0.4762,true
+t0027048,Al menos no mori hoy cuando valen me lleno en la cicla,Al menos no mori hoy cuando valen me lleno en la cicla,negativo,0.3868,negativo,0.3868,true
+t0031412,"Tô indo dormir,quando eu acordar quero que já seja 2020,quero nem saber","Tô indo dormir,quando eu acordar quero que já seja 2020,quero nem saber",positivo,0.4603,positivo,0.4603,true
+t0026481,A vida era boa msm no tempo do vídeo do fundo,A vida era boa msm no tempo do vídeo do fundo,neutro,0.4853,neutro,0.4853,true
+t0026409,QUE NUNCA NOS FALTE FE E AMOR EM NOSSO CORAÇÃES🥰🙏,QUE NUNCA NOS FALTE FE E AMOR EM NOSSO CORAÇÃES[EMOJI_POSITIVO][EMOJI],neutro,0.4935,neutro,0.4935,true
+t0009550,tô com a minha calcinha molhada amados kkkkj 💦💦💦💦,tô com a minha calcinha molhada amados kj [EMOJI],neutro,0.3935,neutro,0.3935,true
+t0013421,"entao saiko estou aqui para dizer mt obrigado pelos seus videos, eu gosto mt do seu canal entt decidi te contar um pouco da minha historia
+Me chamo Alerrandro e tenho 16 anos de idade
+eu tenho uam doença mt conhecida por ai chamda DEPRESSAO
+e seus videos me ajudaram mt &lt;3 FANART https://t.co/cVkrkGf5rZ","entao saiko estou aqui para dizer mt obrigado pelos seus videos, eu gosto mt do seu canal entt decidi te contar um pouco da minha historia Me chamo Alerrandro e tenho 16 anos de idade eu tenho uam doença mt conhecida por ai chamda DEPRESSAO e seus videos me ajudaram mt &lt;3 FANART [URL]",positivo,0.4928,positivo,0.4928,true
+t0040063,"X:Porque eres asi.?
+-Asi como..
+X: Nose aveces fria y sin emociones y otras
+Veces, tierna y alegre...!!
+- Mi pasado hizo lo que soy ahora...🖤🥀","X:Porque eres asi.? -Asi como.. X: Nose aveces fria y sin emociones y otras Veces, tierna y alegre...!! - Mi pasado hizo lo que soy ahora...[EMOJI]",positivo,0.4663,positivo,0.4663,true
+t0011607,Contemplem essa coelhinha https://t.co/DQyBK7O4Tb,Contemplem essa coelhinha [URL],neutro,0.48,neutro,0.48,true
+t0010222,@whindersson Gosto muito de você você é muito legal mas não gostei de você ter tirado o sarro dessa situação,[MENCAO] Gosto muito de você você é muito legal mas não gostei de você ter tirado o sarro dessa situação,positivo,0.4037,positivo,0.4037,true
+t0025848,"@whindersson Na minha humilde opinião tudo que tem haver com doenças, tem haver com o inimigo sim. Porquê senão a bíblia está falando a verdade. Nos dizendo que O Senhor Jesus já levou lá na Cruz do calvário todas as nossas dores, enfermidades e todo o gástico que nós traz a paz.","[MENCAO] Na minha humilde opinião tudo que tem haver com doenças, tem haver com o inimigo sim. Porquê senão a bíblia está falando a verdade. Nos dizendo que O Senhor Jesus já levou lá na Cruz do calvário todas as nossas dores, enfermidades e todo o gástico que nós traz a paz.",neutro,0.4882,neutro,0.4882,true
+t0025519,"@Prlucinho Ps: fui la na frente orar pra Deus blindar minha mente, e pela minha família, mas aí me levaram pra salinha de entrega kkkkk não consegui dizer que já era cristã😂 mas enfim, que Deus abençoe a sua vida e continue te usando poderosamente! Fica na paz do Senhor❤🙌","[MENCAO] Ps: fui la na frente orar pra Deus blindar minha mente, e pela minha família, mas aí me levaram pra salinha de entrega k não consegui dizer que já era cristã[EMOJI_POSITIVO] mas enfim, que Deus abençoe a sua vida e continue te usando poderosamente! Fica na paz do Senhor[EMOJI_POSITIVO][EMOJI]",negativo,0.4685,negativo,0.4685,true
+t0002707,"Muitos ao meu redor, poucos ao meu lado.","Muitos ao meu redor, poucos ao meu lado.",negativo,0.4595,negativo,0.4595,true
+t0009732,"As coisas mudam, mas talvez seja melhor assim","As coisas mudam, mas talvez seja melhor assim",neutro,0.4658,neutro,0.4658,true
+t0007159,Pk ter pena de alguem se tiveres na merda ninguém vai ter pena de ti mas quando te recompores essa pessoa vai te admirar muito assim do nada,Pk ter pena de alguem se tiveres na merda ninguém vai ter pena de ti mas quando te recompores essa pessoa vai te admirar muito assim do nada,neutro,0.3968,neutro,0.3968,true
+t0041848,"nada melhor que começar isso aqui com um tweet que resume bem quem eu sou - isso aí de cima
+
+mas vamos lá, um resumo das razões que sou um completo imbecil e também de pq eu criei isso aqui","nada melhor que começar isso aqui com um tweet que resume bem quem eu sou - isso aí de cima mas vamos lá, um resumo das razões que sou um completo imbecil e também de pq eu criei isso aqui",positivo,0.4826,positivo,0.4826,true
+t0048654,ISSO PQ GOSTA DE MIM NÉ IMAGINA SE NÃO GOSTASSE,ISSO PQ GOSTA DE MIM NÉ IMAGINA SE NÃO GOSTASSE,negativo,0.4782,negativo,0.4782,true
+t0005616,"@thunters_manga Entendi
+Mas, digamos que eu tenha uma ideia e queira apresentar para uma editora de Lá. Qual seria os caminhos que levaria-me a ter a minha história publicada?
+Obrigado pela resposta, gostei muito do seu trabalho, conheci através do aplicativo Agakê.","[MENCAO] Entendi Mas, digamos que eu tenha uma ideia e queira apresentar para uma editora de Lá. Qual seria os caminhos que levaria-me a ter a minha história publicada? Obrigado pela resposta, gostei muito do seu trabalho, conheci através do aplicativo Agakê.",positivo,0.4975,positivo,0.4975,true
+t0023570,@NoahUrrea we Love you noah 🌏❤,[MENCAO] we Love you noah [EMOJI][EMOJI_POSITIVO],neutro,0.499,neutro,0.499,true
+t0063759,"Eai ,já se sentiu gostosa hoje?💅","Eai ,já se sentiu gostosa hoje?[EMOJI]",neutro,0.4961,neutro,0.4961,true
+t0069418,"Mi lealtad como mujer, amiga, pareja y compañera, siempre estará en un nivel altísimo, se valore o no; siempre estará muy arriba. Tengo claro que he cometido errores, pero jamas abandone. Más que en las buenas, estuve en las malas para más de un personaje.","Mi lealtad como mujer, amiga, pareja y compañera, siempre estará en un nivel altísimo, se valore o no; siempre estará muy arriba. Tengo claro que he cometido errores, pero jamas abandone. Más que en las buenas, estuve en las malas para más de un personaje.",positivo,0.4893,positivo,0.4893,true
+t0026750,"'Quanto mais aprendo, menos eu sei'. Aprendi a abrir mão da minha necessidade de certezas, mas há dias em que sinto falta de fingir que elas estão ao meu alcance.","'Quanto mais aprendo, menos eu sei'. Aprendi a abrir mão da minha necessidade de certezas, mas há dias em que sinto falta de fingir que elas estão ao meu alcance.",neutro,0.4857,neutro,0.4857,true
+t0068133,"#EspañolesEnTycSports
+El taco, no, y el Pity y el Pity y el Pity y va al tercero que loco que estas Pity gol.. goool gol del Pity que loco que estas Pity. https://t.co/NhHHsK3sly","EspañolesEnTycSports El taco, no, y el Pity y el Pity y el Pity y va al tercero que loco que estas Pity gol.. gol gol del Pity que loco que estas Pity. [URL]",positivo,0.4963,positivo,0.4963,true
+t0068541,Impossível suportar esse golds mano KKKKKKKKKKKKK,Impossível suportar esse golds mano K,negativo,0.3972,negativo,0.3972,true
+t0019340,"@Ma_eduarda15 Tudo o que queria realmente ser o contrario disso ..mas ñ posso lhe dizer q sou diferente .eu passo a maior parte do tempo dentro da rede ""internet"" pelo motivo de ñ ser aceito ou bem vindo em lugares ,depressivo e sosinho é afirmação do que meu ser representa ...bia tardiih","[MENCAO] Tudo o que queria realmente ser o contrario disso ..mas ñ posso lhe dizer q sou diferente .eu passo a maior parte do tempo dentro da rede ""internet"" pelo motivo de ñ ser aceito ou bem vindo em lugares ,depressivo e sosinho é afirmação do que meu ser representa ...bia tardiih",negativo,0.4759,negativo,0.4759,true
+t0054207,"@jairbolsonaro Deus esteja com o senhor, nosso Presidente.","[MENCAO] Deus esteja com o senhor, nosso Presidente.",neutro,0.4951,neutro,0.4951,true
+t0056565,"@TextuandoV Vi sua msg, obg por se importar com as pessoas que vivem nesse mundo, quando uns falam que é frescura pessoas como você planta o amor que faltava.","[MENCAO] Vi sua msg, obg por se importar com as pessoas que vivem nesse mundo, quando uns falam que é frescura pessoas como você planta o amor que faltava.",neutro,0.4082,neutro,0.4082,true
+t0010122,Eu quero cutucar,Eu quero cutucar,neutro,0.4954,neutro,0.4954,true
+t0025679,@snxae14 Lo que te convenga :),[MENCAO] Lo que te convenga :),positivo,0.4984,positivo,0.4984,true
+t0021309,"Kkkkjhkhhkkk meu tt é igual meu bichinho do Habbo, eu esqueço que existe as vzs","Kkjhkhhk meu tt é igual meu bichinho do Habbo, eu esqueço que existe as vzs",neutro,0.4921,neutro,0.4921,true
+t0038232,E de pensar que ano passada eu tava q nem hoje esperando o próximo ano ser melhor e 2021 só andei pra trás 🤡,E de pensar que ano passada eu tava q nem hoje esperando o próximo ano ser melhor e 2021 só andei pra trás [EMOJI],negativo,0.4708,negativo,0.4708,true
+t0000904,Eu te amei tanto...! Que até quando vc me destruiu eu tentei entender '_',Eu te amei tanto...! Que até quando vc me destruiu eu tentei entender '_',neutro,0.4631,neutro,0.4631,true
+t0035602,"@mendex_nene @jairbolsonaro Peça ajuda aos seus amigos petistas, satanistas, e VÁ EMBORA DO NOSSO PAÍS, falta não fará.
+Que você e os outros, queira ou não queira, o excelentíssimo senhor JAIR MESSIAS BOLSONARO! É o Presidente do BRASIL.","[MENCAO] [MENCAO] Peça ajuda aos seus amigos petistas, satanistas, e VÁ EMBORA DO NOSSO PAÍS, falta não fará. Que você e os outros, queira ou não queira, o excelentíssimo senhor JAIR MESSIAS BOLSONARO! É o Presidente do BRASIL.",neutro,0.3996,neutro,0.3996,true
+t0012174,"@AzulBR_ Azul eu nem sei oq dizer cara, oq eu vou falar é tão sério quanto vc fala nos seus vídeos que pra mim são os melhores eu tinha depressão até que vi um vídeo seu e tanto meu dia como minha vida melhoraram tanto q vc nem imagina vc pode nem ler esse tweet mas pra mim tá ok","[MENCAO] Azul eu nem sei oq dizer cara, oq eu vou falar é tão sério quanto vc fala nos seus vídeos que pra mim são os melhores eu tinha depressão até que vi um vídeo seu e tanto meu dia como minha vida melhoraram tanto q vc nem imagina vc pode nem ler esse tweet mas pra mim tá ok",positivo,0.4165,positivo,0.4165,true
+t0040057,"@GuerrerosCol nunca dejo de ver guerreritos ccobras vs leones  sesde la ciudad sorpresa
+ nariñoi",[MENCAO] nunca dejo de ver guerreritos ccobras vs leones sesde la ciudad sorpresa nariñoi,positivo,0.4943,positivo,0.4943,true
+t0015390,para de reclamar e agradeça ao menos uma vez,para de reclamar e agradeça ao menos uma vez,neutro,0.4759,neutro,0.4759,true
+t0034844,enfim nao existem carácteres que definam tudo q eu to pensando agr vou pegar o carro enfiar minha cara numa mureta e ter paz porque minha cabeça nao me deixa viver em paz nao deixa eu sentir o prazer que eh ser elogiada no primeiro emprego nao me deixa ficar,enfim nao existem carácteres que definam tudo q eu to pensando agr vou pegar o carro enfiar minha cara numa mureta e ter paz porque minha cabeça nao me deixa viver em paz nao deixa eu sentir o prazer que eh ser elogiada no primeiro emprego nao me deixa ficar,negativo,0.4666,negativo,0.4666,true
+t0011973,"✅ Tenha sua independência financeira.
+✅Obtenha lucratividade.
+✅Jóias referência no mercado .
+✅Realize seus sonhos .
+✅Venha fazer parte da Família  Rommanel
+Informações entre em contato pelo fone (91)98217-7486.💍💎… https://t.co/1tioDJnvRA",[EMOJI] Tenha sua independência financeira. [EMOJI]Obtenha lucratividade. [EMOJI]Jóias referência no mercado . [EMOJI]Realize seus sonhos . [EMOJI]Venha fazer parte da Família Rommanel Informações entre em contato pelo fone (91)98217-7486.[EMOJI]… [URL],neutro,0.498,neutro,0.498,true
+t0009724,@CdNLeon Leon se você poder me ajudar com isso eu agradeço eu estou sofrendo com uma coisa que e a depressão eu quero me matar eu não tenho nem um amigo e eu acho que minha mãe não gosta mais de mim e a única coisa que me dever te e seus vídeos se poder me ajudar Leon,[MENCAO] Leon se você poder me ajudar com isso eu agradeço eu estou sofrendo com uma coisa que e a depressão eu quero me matar eu não tenho nem um amigo e eu acho que minha mãe não gosta mais de mim e a única coisa que me dever te e seus vídeos se poder me ajudar Leon,neutro,0.4232,neutro,0.4232,true
+t0051147,Quem diria...,Quem diria...,neutro,0.4998,neutro,0.4998,true
+t0040515,Prioridade apenas aos que te tratam como prioridade nada mais.,Prioridade apenas aos que te tratam como prioridade nada mais.,positivo,0.4898,positivo,0.4898,true
+t0065938,"Sansão, é o exemplo vivo de que não adianta ter dons e talentos e não ter prudência ao usar, pois a palavra de Deus é clara quando diz: que em tudo o que fazer, fazei em nome do senhor que está no céu, ou seja, use o que Deus te deu para Glória do nome dele.","Sansão, é o exemplo vivo de que não adianta ter dons e talentos e não ter prudência ao usar, pois a palavra de Deus é clara quando diz: que em tudo o que fazer, fazei em nome do senhor que está no céu, ou seja, use o que Deus te deu para Glória do nome dele.",positivo,0.4957,positivo,0.4957,true
+t0035317,Em um país cheio de dúvidas e incertezas. O que nos resta é rezar para dias melhores!,Em um país cheio de dúvidas e incertezas. O que nos resta é rezar para dias melhores!,negativo,0.4938,negativo,0.4938,true
+t0023517,A reflexão de hoje vai seguir pra toda vida,A reflexão de hoje vai seguir pra toda vida,positivo,0.4941,positivo,0.4941,true
+t0066882,"Ninguém da minha família ou da minha vida tem essa rede social então uso isso como dissapafo, e bom sinto um pesso saindo de mim poder falar tudo sem ninguém saber
+
+QUERIA SER COMO ANTES DE TUDO ACONTECER","Ninguém da minha família ou da minha vida tem essa rede social então uso isso como dissapafo, e bom sinto um pesso saindo de mim poder falar tudo sem ninguém saber QUERIA SER COMO ANTES DE TUDO ACONTECER",neutro,0.4961,neutro,0.4961,true
+t0035225,@zchenlele Igualzinho,[MENCAO] Igualzinho,neutro,0.3908,neutro,0.3908,true
+t0008115,quero m aa,quero m aa,neutro,0.4721,neutro,0.4721,true
+t0011094,@juliasglnt KAKKAKAKAKAKAKKAKAKAKAKAKKAKAKAKA,[MENCAO] KAKKAKAKAKAKAKKAKAKAKAKAKKAKAKAKA,neutro,0.491,neutro,0.491,true
+t0053381,Bom n ter nng q saiba que és tu aqui,Bom n ter nng q saiba que és tu aqui,positivo,0.4731,positivo,0.4731,true
+t0027613,Bah tava só por f1 pra dormi sereno kkk 🤦🏻‍♂️,Bah tava só por f1 pra dormi sereno k [EMOJI]‍[EMOJI]️,neutro,0.4988,neutro,0.4988,true
+t0071479,"Meu sonho é ser advogada, mas nunca tive condições ,estou procurando padrinhos que me ajudem vá terminar meu estudo e ingressar numa faculdade por favor alguém se , dispõe a me ajudar https://t.co/XiGmuhacDR","Meu sonho é ser advogada, mas nunca tive condições ,estou procurando padrinhos que me ajudem vá terminar meu estudo e ingressar numa faculdade por favor alguém se , dispõe a me ajudar [URL]",neutro,0.4938,neutro,0.4938,true
+t0044825,"@Miltonneves Milton, minhas mais sinceras condolências à vc, os meninos e netas
+ Seu admirador eterno e sempre grato por tudo  (igualmente em tratamento de cancer) Ricardo Wagner","[MENCAO] Milton, minhas mais sinceras condolências à vc, os meninos e netas Seu admirador eterno e sempre grato por tudo (igualmente em tratamento de cancer) Ricardo Wagner",positivo,0.4956,positivo,0.4956,true
+t0037982,@zecapagodinho Eu gosto muito das suas músicas mais a minha depressão não mim deixar mais ouvir músicas!🙁😔,[MENCAO] Eu gosto muito das suas músicas mais a minha depressão não mim deixar mais ouvir músicas![EMOJI][EMOJI_NEGATIVO],negativo,0.492,negativo,0.492,true
+t0058759,"meu edit vai hitar pq duas fas nao paravam de engajar no meu video, me amem menos 💭💭","meu edit vai hitar pq duas fas nao paravam de engajar no meu video, me amem menos [EMOJI]",positivo,0.4947,positivo,0.4947,true
+t0066854,Só eu n estou animado pra virada de ano?,Só eu n estou animado pra virada de ano?,neutro,0.4535,neutro,0.4535,true
+t0003023,@Cristiano Bonjour cris comment va tu,[MENCAO] Bonjour cris comment va tu,neutro,0.4941,neutro,0.4941,true
+t0025832,Meu coração te escolheu e continua te escolhendo todos os dias,Meu coração te escolheu e continua te escolhendo todos os dias,neutro,0.4996,neutro,0.4996,true
+t0051289,@fabio_teruel Sim. Só ele é você sabe da minha vida do meu caminho...mas estou sofrendo porque estou aprendendo ser outra mulher só com suas palavras para mim meu anjo de Deus?,[MENCAO] Sim. Só ele é você sabe da minha vida do meu caminho...mas estou sofrendo porque estou aprendendo ser outra mulher só com suas palavras para mim meu anjo de Deus?,negativo,0.4652,negativo,0.4652,true
+t0068047,"Criei uma conta no twitter agora mesmo,uau haha 2020 e eu não tinha conta aq ainda foda, mas que seja vamos ver que merda as pessoas postam aqui","Criei uma conta no twitter agora mesmo,uau haha 2020 e eu não tinha conta aq ainda foda, mas que seja vamos ver que merda as pessoas postam aqui",negativo,0.4662,negativo,0.4662,true
+t0064638,"oh campeão, se contasses a minha parte da história também, saberias que razão é o que tu não tens. 🤡","oh campeão, se contasses a minha parte da história também, saberias que razão é o que tu não tens. [EMOJI]",neutro,0.4867,neutro,0.4867,true
+t0054633,não entendia um a do que a hyeju falava mas aplaudia e gritava “MITO!”,não entendia um a do que a hyeju falava mas aplaudia e gritava “MITO!”,neutro,0.4533,neutro,0.4533,true
+t0062103,I just installed #WordPress via #Softaculous #PHP,I just installed WordPress via Softaculous PHP,positivo,0.4985,positivo,0.4985,true
+t0013031,Eu só quero ficar bem logo...,Eu só quero ficar bem logo...,neutro,0.4157,neutro,0.4157,true
+t0069316,Essa semana num acaba 🤬,Essa semana num acaba [EMOJI],neutro,0.4852,neutro,0.4852,true
+t0010786,"Pra você qual foi o melhor personagem do final de semana?
+#Lemillion ou #Askeland
+Cola na nossa enquete que essa disputa está quente.
+#MyHeroAcademia #VINLAND_SAGA #Sales https://t.co/qLZcXXwuig",Pra você qual foi o melhor personagem do final de semana? Lemillion ou Askeland Cola na nossa enquete que essa disputa está quente. MyHeroAcademia VINLAND_SAGA Sales [URL],positivo,0.4907,positivo,0.4907,true
+t0021950,Tan extrañable SOS??🙄😕,Tan extrañable SOS??[EMOJI],neutro,0.434,neutro,0.434,true
+t0041450,fora q eles falam q eu não tenho motivo de estar assim...,fora q eles falam q eu não tenho motivo de estar assim...,negativo,0.4949,negativo,0.4949,true
+t0037942,peraí cheguei a pular de emoção,peraí cheguei a pular de emoção,negativo,0.4663,negativo,0.4663,true
+t0057714,Queria pelo menos poder dormir em paz,Queria pelo menos poder dormir em paz,negativo,0.4816,negativo,0.4816,true
+t0029440,"Eu tenho um sonho. O sonho de ver meus filhos julgados por sua personalidade, não pela cor de sua pele.","Eu tenho um sonho. O sonho de ver meus filhos julgados por sua personalidade, não pela cor de sua pele.",positivo,0.4632,positivo,0.4632,true
+t0025455,"Preciso de ajuda, por favor, preciso trabalhar,tenho passarinho para alimentar e que já sabe pedir !! Se alguém puder me ajudar e me conseguir,ou me dar trabalho,eu vou ser sempre grato !","Preciso de ajuda, por favor, preciso trabalhar,tenho passarinho para alimentar e que já sabe pedir !! Se alguém puder me ajudar e me conseguir,ou me dar trabalho,eu vou ser sempre grato !",neutro,0.4842,neutro,0.4842,true
+t0063950,"5 dias pro mozão voltar
+
+Acho que não vou aguentar de tanta saudade",5 dias pro mozão voltar Acho que não vou aguentar de tanta saudade,negativo,0.473,negativo,0.473,true
+t0020005,Fiz está conta com o intuíto de ajudar outras pessoas,Fiz está conta com o intuíto de ajudar outras pessoas,positivo,0.4989,positivo,0.4989,true
+t0001154,"Aí mano, na moral, não sei mais oq eu faço, na vdd eu já fiz né...","Aí mano, na moral, não sei mais oq eu faço, na vdd eu já fiz né...",neutro,0.4911,neutro,0.4911,true
+t0034235,Estou numa fase da minha vida que nunca quis estar,Estou numa fase da minha vida que nunca quis estar,negativo,0.4893,negativo,0.4893,true
+t0012100,@milla_silva71 Meu sonho,[MENCAO] Meu sonho,neutro,0.4935,neutro,0.4935,true
+t0016853,#futeboldoscria só de boa assistindo aqui https://t.co/Dxx89Zje31,futeboldoscria só de boa assistindo aqui [URL],positivo,0.4983,positivo,0.4983,true
+t0033715,Eu só queria dormir de Love.... É pedir demais??,Eu só queria dormir de Love.... É pedir demais??,negativo,0.4972,negativo,0.4972,true
+t0053364,melhor coisa foi ter perdido meu insta e meu tt 🥰,melhor coisa foi ter perdido meu insta e meu tt [EMOJI_POSITIVO],negativo,0.4895,negativo,0.4895,true
+t0042640,Enquanto eu estiver #Feliz eu não vou estar #viva.,Enquanto eu estiver Feliz eu não vou estar viva.,neutro,0.4869,neutro,0.4869,true
+t0004242,"Marília Mendonça na Live: a
+
+Meu ex: Ainda te amo tu sabe né nega?",Marília Mendonça na Live: a Meu ex: Ainda te amo tu sabe né nega?,positivo,0.4982,positivo,0.4982,true
+t0051325,"você acha que consegue tudo do mundo mas suas chances são improváveis.
+uma vez que você se sente imparável o mundo não te mostra desafio.
+a vida e engraçada, né?","você acha que consegue tudo do mundo mas suas chances são improváveis. uma vez que você se sente imparável o mundo não te mostra desafio. a vida e engraçada, né?",negativo,0.4745,negativo,0.4745,true
+t0044085,The hearviest tear is the one that doesn't fall,The hearviest tear is the one that doesn't fall,neutro,0.4764,neutro,0.4764,true
+t0040813,@eilishcarolb foi tao rápido,[MENCAO] foi tao rápido,positivo,0.4931,positivo,0.4931,true
+t0010522,"Se vc passace pelo oque eu passei vc viria que a sua vida não e uma merda e ss e uma vida perfeita. Se vc aprender que tiveram pessoas que passaram por coisas piores do que o que vc passa,vc daria mais valor a sua vida não tentaria se matar ou se cortar.😣😉","Se vc passace pelo oque eu passei vc viria que a sua vida não e uma merda e ss e uma vida perfeita. Se vc aprender que tiveram pessoas que passaram por coisas piores do que o que vc passa,vc daria mais valor a sua vida não tentaria se matar ou se cortar.[EMOJI]",neutro,0.4337,neutro,0.4337,true
+t0035185,Cada coisa kkkkk,Cada coisa k,negativo,0.4992,negativo,0.4992,true
+t0070879,Bom dia acordei com sono kkkkkkkkkkkkkkk mais tô na paz,Bom dia acordei com sono k mais tô na paz,neutro,0.4902,neutro,0.4902,true
+t0002104,"@FSRadioBrasil Boa tarde
+
+Sormani talvez você por ser santista tanto faz,mas para quem torce para o Corinthians é amor, não muda por faculdade e por dinheiro,amor e paixão não se compra....
+
+Mário
+
+São Paulo capital","[MENCAO] Boa tarde Sormani talvez você por ser santista tanto faz,mas para quem torce para o Corinthians é amor, não muda por faculdade e por dinheiro,amor e paixão não se compra.... Mário São Paulo capital",neutro,0.486,neutro,0.486,true
+t0060938,The world needs too much lolis,The world needs too much lolis,positivo,0.497,positivo,0.497,true
+t0029559,"Pela primeira vez na minha vida , eu não sinto a necessidade de estar com ninguém .
+ Eu não tenho olhos pra ninguém
+ Eu não estou com humor
+ Eu não tenho energia pra isso agora
+É , eu estou muito bem !
+@BillieElish","Pela primeira vez na minha vida , eu não sinto a necessidade de estar com ninguém . Eu não tenho olhos pra ninguém Eu não estou com humor Eu não tenho energia pra isso agora É , eu estou muito bem ! [MENCAO]",neutro,0.491,neutro,0.491,true
+t0002799,"Nunk tive tão carente eoem
+
+#faleitoleve",Nunk tive tão carente eoem faleitoleve,negativo,0.4911,negativo,0.4911,true
+t0012241,Dei muito para receber pouco.,Dei muito para receber pouco.,negativo,0.4718,negativo,0.4718,true
+t0005665,"@kassimeBZ @dietaesaude Olá você conseguiu o cancelamento? Conseguiu alguma resposta? Até o momento não consegui. Se tiver algum retorno, me posiciona por favor 🙏🏼","[MENCAO] [MENCAO] Olá você conseguiu o cancelamento? Conseguiu alguma resposta? Até o momento não consegui. Se tiver algum retorno, me posiciona por favor [EMOJI]",neutro,0.4993,neutro,0.4993,true
+t0052754,"Neste momento em que o Brasil e o mundo vivem a pandemia do coronavírus, todos nós precisamos fazer nossa parte . #Fiquememcasa.. pelo de todos..
+  #Pedrabrancafc","Neste momento em que o Brasil e o mundo vivem a pandemia do coronavírus, todos nós precisamos fazer nossa parte . Fiquememcasa.. pelo de todos.. Pedrabrancafc",neutro,0.4957,neutro,0.4957,true
+t0067972,"Il peut vous sembler Difficile de vivre le Changement mais Jamais Impossible.
+
+Travailler sur Sa Foi, Sa persévérance et Surtout Sa patience Mon ami(e) sont D'une importance Capitale.
+
+Les Choses semblent difficiles parce que Trop souvent Nous créeons cette difficulté.","Il peut vous sembler Difficile de vivre le Changement mais Jamais Impossible. Travailler sur Sa Foi, Sa persévérance et Surtout Sa patience Mon ami(e) sont D'une importance Capitale. Les Choses semblent difficiles parce que Trop souvent Nous créeons cette difficulté.",neutro,0.4798,neutro,0.4798,true
+t0010485,Espero que um dia eles possam me perdoar,Espero que um dia eles possam me perdoar,negativo,0.4009,negativo,0.4009,true
+t0060350,Acho que estou com depressão ou ansiedade ou os dois não sei.,Acho que estou com depressão ou ansiedade ou os dois não sei.,negativo,0.4968,negativo,0.4968,true
+t0070521,@David_Heras Arthur al campo ya haha,[MENCAO] Arthur al campo ya haha,neutro,0.4986,neutro,0.4986,true
+t0069264,A vida sempre tem algu para nos ensinar..,A vida sempre tem algu para nos ensinar..,neutro,0.4943,neutro,0.4943,true
+t0070180,"E vocês podem pensar: ""Mas Letícia, você não é a sua nota. Tu pode ser muito mais que isso."" Sim, mas pro meu pai não","E vocês podem pensar: ""Mas Letícia, você não é a sua nota. Tu pode ser muito mais que isso."" Sim, mas pro meu pai não",neutro,0.4987,neutro,0.4987,true
+t0069202,Qual é a graça de tomar tereré sem jogar um Free Fire com os brothers,Qual é a graça de tomar tereré sem jogar um Free Fire com os brothers,negativo,0.4738,negativo,0.4738,true
+t0028880,"Eu só quero que alguém me pergunte se estou bem e quando eu responder: ""estou bem"",ela olhe nos meus olhos e fala:""não,não está "" e em seguida me de um abraço. É pedir demais?","Eu só quero que alguém me pergunte se estou bem e quando eu responder: ""estou bem"",ela olhe nos meus olhos e fala:""não,não está "" e em seguida me de um abraço. É pedir demais?",neutro,0.4974,neutro,0.4974,true
+t0042140,"Os jovens de hoje em dia só querer saber de drogas, web namoradas e Free fire","Os jovens de hoje em dia só querer saber de drogas, web namoradas e Free fire",negativo,0.4952,negativo,0.4952,true
+t0055102,"I deboli vogliono l'amore e fidanzarsi.
+Invece i piu forti vanno da soli e si godono il panorama con gli amici a bere.",I deboli vogliono l'amore e fidanzarsi. Invece i piu forti vanno da soli e si godono il panorama con gli amici a bere.,neutro,0.4922,neutro,0.4922,true
+t0013153,comi demais to muito cheia,comi demais to muito cheia,negativo,0.3771,negativo,0.3771,true
+t0032335,"Okay, começando
+28 de maio de 2019
+São diversos pensamentos e são eles: Eu me sinto o pior lixo, a minha depressão voltou e meus remédios acabaram, mas eu sei que consigo melhorar, já melhorei antes, não podem ser coisas assim que podem me fazer ficar sendo a pior pessoa.","Okay, começando 28 de maio de 2019 São diversos pensamentos e são eles: Eu me sinto o pior lixo, a minha depressão voltou e meus remédios acabaram, mas eu sei que consigo melhorar, já melhorei antes, não podem ser coisas assim que podem me fazer ficar sendo a pior pessoa.",positivo,0.4666,positivo,0.4666,true
+t0033317,Foda-se esse ano eu vou ficar rico,Foda-se esse ano eu vou ficar rico,negativo,0.4623,negativo,0.4623,true
+t0035958,La mer n'est pas un fleuve tranquille,La mer n'est pas un fleuve tranquille,positivo,0.3713,positivo,0.3713,true
+t0032973,As Vezes Eu Só Queria Morrer,As Vezes Eu Só Queria Morrer,negativo,0.4857,negativo,0.4857,true
+t0039620,"Reclamo que não tenho dinheiro pra morar do jeito que eu quero, viajar pra onde eu quero, ter um trabalho reconhecido. To com a oportunidade de produzir pra ganhar dinheiro, e não consigo sair da cama","Reclamo que não tenho dinheiro pra morar do jeito que eu quero, viajar pra onde eu quero, ter um trabalho reconhecido. To com a oportunidade de produzir pra ganhar dinheiro, e não consigo sair da cama",neutro,0.4784,neutro,0.4784,true
+t0038207,@diegogigaton Pq vc fala sobre o cj... zoas pq vc é foda,[MENCAO] Pq vc fala sobre o cj... zoas pq vc é foda,neutro,0.4724,neutro,0.4724,true
+t0007638,"2020 tá chegando, e eu tô esperando que nn seja segunda temporada de 2019","2020 tá chegando, e eu tô esperando que nn seja segunda temporada de 2019",positivo,0.4653,positivo,0.4653,true
+t0050887,Nem fodendo,Nem fodendo,negativo,0.4657,negativo,0.4657,true
+t0015658,"AFF.
+Como essa Nadja gosta de se vitimizar.#afazenda https://t.co/Otd3tTlGyP",AFF. Como essa Nadja gosta de se vitimizar.afazenda [URL],positivo,0.4976,positivo,0.4976,true
+t0004471,Talvez falar em redes sociais com desconhecidos sobre coisas que sentimos seja melhor do que falar com conhecidos.,Talvez falar em redes sociais com desconhecidos sobre coisas que sentimos seja melhor do que falar com conhecidos.,neutro,0.491,neutro,0.491,true
+t0037638,"""Los incendios forestales en Brasil aumentaron 82% en un año""  https://t.co/UKi4fa80z7","""Los incendios forestales en Brasil aumentaron 82% en un año"" [URL]",negativo,0.4968,negativo,0.4968,true
+t0056617,"Eu tenho tudo pra ter uma vida perfeita, recebo amor de todos que eu conheço, amigos, família, condições de sobreviver, mas tenho algo que eu não queria ter.... depressão?Quem sabe?","Eu tenho tudo pra ter uma vida perfeita, recebo amor de todos que eu conheço, amigos, família, condições de sobreviver, mas tenho algo que eu não queria ter.... depressão?Quem sabe?",neutro,0.475,neutro,0.475,true
+t0032186,Meu coração bate forte,Meu coração bate forte,negativo,0.3787,negativo,0.3787,true
+t0056462,@anonymousBROF Aiiii meu coração,[MENCAO] Ai meu coração,negativo,0.4761,negativo,0.4761,true
+t0034534,"Você não sabe e nem vai saber quem eu sou, mas tô perto de você, e aos poucos irei ver a sua derrota🤫🤫
+Tu ainda vai sofrer muito eu garanto, tenha um péssimo dia 😈","Você não sabe e nem vai saber quem eu sou, mas tô perto de você, e aos poucos irei ver a sua derrota[EMOJI] Tu ainda vai sofrer muito eu garanto, tenha um péssimo dia [EMOJI]",negativo,0.4971,negativo,0.4971,true
+t0022564,"mf tava até roncando, do nada acorda e solta um ""gente junin morreu??????"" kkjjjjjjkkkk","mf tava até roncando, do nada acorda e solta um ""gente junin morreu??????"" kkjk",neutro,0.498,neutro,0.498,true
+t0031728,@SecretGuyStuff I wanted to use my toy more and be teased all day,[MENCAO] I wanted to use my toy more and be teased all day,neutro,0.4509,neutro,0.4509,true
+t0061396,@ericadasilvao17 Vicente de Carvalho chove muito tmj,[MENCAO] Vicente de Carvalho chove muito tmj,neutro,0.4657,neutro,0.4657,true
+t0032208,Maybe death will be the only option!,Maybe death will be the only option!,neutro,0.4662,neutro,0.4662,true
+t0007451,Jogaram muito bem . Não foi dessa vez,Jogaram muito bem . Não foi dessa vez,positivo,0.363,positivo,0.363,true
+t0032077,Engraçado essas coisas né,Engraçado essas coisas né,neutro,0.4319,neutro,0.4319,true
+t0053077,"piadas do dia a dia!!!!!!! #nãotemoquefazer😂
+""-eu sei que o homem invisível esta aqui!
+-porque?
+-porque eu não vejo ele!""
+                           Chaves               #piadasuau","piadas do dia a dia!!!!!!! nãotemoquefazer[EMOJI_POSITIVO] ""-eu sei que o homem invisível esta aqui! -porque? -porque eu não vejo ele!"" Chaves piadasuau",negativo,0.4943,negativo,0.4943,true
+t0020501,"é foda, imaturidade da minha parte mas a insegurança vai lá no alto","é foda, imaturidade da minha parte mas a insegurança vai lá no alto",positivo,0.3889,positivo,0.3889,true
+t0023862,Sempre problema,Sempre problema,negativo,0.4539,negativo,0.4539,true
+t0022041,"#melhordatarde Cátia, eu tenho depressão é me automultilo com que tiver ponta, não duvido dela fazer isso","melhordatarde Cátia, eu tenho depressão é me automultilo com que tiver ponta, não duvido dela fazer isso",neutro,0.4955,neutro,0.4955,true
+t0055313,RESPONDEU ELR TESPOMDEU MNOKBJANKK,RESPONDEU ELR TESPOMDEU MNOKBJANKK,neutro,0.4323,neutro,0.4323,true
+t0052608,"Pusimos en práctica lo aprendido y en diciembre nos convertimos en artistas urbanos. No pudimos realizar la actividad con nuestros socios pero los tuvimos muy presentes. Y este es el resultado que corona uno de los grandes muros de nuestro instituto
+https://t.co/azlTHCJLge",Pusimos en práctica lo aprendido y en diciembre nos convertimos en artistas urbanos. No pudimos realizar la actividad con nuestros socios pero los tuvimos muy presentes. Y este es el resultado que corona uno de los grandes muros de nuestro instituto [URL],neutro,0.4916,neutro,0.4916,true
+t0009749,@BFMTV Il a bien précisé « si la France demande à boycotter les produits turcs alors je vais demandais de mêmes pour les produits français » ici le SI est important mdr,[MENCAO] Il a bien précisé « si la France demande à boycotter les produits turcs alors je vais demandais de mêmes pour les produits français » ici le SI est important mdr,negativo,0.4548,negativo,0.4548,true
+t0011233,"@marielreis Eu acho raro alguém entender os filmes dele. Vi críticas negativas sobre Glass, mas achei o filme sensacional. De uma profundidade. Só achei um crítico de cinema que fez leitura similar a sua. Os outros são analfabetos.","[MENCAO] Eu acho raro alguém entender os filmes dele. Vi críticas negativas sobre Glass, mas achei o filme sensacional. De uma profundidade. Só achei um crítico de cinema que fez leitura similar a sua. Os outros são analfabetos.",positivo,0.4003,positivo,0.4003,true
+t0018272,No fundo de cada alma há tesouros escondidos que somente o amor permite descobrir.,No fundo de cada alma há tesouros escondidos que somente o amor permite descobrir.,positivo,0.4931,positivo,0.4931,true
+t0051369,nota mental: nunca confiar em ninguém,nota mental: nunca confiar em ninguém,negativo,0.4666,negativo,0.4666,true
+t0010245,"Eu sou o filho mais bonito da minha mãe,mas meus irmãos não estão pronto pra essa conversa","Eu sou o filho mais bonito da minha mãe,mas meus irmãos não estão pronto pra essa conversa",negativo,0.4332,negativo,0.4332,true
+t0064998,Recuerdos tristes de un pasado alegre ¡¡,Recuerdos tristes de un pasado alegre ¡¡,negativo,0.4329,negativo,0.4329,true
+t0066041,"📣 Nous cherchons toujours des bénévoles pour la Fête de la Musique à Gerland !!
+
+🔈 5 Scènes : Electro // Indie // House // Live // DnB 🎶🎶🎶
+
+🔈 Venez nous aider et participer à ce grand événement !!
+
+👉De la fête, de la... https://t.co/RtsY4cQEm7","[EMOJI] Nous cherchons toujours des bénévoles pour la Fête de la Musique à Gerland !! [EMOJI] 5 Scènes : Electro // Indie // House // Live // DnB [EMOJI] [EMOJI] Venez nous aider et participer à ce grand événement !! [EMOJI]De la fête, de la... [URL]",neutro,0.4952,neutro,0.4952,true
+t0030999,"Não é possível, eu não entendo essas aprovações de Deus se não tá dando resultado algum??!! Mas eu confio","Não é possível, eu não entendo essas aprovações de Deus se não tá dando resultado algum??!! Mas eu confio",negativo,0.4386,negativo,0.4386,true
+t0038425,"tem gnt q tem uns rosto q eu amo de uma forma q me deixa meio puto toda vez q vejo pq simplesmente ñ tem explicação.
+muitas vezes nem é sobre tá a fim da pessoa e mais tipo, a sensação de apreciar uma obra de arte sabe?","tem gnt q tem uns rosto q eu amo de uma forma q me deixa meio puto toda vez q vejo pq simplesmente ñ tem explicação. muitas vezes nem é sobre tá a fim da pessoa e mais tipo, a sensação de apreciar uma obra de arte sabe?",positivo,0.4803,positivo,0.4803,true
+t0016051,"@carlitopaes Verdade pastor, somente confirmação do que o ES confirmou em meu coração.","[MENCAO] Verdade pastor, somente confirmação do que o ES confirmou em meu coração.",neutro,0.4873,neutro,0.4873,true
+t0038424,"olha, o universo tá realmente empenhado em me fazer entender que eu preciso parar de tentar me envolver com virginianos","olha, o universo tá realmente empenhado em me fazer entender que eu preciso parar de tentar me envolver com virginianos",positivo,0.4164,positivo,0.4164,true
+t0015762,"@fcbarcelona_br @mterstegen1 @DeJongFrenkie21 HA KU NA MA TA TAAAAAAAAAAAAA
+DIT LEEF, IS LEERRRRR
+HAKUNA MATATA!!! KKKKKKKKKK","[MENCAO] [MENCAO] [MENCAO] HA KU NA MA TA TA DIT LEEF, IS LEER HAKUNA MATATA!!! K",positivo,0.3849,positivo,0.3849,true
+t0014526,"Me chamo Valdelei, sou eleitor, não sou robor como as falam.
+Torço e apaio o novo partido que o nosso presidente criou, depois de tantas perseguições e calhunhas de pessoas que estão contra o Brasil.","Me chamo Valdelei, sou eleitor, não sou robor como as falam. Torço e apaio o novo partido que o nosso presidente criou, depois de tantas perseguições e calhunhas de pessoas que estão contra o Brasil.",negativo,0.4862,negativo,0.4862,true
+t0034667,@TheDadYT Ahora por qué la habrán dado tan temprano xD,[MENCAO] Ahora por qué la habrán dado tan temprano xD,negativo,0.4337,negativo,0.4337,true
+t0069587,Você vai irritar muitas pessoas quando começar a fazer oque for melhor pra você. ✌️,Você vai irritar muitas pessoas quando começar a fazer oque for melhor pra você. [EMOJI]️,neutro,0.483,neutro,0.483,true
+t0059571,"Olá! Bom dia, boa tarde, boa noite! Tudo bom contigo?
+Espero que esteja tudo bem com você, ao contrário de mim.
+Enfim, não quero que pense que sou mais um desses jovens dinâmicos que acham legal ser depressivo. Eu realmente sou, e criei esse perfil para desabafar sobre minha vida","Olá! Bom dia, boa tarde, boa noite! Tudo bom contigo? Espero que esteja tudo bem com você, ao contrário de mim. Enfim, não quero que pense que sou mais um desses jovens dinâmicos que acham legal ser depressivo. Eu realmente sou, e criei esse perfil para desabafar sobre minha vida",neutro,0.4968,neutro,0.4968,true
+t0044697,uma habilidade: fingir que tá tudo bem quando o mundo tá caindo,uma habilidade: fingir que tá tudo bem quando o mundo tá caindo,neutro,0.4987,neutro,0.4987,true
+t0049877,eu quero viver minha vida com ele,eu quero viver minha vida com ele,neutro,0.4956,neutro,0.4956,true
+t0020098,"E SE ao invés de tantas propagandas com foco em TRATAMENTOS DE DOENÇAS,  a sociedade e meios de comunicações dedicassem tempo para incentivar hábitos saudáveis, prevenção  e promoção a Saúde..
+
+ ..Será que existiria tantas farmácias, hospitais lotados e tantas pessoas com dor?!","E SE ao invés de tantas propagandas com foco em TRATAMENTOS DE DOENÇAS, a sociedade e meios de comunicações dedicassem tempo para incentivar hábitos saudáveis, prevenção e promoção a Saúde.. ..Será que existiria tantas farmácias, hospitais lotados e tantas pessoas com dor?!",negativo,0.4832,negativo,0.4832,true
+t0018372,"Sem VLONE não existiria nike amigão, aquele V orange ou purple tem muito mais valor que aquele sneaker chicago, vocês compram por PREÇO não por historia.","Sem VLONE não existiria nike amigão, aquele V orange ou purple tem muito mais valor que aquele sneaker chicago, vocês compram por PREÇO não por historia.",neutro,0.4832,neutro,0.4832,true
+t0047930,"Y justo como pensaba, vino a revolucionarme todo","Y justo como pensaba, vino a revolucionarme todo",positivo,0.4831,positivo,0.4831,true
+t0013216,"Concordo, sem fogos , melhor soltar balões!","Concordo, sem fogos , melhor soltar balões!",neutro,0.4893,neutro,0.4893,true
+t0052436,Tô pensando seriamente em alisar meu cabelo de vez ..,Tô pensando seriamente em alisar meu cabelo de vez ..,positivo,0.4874,positivo,0.4874,true
+t0011786,"E a Forca jovem vem mudando o seu ser!
+#FJUPA
+#FJUPAIMBtelegrafo",E a Forca jovem vem mudando o seu ser! FJUPA FJUPAIMBtelegrafo,positivo,0.4983,positivo,0.4983,true
+t0069962,"@oliveirafujonso @polizinha_o @superiludidoo Ser cafona não é um erro, mas sim um dom","[MENCAO] [MENCAO] [MENCAO] Ser cafona não é um erro, mas sim um dom",negativo,0.4801,negativo,0.4801,true
+t0006539,"Manter-Se Positivo Não Significa Que Você Precisa Estar Alegre O Tempo Todo, Mas Sim Que Apesar Dos Dias Ruins, Você Sabe Que Haverá Dias Bons A Seguir.💗","Manter-Se Positivo Não Significa Que Você Precisa Estar Alegre O Tempo Todo, Mas Sim Que Apesar Dos Dias Ruins, Você Sabe Que Haverá Dias Bons A Seguir.[EMOJI]",neutro,0.4898,neutro,0.4898,true
+t0001853,"irmão, você vai vencer essa merda da depressão.","irmão, você vai vencer essa merda da depressão.",neutro,0.4126,neutro,0.4126,true
+t0030195,"Moi qui croyais que ma OG était fidèle à moi🚶‍♂️. J'ai  vite compris  que quand un mec montre  à sa OG qu'il l'aime, il ouvre tout simplement la porte des déceptions. 🤭","Moi qui croyais que ma OG était fidèle à moi[EMOJI]‍[EMOJI]️. J'ai vite compris que quand un mec montre à sa OG qu'il l'aime, il ouvre tout simplement la porte des déceptions. [EMOJI]",positivo,0.4756,positivo,0.4756,true
+t0001810,"no amigo secreto...💗🖇
+
+Shivani - ' pega o presente '
+•
+Shivani - bom essa pessoa é muito chata...
+•
+Sabina:  ' surtando ' É O BAILEY É ELE SIM EU TENHO CERTEZA
+•
+Shivani - ACERTO MISERAVIH :3",no amigo secreto...[EMOJI] Shivani - ' pega o presente ' • Shivani - bom essa pessoa é muito chata... • Sabina: ' surtando ' É O BAILEY É ELE SIM EU TENHO CERTEZA • Shivani - ACERTO MISERAVIH :3,negativo,0.4901,negativo,0.4901,true
+t0025995,@Jovirone1 Sem malphite troll na soloq pfv kkkk,[MENCAO] Sem malphite troll na soloq pfv k,negativo,0.4906,negativo,0.4906,true
+t0071873,pelo menos vai ser você que vai me machucar... não eu machucar você :),pelo menos vai ser você que vai me machucar... não eu machucar você :),neutro,0.445,neutro,0.445,true
+t0016832,@Proxydhd @StoneDYooDa salve salve yodinha,[MENCAO] [MENCAO] salve salve yodinha,neutro,0.4524,neutro,0.4524,true
+t0033460,@lsinhaa mano como assim vc viro main nunu eu lembro qnd vc pickou nunu so pela skin fofonha,[MENCAO] mano como assim vc viro main nunu eu lembro qnd vc pickou nunu so pela skin fofonha,neutro,0.4983,neutro,0.4983,true
+t0036955,@Anitta Ainda quero vê a Ana Clara BBB em algum clipe seu minha Divaaaa,[MENCAO] Ainda quero vê a Ana Clara B em algum clipe seu minha Diva,neutro,0.4951,neutro,0.4951,true
+t0036163,"educação eu tenho, e muita! só não tenho paciência","educação eu tenho, e muita! só não tenho paciência",negativo,0.4792,negativo,0.4792,true
+t0051640,@anny_owo Hola hermana xD jsjsj,[MENCAO] Hola hermana xD jsjsj,positivo,0.4949,positivo,0.4949,true
+t0051312,"queria te fazer sorrir assim como você facilmente me fazia sorrir, mas infelizmente, não sou o motivo do seu sorriso.","queria te fazer sorrir assim como você facilmente me fazia sorrir, mas infelizmente, não sou o motivo do seu sorriso.",neutro,0.4195,neutro,0.4195,true
+t0060996,"Muitas vezes eu sou só aquela pessoa que vc conta os seus problemas, nunca escuta os meus...","Muitas vezes eu sou só aquela pessoa que vc conta os seus problemas, nunca escuta os meus...",negativo,0.4886,negativo,0.4886,true
+t0059451,"Perdi o miranha no cinema mas vi no trenzinho, tá valendo","Perdi o miranha no cinema mas vi no trenzinho, tá valendo",positivo,0.4911,positivo,0.4911,true
+t0065107,Tô de volta aq...,Tô de volta aq...,neutro,0.4977,neutro,0.4977,true
+t0013320,"Once I had a love and it was divine
+Soon found out I was losing my mind
+It seemed like the real thing but I was so blind
+Mucho mistrust, love's gone behind","Once I had a love and it was divine Soon found out I was losing my mind It seemed like the real thing but I was so blind Mucho mistrust, love's gone behind",negativo,0.4957,negativo,0.4957,true
+t0021989,Eu sinto falta da distância que tinha entre mim e a vida. Nada me machucava e a fantasia me alegrava. Hoje tudo consegue me machucar e não tem mais fantasia. O show acabou mas eu continuo olhando. Eu quero voltar. Quero estar daquele mesmo jeitinho,Eu sinto falta da distância que tinha entre mim e a vida. Nada me machucava e a fantasia me alegrava. Hoje tudo consegue me machucar e não tem mais fantasia. O show acabou mas eu continuo olhando. Eu quero voltar. Quero estar daquele mesmo jeitinho,neutro,0.4905,neutro,0.4905,true
+t0064940,Não tem como não chora de novo https://t.co/DgNlpw4Zk2,Não tem como não chora de novo [URL],negativo,0.4888,negativo,0.4888,true
+t0005438,Pega ta bonito por favor quando as escolas estiverem completa na avenida filma aéria #GazetaNaFolia,Pega ta bonito por favor quando as escolas estiverem completa na avenida filma aéria GazetaNaFolia,neutro,0.4743,neutro,0.4743,true
+t0008201,"@PrinceszMary420 Aceita a Jesus, também tinha depressão grave,ansiedade, Jesus e o espírito Santo vai preencher esse espaço, Ele te ama e quer sua vida🙂","[MENCAO] Aceita a Jesus, também tinha depressão grave,ansiedade, Jesus e o espírito Santo vai preencher esse espaço, Ele te ama e quer sua vida[EMOJI_POSITIVO]",neutro,0.4928,neutro,0.4928,true
+t0016719,"Chique é ser feliz.
+Elegante é ser honesto.
+Bonito é ser caridoso.
+Sábio é saber ser grato.
+O resto é inversão de valores. https://t.co/CTis5qve95",Chique é ser feliz. Elegante é ser honesto. Bonito é ser caridoso. Sábio é saber ser grato. O resto é inversão de valores. [URL],positivo,0.4981,positivo,0.4981,true
+t0065825,"nei giorni miei è come se fossi incastrato dai miei mostri, solo tu mi riprendi non lasciarmi piu.","nei giorni miei è come se fossi incastrato dai miei mostri, solo tu mi riprendi non lasciarmi piu.",negativo,0.4434,negativo,0.4434,true
+t0068254,@felipeneto Saudades dos vídeos seu com o Lucas vcs dois juntos são de mais,[MENCAO] Saudades dos vídeos seu com o Lucas vcs dois juntos são de mais,positivo,0.3986,positivo,0.3986,true
+t0012486,"@BroHASS Mas faça tudo menos isso
+Eu já sou perdida, tente mais um pouco procure ajuda n fique como eu por favor
+Eu sou uma inútil que arrasta todos a minha volta para o fundo do meu abismo
+Tente ser melhor
+Mas não se cobre demais vc é especial do seu jeito.","[MENCAO] Mas faça tudo menos isso Eu já sou perdida, tente mais um pouco procure ajuda n fique como eu por favor Eu sou uma inútil que arrasta todos a minha volta para o fundo do meu abismo Tente ser melhor Mas não se cobre demais vc é especial do seu jeito.",neutro,0.4895,neutro,0.4895,true
+t0015216,estou ansiosa que começa o verão estou ficar franta do inverno e so frio,estou ansiosa que começa o verão estou ficar franta do inverno e so frio,positivo,0.4474,positivo,0.4474,true
+t0024522,Depressão tem cura nao fique ai sozinho sofrendo ha um Deus que quer te curar desse vazio que vocé tem vá a uma universal mais perdo de voce nesta sexta feira a noite da libertaçao total,Depressão tem cura nao fique ai sozinho sofrendo ha um Deus que quer te curar desse vazio que vocé tem vá a uma universal mais perdo de voce nesta sexta feira a noite da libertaçao total,neutro,0.4938,neutro,0.4938,true
+t0034382,"E eu só peço que me guarde, me proteja
+E perdoe os meus pecados pra sair da lama
+Quantas vezes eu errei? Eu sei, eu reconheço
+E eu paguei pеlos pecados em busca da fama🎭","E eu só peço que me guarde, me proteja E perdoe os meus pecados pra sair da lama Quantas vezes eu errei? Eu sei, eu reconheço E eu paguei pеlos pecados em busca da fama[EMOJI]",neutro,0.4527,neutro,0.4527,true
+t0021930,"#WeLoveYouVeryMuchTae
+Meu Leão todas as armys te amam
+Por mais que eu nao use muito o Twitter Eu me preocupo muito com você e se alguma coisa acontecesse com vc eu ia ficar muito triste muito mesmo Você e o resto dos meninos me ajudaram a sair um pouco da depressão que eu tinha. https://t.co/IDWjtRp12c",WeLoveYouVeryMuchTae Meu Leão todas as armys te amam Por mais que eu nao use muito o Twitter Eu me preocupo muito com você e se alguma coisa acontecesse com vc eu ia ficar muito triste muito mesmo Você e o resto dos meninos me ajudaram a sair um pouco da depressão que eu tinha. [URL],positivo,0.4134,positivo,0.4134,true
+t0016114,"Faltando algumas horas para o festival da minha escola começar,e eu não tô nem um pouco animada!","Faltando algumas horas para o festival da minha escola começar,e eu não tô nem um pouco animada!",neutro,0.4204,neutro,0.4204,true
+t0025056,"Não se preocupe com o amanhã, Deus já está lá!","Não se preocupe com o amanhã, Deus já está lá!",neutro,0.4975,neutro,0.4975,true
+t0055532,Muito show bom pra pouco money,Muito show bom pra pouco money,positivo,0.4886,positivo,0.4886,true
+t0035461,não queria ter acordado,não queria ter acordado,neutro,0.4992,neutro,0.4992,true
+t0059719,Alguém pode achar que sou um dramático... Talvez eu seja... Mas eu juro que não estou fazendo por querer. Não é manha.,Alguém pode achar que sou um dramático... Talvez eu seja... Mas eu juro que não estou fazendo por querer. Não é manha.,negativo,0.4895,negativo,0.4895,true
+t0041527,Ainda bem que cortei o cabelo pq n ia nem ter mais de tanto puxar. caralho,Ainda bem que cortei o cabelo pq n ia nem ter mais de tanto puxar. caralho,neutro,0.413,neutro,0.413,true
+t0067867,Camii segimee,Camii segimee,neutro,0.4659,neutro,0.4659,true
+t0012171,@rezende_evil Poder abraçar a virginia e dizer o quando eu amo ela❤❤😔❤❤,[MENCAO] Poder abraçar a virginia e dizer o quando eu amo ela[EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_NEGATIVO][EMOJI_POSITIVO][EMOJI_POSITIVO],neutro,0.4981,neutro,0.4981,true
+t0021977,@FreeFireBR Aí Garena meu ID ficaria satisfeito se vcs me mandassem um cubo queria MT o Gatuno ou a nova incubadora https://t.co/DW2ae50WLr,[MENCAO] Aí Garena meu ID ficaria satisfeito se vcs me mandassem um cubo queria MT o Gatuno ou a nova incubadora [URL],positivo,0.4727,positivo,0.4727,true
+t0049662,"Só quero sexta logo, triângulzin vai tá tipo carnaval, se tá doidoo..","Só quero sexta logo, triângulzin vai tá tipo carnaval, se tá doidoo..",neutro,0.4187,neutro,0.4187,true
+t0012721,Única coisa q eu  quero hj é  que o Flamengo  perca🙅‍♂️🙏,Única coisa q eu quero hj é que o Flamengo perca[EMOJI]‍[EMOJI]️[EMOJI],neutro,0.4908,neutro,0.4908,true
+t0031899,"@PatoPapao Zueira pato 😂 eu amo os dois e a cada dia amo mais! ...
+Chega nela assim e pergunta TO CAGADO FILHA DA PUTA? E SAI EMBORA ANDANDO",[MENCAO] Zueira pato [EMOJI_POSITIVO] eu amo os dois e a cada dia amo mais! ... Chega nela assim e pergunta TO CAGADO FILHA DA PUTA? E SAI EMBORA ANDANDO,negativo,0.3937,negativo,0.3937,true
+t0049675,"Eu me vejo tão fracassado, que em meus relacionamentos eu projeto tanto isso que as pessoas acreditam, eu sinto um alívio que as fiz ver finalmente quem sou, é uma dor quando partem, ao mesmo tempo um sentimento que essas pessoas estão livres pra achar alguém melhor.","Eu me vejo tão fracassado, que em meus relacionamentos eu projeto tanto isso que as pessoas acreditam, eu sinto um alívio que as fiz ver finalmente quem sou, é uma dor quando partem, ao mesmo tempo um sentimento que essas pessoas estão livres pra achar alguém melhor.",positivo,0.4854,positivo,0.4854,true
+t0058001,@Kronnomc @Residente Ademas que si hay gente con mucha cara para hacer lo que hace res el mejor kronno,[MENCAO] [MENCAO] Ademas que si hay gente con mucha cara para hacer lo que hace res el mejor kronno,neutro,0.4406,neutro,0.4406,true
+t0071799,O mais foda é saber que minha família defende vagabundo!!,O mais foda é saber que minha família defende vagabundo!!,negativo,0.4562,negativo,0.4562,true
+t0009521,"@pefabiodemelo Mas aí o senhor teria que trocar o estilo de louvor! Kkk
+Mas seria épico sim! Kkk",[MENCAO] Mas aí o senhor teria que trocar o estilo de louvor! Kkk Mas seria épico sim! Kkk,neutro,0.3609,neutro,0.3609,true
+t0056196,Gente a filha da keily jener (não sei se escrevi certo)é mais glamurosa do que eu indo para tipo um jantar com a pessoa mais rica do mundo no meio do gramy...... a filha da keily jener a storm tava tipo em casa vendo dora aventureira ps dora é muiti legal,Gente a filha da keily jener (não sei se escrevi certo)é mais glamurosa do que eu indo para tipo um jantar com a pessoa mais rica do mundo no meio do gramy...... a filha da keily jener a storm tava tipo em casa vendo dora aventureira ps dora é muiti legal,neutro,0.4931,neutro,0.4931,true
+t0008958,"Tarde mó loka, tô trilokona meu bro.","Tarde mó loka, tô trilokona meu bro.",negativo,0.4795,negativo,0.4795,true
+t0002192,Jilliann y to hablamos pot telèfono sobre lo que nod gusts comer sobre nuestra canción favorites. Mi comical favorita es rlespagueti en mi canción favorita es Mine. La comical favorita de Jilliann son los  macarrones con queso y su canción favorita es Echama La Culpa #phsbliz https://t.co/XDQcVE1dVy,Jilliann y to hablamos pot telèfono sobre lo que nod gusts comer sobre nuestra canción favorites. Mi comical favorita es rlespagueti en mi canción favorita es Mine. La comical favorita de Jilliann son los macarrones con queso y su canción favorita es Echama La Culpa phsbliz [URL],positivo,0.4879,positivo,0.4879,true
+t0064188,"kkkkkkkkkkkkkk com o tempo eu vou aprender , eu juro","k com o tempo eu vou aprender , eu juro",positivo,0.4952,positivo,0.4952,true
+t0017118,@ariierodrigues @brsileirissimos Até eu queria participar dessa reunião,[MENCAO] [MENCAO] Até eu queria participar dessa reunião,neutro,0.4265,neutro,0.4265,true
+t0040336,"Seja simples, sonhe alto, seja grato, ria muito.. 💫 https://t.co/LjB61eFHsl","Seja simples, sonhe alto, seja grato, ria muito.. [EMOJI] [URL]",neutro,0.4942,neutro,0.4942,true
+t0011138,O City precisa contratar zagueiro com qualidade #PremierLeagueNaESPN,O City precisa contratar zagueiro com qualidade PremierLeagueNaESPN,positivo,0.4967,positivo,0.4967,true
+t0034501,"Em pleno domingo de carnaval eu estou plenissima debaixo das cobertas assistindo um série FODA comendo Nutella
+Poderia estar melhor?
+
+Não responde",Em pleno domingo de carnaval eu estou plenissima debaixo das cobertas assistindo um série FODA comendo Nutella Poderia estar melhor? Não responde,positivo,0.469,positivo,0.469,true
+t0009482,"@_paulogoulart_ Eu tenho andado bem pra baixo por causa de uns problemas, então acabei tendo pensamentos negativos e contei pra ele. Ele me fez prometer que eu não faria nada","[MENCAO] Eu tenho andado bem pra baixo por causa de uns problemas, então acabei tendo pensamentos negativos e contei pra ele. Ele me fez prometer que eu não faria nada",neutro,0.4949,neutro,0.4949,true
+t0053604,I need a room full of mirrors so I can be surrounded by winners,I need a room full of mirrors so I can be surrounded by winners,positivo,0.4946,positivo,0.4946,true
+t0063839,"Fico boba sorrindo que quando eu é  @yaraabsb vai colocar os babado em dia , tem prints com direito a estalkear a pessoa e tudo mais... 😂","Fico boba sorrindo que quando eu é [MENCAO] vai colocar os babado em dia , tem prints com direito a estalkear a pessoa e tudo mais... [EMOJI_POSITIVO]",negativo,0.4971,negativo,0.4971,true
+t0001424,@g1 Tomara que ela melhore. Espero que passe esse incômodo.,[MENCAO] Tomara que ela melhore. Espero que passe esse incômodo.,negativo,0.4266,negativo,0.4266,true
+t0020530,chuvinha abencoada!,chuvinha abencoada!,positivo,0.4277,positivo,0.4277,true
+t0045648,"ENQUANTO ISSO :
+
+- RAPAZ TÁ CHEGANDO O ANO NOVO E EU AINDA TÔ COMENDO O PANETONNE DO NATAL",ENQUANTO ISSO : - RAPAZ TÁ CHEGANDO O ANO NOVO E EU AINDA TÔ COMENDO O PANETONNE DO NATAL,neutro,0.4435,neutro,0.4435,true
+t0021438,Eu so queria ter um quartinho com uma cama bem quentinha para mim e minha filha agora,Eu so queria ter um quartinho com uma cama bem quentinha para mim e minha filha agora,positivo,0.4757,positivo,0.4757,true
+t0000477,Eu sem nada pra fazer é o auge kkkk,Eu sem nada pra fazer é o auge k,neutro,0.4505,neutro,0.4505,true
+t0030856,@DOOOblede JDNSKSNDKSNKS q loco mi primo,[MENCAO] JDNSKSNDKSNKS q loco mi primo,neutro,0.3856,neutro,0.3856,true
+t0007061,"Parou de falar comigo, ainda bem, melhor sozinho do que mal acompanhado.","Parou de falar comigo, ainda bem, melhor sozinho do que mal acompanhado.",neutro,0.4138,neutro,0.4138,true
+t0031800,Tá muito eu hoje : https://t.co/iGfAi1mRJu,Tá muito eu hoje : [URL],neutro,0.4981,neutro,0.4981,true
+t0029101,@angelmartin_nc Porque me parto con tu forma de contar las cosas. No sabia de ti desde que te veía en SLQH y al encontrar tu informativo por casualidad me he llevado una grata sorpresa 😀😀😃,[MENCAO] Porque me parto con tu forma de contar las cosas. No sabia de ti desde que te veía en SLQH y al encontrar tu informativo por casualidad me he llevado una grata sorpresa [EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_POSITIVO],positivo,0.4965,positivo,0.4965,true
+t0055992,"@EitanBenezra La LMP siempre ha estado un peldaño mas arriba que la LMB. Es una liga corta y muy diferente. MTY es una gran plaza pero creo tendra que pagar derecho de piso un par de años antes de ser campeones de invierno. Aun asi, todo puede pasar, es beisbol. Bienvenido MTY a la LMP.","[MENCAO] La LMP siempre ha estado un peldaño mas arriba que la LMB. Es una liga corta y muy diferente. MTY es una gran plaza pero creo tendra que pagar derecho de piso un par de años antes de ser campeones de invierno. Aun asi, todo puede pasar, es beisbol. Bienvenido MTY a la LMP.",negativo,0.4833,negativo,0.4833,true
+t0011122,"Só queria dormir essa noite cm ela, pqp...","Só queria dormir essa noite cm ela, pqp...",neutro,0.4371,neutro,0.4371,true
+t0019388,"@Regd11 @TheRemedyBlog Para mim as duas séries são mais ou menos equivalentes... Eu adoraria ver uma continuação animada... Já estive para comprar os comics, mas n é q mesma cena. Pq n gostas te da última temporada? Para mim a terceira e quarta temporada foram as melhores...","[MENCAO] [MENCAO] Para mim as duas séries são mais ou menos equivalentes... Eu adoraria ver uma continuação animada... Já estive para comprar os comics, mas n é q mesma cena. Pq n gostas te da última temporada? Para mim a terceira e quarta temporada foram as melhores...",neutro,0.4945,neutro,0.4945,true
+t0016399,"Amado por Deus e odiado pelos humanos
+Prazer: me",Amado por Deus e odiado pelos humanos Prazer: me,neutro,0.4769,neutro,0.4769,true
+t0022745,"""Não fale , não escute e se puder nem respire""","""Não fale , não escute e se puder nem respire""",negativo,0.4472,negativo,0.4472,true
+t0057528,"Eu tenho um namorado branco, loiro e do olho verde, sim, padrãozinho, chorem","Eu tenho um namorado branco, loiro e do olho verde, sim, padrãozinho, chorem",neutro,0.3944,neutro,0.3944,true
+t0052438,"É grávida pra todo lado, Nossa Senhora do anticoncepcional me proteja KKKKKKKKKK....","É grávida pra todo lado, Nossa Senhora do anticoncepcional me proteja K....",neutro,0.4877,neutro,0.4877,true
+t0029489,"@caldeiraodohuck Luciano sempre assisto o seu programa e gostaria muito de participar do The Wall, preciso muito para reparar uma injustiça feita para um homem bondoso, honesto, trabalhador , devo a Ele, 30.000,00 Vc já o conheceu, Antenor Engenheiro de Brasília , por favor","[MENCAO] Luciano sempre assisto o seu programa e gostaria muito de participar do The Wall, preciso muito para reparar uma injustiça feita para um homem bondoso, honesto, trabalhador , devo a Ele, 30.0,00 Vc já o conheceu, Antenor Engenheiro de Brasília , por favor",negativo,0.4752,negativo,0.4752,true
+t0010385,@JamesHamiltonCL @gblumel @GobiernodeChile @sebastianpinera Muy bien dicho James,[MENCAO] [MENCAO] [MENCAO] [MENCAO] Muy bien dicho James,negativo,0.4468,negativo,0.4468,true
+t0009941,Depressivos são engraçados pois querer ver as pessoas felizes como queriam ser.,Depressivos são engraçados pois querer ver as pessoas felizes como queriam ser.,neutro,0.4951,neutro,0.4951,true
+t0041682,"@happysonrisa1 @IngenieriaULA feliz noche agg al grupo por favor, gracias. 04147304521 Israel.. gracias","[MENCAO] [MENCAO] feliz noche agg al grupo por favor, gracias. 04147304521 Israel.. gracias",neutro,0.4993,neutro,0.4993,true
+t0066397,"mt bo n ter seguidores, agora posso falar sozinha e n vai ter ninguém tentando mi dar gardenal 🙌","mt bo n ter seguidores, agora posso falar sozinha e n vai ter ninguém tentando mi dar gardenal [EMOJI]",positivo,0.4682,positivo,0.4682,true
+t0000294,E quem veio me dar um oi... Isso mesmo a minha depressão e a anciedade 😭,E quem veio me dar um oi... Isso mesmo a minha depressão e a anciedade [EMOJI_NEGATIVO],negativo,0.4916,negativo,0.4916,true
+t0053324,"Não me desejem feliz natal , me dá panetone , logo assim você torna meu Natal mais feliz!","Não me desejem feliz natal , me dá panetone , logo assim você torna meu Natal mais feliz!",neutro,0.4156,neutro,0.4156,true
+t0020595,"@sozinha02_ Oii tudo bom?N fique assim,vamos lá poxa vc consegue","[MENCAO] Oii tudo bom?N fique assim,vamos lá poxa vc consegue",neutro,0.4878,neutro,0.4878,true
+t0004800,#eunaumseioqeutofznd #memesbrasil #menotem,eunaumseioqeutofznd memesbrasil menotem,neutro,0.4834,neutro,0.4834,true
+t0031813,"Você sabe quando gosta da @ e dá aquele friozinho na barriga qnd vcs estão juntas e ela faz gestos simples,afff","Você sabe quando gosta da @ e dá aquele friozinho na barriga qnd vcs estão juntas e ela faz gestos simples,af",negativo,0.494,negativo,0.494,true
+t0060606,Acidente grave no grande prêmio de Fórmula 1.... Piloto está bem.,Acidente grave no grande prêmio de Fórmula 1.... Piloto está bem.,positivo,0.454,positivo,0.454,true
+t0004179,Estou tentando amadurecer,Estou tentando amadurecer,positivo,0.4981,positivo,0.4981,true
+t0048600,a vida é feita de escolhas e eu só escolho a erra,a vida é feita de escolhas e eu só escolho a erra,negativo,0.4815,negativo,0.4815,true
+t0018300,"E lá vamos nós tomar remédios controlados, que vida meus amigos...","E lá vamos nós tomar remédios controlados, que vida meus amigos...",neutro,0.4863,neutro,0.4863,true
+t0039284,"i hope no one i know sees these tweets, let alone digs through this account.💀","i hope no one i know sees these tweets, let alone digs through this account.[EMOJI]",negativo,0.3629,negativo,0.3629,true
+t0041033,"@winderssonunes Eh eu sei bem disso!Depressão não é brincadeira somente qm vive e sente na pele sabe o quanto e sofrido e doido ... Cheguei a atitudes extremas mas hj vejo o mundo com outros olhos... Deus tem me sustentado, ele me deu um filho lindo e uma família perfeita e onde eu tenho forcas.","[MENCAO] Eh eu sei bem disso!Depressão não é brincadeira somente qm vive e sente na pele sabe o quanto e sofrido e doido ... Cheguei a atitudes extremas mas hj vejo o mundo com outros olhos... Deus tem me sustentado, ele me deu um filho lindo e uma família perfeita e onde eu tenho forcas.",negativo,0.4333,negativo,0.4333,true
+t0026217,@era_hype Assistia era foda só que não ouço mais falar,[MENCAO] Assistia era foda só que não ouço mais falar,negativo,0.4747,negativo,0.4747,true
+t0021481,"Tipo  a criatura abençoada por Deus chegou e falou ""tenho que fazer duas escolhas"" e obviamente como uma fofoqueira bem experiente fiquei curiosa aí a pessoa fala ""só que não posso falar "" PRA QUE ISSO  ???? NESSECIDADE 0 NÉ?","Tipo a criatura abençoada por Deus chegou e falou ""tenho que fazer duas escolhas"" e obviamente como uma fofoqueira bem experiente fiquei curiosa aí a pessoa fala ""só que não posso falar "" PRA QUE ISSO ???? NESSECIDADE 0 NÉ?",negativo,0.4522,negativo,0.4522,true
+t0014887,"Se você tem depressão e seu médico não pediu, no mínimo, os exames de tireoide, hemograma, vitamina B12 ou vitamina D, seu tratamento está incompleto.","Se você tem depressão e seu médico não pediu, no mínimo, os exames de tireoide, hemograma, vitamina B12 ou vitamina D, seu tratamento está incompleto.",negativo,0.4987,negativo,0.4987,true
+t0012064,Je vais dormir,Je vais dormir,neutro,0.4888,neutro,0.4888,true
+t0070365,"Sou uma pessoa depressiva, não me orgulho disso, não coloco a culpa nas pessoas, pois no fundo, lá no fundo mesmo, sei que a culpa é minha. A culpa é minha por ter criado expectativas, por ter amado muito quem não deveria, por me expor muito para pessoas que não valiam a pena.","Sou uma pessoa depressiva, não me orgulho disso, não coloco a culpa nas pessoas, pois no fundo, lá no fundo mesmo, sei que a culpa é minha. A culpa é minha por ter criado expectativas, por ter amado muito quem não deveria, por me expor muito para pessoas que não valiam a pena.",negativo,0.441,negativo,0.441,true
+t0032588,"eu fico olhando pra pessoa e pensando
+puta merda vai ser lindo assim la na minha casa tomando cha de cidreira comigo e com tua sogra vulgo a minha mae",eu fico olhando pra pessoa e pensando puta merda vai ser lindo assim la na minha casa tomando cha de cidreira comigo e com tua sogra vulgo a minha mae,neutro,0.3943,neutro,0.3943,true
+t0044667,Eu to evitando sentir e to conseguindo mano,Eu to evitando sentir e to conseguindo mano,neutro,0.4945,neutro,0.4945,true
+t0041068,@deusacrf @Feijo_ST Own 🥺❤️,[MENCAO] [MENCAO] Own [EMOJI][EMOJI_POSITIVO]️,positivo,0.4965,positivo,0.4965,true
+t0045163,Que final meus amigos que final,Que final meus amigos que final,neutro,0.3756,neutro,0.3756,true
+t0062752,"""a mesma pessoa que me trouxe uma nova visão sobre o amor, é a mesma que me deixou com medo de amar novamente.""","""a mesma pessoa que me trouxe uma nova visão sobre o amor, é a mesma que me deixou com medo de amar novamente.""",neutro,0.4726,neutro,0.4726,true
+t0041661,"também senti falta de atualizar meu peso na bio para um menor
+
+espero poder fazer isso mais vezes 😍",também senti falta de atualizar meu peso na bio para um menor espero poder fazer isso mais vezes [EMOJI_POSITIVO],neutro,0.496,neutro,0.496,true
+t0064927,"TERMINO MINHA REFLEXÃO EXIGINDO COMO PATRÃO DE TODOS OS SERVIDORES SOU CONTRIBUINTE E PAGO MUITO IMPOSTO E MERECEMOS NO MÍNIMO RESPEITO E UM SERVIÇO DE QUALIDADE.  GENTE QUEM NAO ESTIVER SATISFEITO LARGA O SERVICO, È MAIS HONESTO, TEM MUITA GENTE QUE TRABALHA POR MENOS E SATISFEI","TERMINO MINHA REFLEXÃO EXIGINDO COMO PATRÃO DE TODOS OS SERVIDORES SOU CONTRIBUINTE E PAGO MUITO IMPOSTO E MERECEMOS NO MÍNIMO RESPEITO E UM SERVIÇO DE QUALIDADE. GENTE QUEM NAO ESTIVER SATISFEITO LARGA O SERVICO, È MAIS HONESTO, TEM MUITA GENTE QUE TRABALHA POR MENOS E SATISFEI",positivo,0.4221,positivo,0.4221,true
+t0037137,"Com sono dormir, com sono acordei","Com sono dormir, com sono acordei",neutro,0.4707,neutro,0.4707,true
+t0039057,@raphap_UP80 Tira uma foto com ele porra!,[MENCAO] Tira uma foto com ele porra!,negativo,0.4911,negativo,0.4911,true
+t0048128,@ErikaGo14500119 #noquierogentequelegustebailarquierogentequenesesitebailar muy bien,[MENCAO] noquierogentequelegustebailarquierogentequenesesitebailar muy bien,positivo,0.4716,positivo,0.4716,true
+t0065839,Vish será q babictor e real?,Vish será q babictor e real?,neutro,0.4986,neutro,0.4986,true
+t0032334,"Meu segundo motivo, foi ter visto que ela procurou tratamento, eu até choro escrevendo isso, com um mix de felicidade e tristeza, mas lembro a todo momento quando eu falei com o Ian sobre ela ter que ir pro tratamento e melhorar e não deixar ela mal, ter a atenção em dobro nela.","Meu segundo motivo, foi ter visto que ela procurou tratamento, eu até choro escrevendo isso, com um mix de felicidade e tristeza, mas lembro a todo momento quando eu falei com o Ian sobre ela ter que ir pro tratamento e melhorar e não deixar ela mal, ter a atenção em dobro nela.",positivo,0.4418,positivo,0.4418,true
+t0032053,"Eu me segurando para não falar ""amadah?"" ""Poh"" ""mano"" ""karai"" ""fds"" ""se loko"": https://t.co/OLt5blvpxN","Eu me segurando para não falar ""amadah?"" ""Poh"" ""mano"" ""karai"" ""fds"" ""se loko"": [URL]",neutro,0.4909,neutro,0.4909,true
+t0048487,Solo pienso en volverte a ver 🎶',Solo pienso en volverte a ver [EMOJI]',positivo,0.4806,positivo,0.4806,true
+t0002819,"Feia não , afastada da beleza .","Feia não , afastada da beleza .",neutro,0.4863,neutro,0.4863,true
+t0034413,"Mano comi salpicao e já estou cheia, n creio","Mano comi salpicao e já estou cheia, n creio",negativo,0.3799,negativo,0.3799,true
+t0027131,"Quando amamos de verdade,por ais que tentamos nos afastar de quem realmente ,amamos se torna impossivel.
+É como se o destino e a vida ficasse a todo momento te lembrando de certos momentos,acontecimentos,saudades,daquelas que te sufocam","Quando amamos de verdade,por ais que tentamos nos afastar de quem realmente ,amamos se torna impossivel. É como se o destino e a vida ficasse a todo momento te lembrando de certos momentos,acontecimentos,saudades,daquelas que te sufocam",negativo,0.4912,negativo,0.4912,true
+t0042356,"Acabei de descobrir a minha mãe tinha um seguro se vida e era dividido pra mim e pras minhas irmã e ela tinha deixado o valor mais auto pra mim
+Aí meus amores bem q ela podia ter ainda 😶",Acabei de descobrir a minha mãe tinha um seguro se vida e era dividido pra mim e pras minhas irmã e ela tinha deixado o valor mais auto pra mim Aí meus amores bem q ela podia ter ainda [EMOJI_NEUTRO],neutro,0.4855,neutro,0.4855,true
+t0040853,"BBMP
+Só não vale nos enganar com esse preço de camisa , todos nós contava com um preço mais acessível!!!!!!!","BBMP Só não vale nos enganar com esse preço de camisa , todos nós contava com um preço mais acessível!!!!!!!",neutro,0.3593,neutro,0.3593,true
+t0029402,Façam suas doações de alimentos não perecíveis e ajude-nos a ajudar pessoas... https://t.co/vo9sXvmTeV,Façam suas doações de alimentos não perecíveis e ajude-nos a ajudar pessoas... [URL],neutro,0.4945,neutro,0.4945,true
+t0001307,"E eu,que até hoje procurei alguém me faça feliz e me proteja, e só reconheci Deus!","E eu,que até hoje procurei alguém me faça feliz e me proteja, e só reconheci Deus!",neutro,0.4934,neutro,0.4934,true
+t0002172,@louieponto São tempos difíceis ... Muito difíceis . Força !,[MENCAO] São tempos difíceis ... Muito difíceis . Força !,neutro,0.4484,neutro,0.4484,true
+t0050361,Esse garoto não cansa de brincar com o coração das Felix stan https://t.co/DGEiel7XZq,Esse garoto não cansa de brincar com o coração das Felix stan [URL],positivo,0.4787,positivo,0.4787,true
+t0052260,ti ho dato l’anima e invece te mi hai dato solo il tuo corpo,ti ho dato l’anima e invece te mi hai dato solo il tuo corpo,neutro,0.4836,neutro,0.4836,true
+t0060257,"@DielaneM Falou tudoooo, sua biurifaaaa🧚❣️👾","[MENCAO] Falou tudo, sua biurifa[EMOJI]️[EMOJI]",negativo,0.4717,negativo,0.4717,true
+t0007408,"o Pizzi e um dos jogadores que mais sente o Benfica ,um dos jogadores que mais defende o clube e os interesses do clube . Só porque ele bateu o pé no balneário ( coisa que o JJ nunca teve coragem de o fazer ) é um jogador que quer mandar no clube!","o Pizzi e um dos jogadores que mais sente o Benfica ,um dos jogadores que mais defende o clube e os interesses do clube . Só porque ele bateu o pé no balneário ( coisa que o JJ nunca teve coragem de o fazer ) é um jogador que quer mandar no clube!",positivo,0.4658,positivo,0.4658,true
+t0052883,"Não mim peçam conselhos de amor,voltei com a msm pessoa 45 vezes","Não mim peçam conselhos de amor,voltei com a msm pessoa 45 vezes",neutro,0.4947,neutro,0.4947,true
+t0070984,eu tenho pensado demais nela,eu tenho pensado demais nela,neutro,0.4886,neutro,0.4886,true
+t0027907,@tvnnoticias @TraficoCPanama Ya quiero ver a los de los derecho a humanos los pro gay y pro todo defendiendo al gatillero alegre este,[MENCAO] [MENCAO] Ya quiero ver a los de los derecho a humanos los pro gay y pro todo defendiendo al gatillero alegre este,negativo,0.414,negativo,0.414,true
+t0065315,Eu nunca quis tanto sumir,Eu nunca quis tanto sumir,positivo,0.4772,positivo,0.4772,true
+t0049573,"Vontade de toma clonazepam e passa o dia todo dopada ,dormindo","Vontade de toma clonazepam e passa o dia todo dopada ,dormindo",neutro,0.4959,neutro,0.4959,true
+t0019633,"Edinho , manda salve aqui galera Sul . Porto Alegre ligado , capitão nascimento tocou terror !!! Alowa #surfnaespn","Edinho , manda salve aqui galera Sul . Porto Alegre ligado , capitão nascimento tocou terror !!! Alowa surfnaespn",negativo,0.4761,negativo,0.4761,true
+t0030713,"@TiroDiCanto @ortega_espn Deixa o cara queto no galo.. joga mto,apesar q ele quer um time p ser destaque ,e no galo o destaque e Hulk ..Hulk ..Hulk..","[MENCAO] [MENCAO] Deixa o cara queto no galo.. joga mto,apesar q ele quer um time p ser destaque ,e no galo o destaque e Hulk ..Hulk ..Hulk..",neutro,0.4382,neutro,0.4382,true
+t0027042,@muritoj Tadinha kkkkkk @lazarobazote,[MENCAO] Tadinha k [MENCAO],negativo,0.4997,negativo,0.4997,true
+t0002174,#pordentrocomcardinot tenho depressão e os vídeos de Gerson ajuda muito no meu humor não teve intensão de fazer nada errado os policiais deviam soltar ele foi só uma pegadinha gente ele não roubou nem matou não,pordentrocomcardinot tenho depressão e os vídeos de Gerson ajuda muito no meu humor não teve intensão de fazer nada errado os policiais deviam soltar ele foi só uma pegadinha gente ele não roubou nem matou não,neutro,0.492,neutro,0.492,true
+t0007096,"Mano estava aqui lendo um livro chamado*um mês*ele foi um dos melhores livros que ja li,chorei pakas isso que terminei ele as 16h da tarde e cá estou sofrendo ainda.
+Por esse motivo que não leio romance pq todos no final me faz chora principalmente aqueles que contêm eutanásia.😭","Mano estava aqui lendo um livro chamado*um mês*ele foi um dos melhores livros que ja li,chorei pakas isso que terminei ele as 16h da tarde e cá estou sofrendo ainda. Por esse motivo que não leio romance pq todos no final me faz chora principalmente aqueles que contêm eutanásia.[EMOJI_NEGATIVO]",negativo,0.4914,negativo,0.4914,true
+t0062143,"Ó abre alas
+Que eu quero passar
+Ó abre alas
+Que eu quero passar...🤩🎭🎶
+
+Prepare-se para compartilhar e impulsionar seus negócios neste carnaval!
+E nós da D’rodri Criatividade já estamos no ritmo do... https://t.co/NiFZ9WGTSH",Ó abre alas Que eu quero passar Ó abre alas Que eu quero passar...[EMOJI] Prepare-se para compartilhar e impulsionar seus negócios neste carnaval! E nós da D’rodri Criatividade já estamos no ritmo do... [URL],neutro,0.4998,neutro,0.4998,true
+t0045165,"Porra suits cadê a Rachel Zane ? Temporada foda , mas porra no casamento tinha que ter ela meu deus","Porra suits cadê a Rachel Zane ? Temporada foda , mas porra no casamento tinha que ter ela meu deus",positivo,0.4258,positivo,0.4258,true
+t0021179,"A chuva eu n sentia
+Perdido em sentimentos de agonia
+Guarda chuva na bolsa guardado
+Um coração no peito quebrado
+Ela fugiu em um piscar
+E agr eu do posso lamentar
+A chuva eu n sentia
+Um sorriso falso surgia
+Pensei q assim n me magoaria
+Mas vc me abandonou
+ e nem se importou
+
+-D",A chuva eu n sentia Perdido em sentimentos de agonia Guarda chuva na bolsa guardado Um coração no peito quebrado Ela fugiu em um piscar E agr eu do posso lamentar A chuva eu n sentia Um sorriso falso surgia Pensei q assim n me magoaria Mas vc me abandonou e nem se importou -D,neutro,0.4945,neutro,0.4945,true
+t0044048,O dia já despertou alegre e eu já despertei chorando.,O dia já despertou alegre e eu já despertei chorando.,negativo,0.4915,negativo,0.4915,true
+t0031918,"Tu que eu queria era estar com elas agr, abraçando elas, brincando com elas, acho q essa é primeira vez q eu sinto realmente saudade de alguém","Tu que eu queria era estar com elas agr, abraçando elas, brincando com elas, acho q essa é primeira vez q eu sinto realmente saudade de alguém",neutro,0.4659,neutro,0.4659,true
+t0017814,"Comprei um switch recentemente e to em busca de pessoas pra jogarem comigo!!
+Caso tenham interesse me chamem!",Comprei um switch recentemente e to em busca de pessoas pra jogarem comigo!! Caso tenham interesse me chamem!,positivo,0.4959,positivo,0.4959,true
+t0024456,@Kikirosso @DaniloGentili @omarciusmelhem Gente ninguém é perfeito não kkk O ser humano é tão engraçado...,[MENCAO] [MENCAO] [MENCAO] Gente ninguém é perfeito não k O ser humano é tão engraçado...,negativo,0.4684,negativo,0.4684,true
+t0017355,opoom    mmm,opoom m,positivo,0.4011,positivo,0.4011,true
+t0052579,It's a good time to be a spectator... there are more opportunities in the future. Be patient and don't buy in the dip when there's no confirmation of such. FOMO is a bitch. https://t.co/FMCdMOAPGL,It's a good time to be a spectator... there are more opportunities in the future. Be patient and don't buy in the dip when there's no confirmation of such. FOMO is a bitch. [URL],neutro,0.4003,neutro,0.4003,true
+t0031645,"@ProfTrigueiros Caro Professor, boa tarde, sou aluno do curso de carreiras jurídicas, ontem na sala foi dito q há tentativa de estupro qdo o agente não conseguir praticar qquer ato de lidibinagem por circunstâncias alheias, seria o caso de desistência? Grato pela atenção. Márcio Alencar","[MENCAO] Caro Professor, boa tarde, sou aluno do curso de carreiras jurídicas, ontem na sala foi dito q há tentativa de estupro qdo o agente não conseguir praticar qquer ato de lidibinagem por circunstâncias alheias, seria o caso de desistência? Grato pela atenção. Márcio Alencar",negativo,0.4956,negativo,0.4956,true
+t0001854,Que noite bonita né... saudade dele,Que noite bonita né... saudade dele,negativo,0.3881,negativo,0.3881,true
+t0026808,imagina se olhar no espelho e ser magra.....,imagina se olhar no espelho e ser magra.....,negativo,0.4748,negativo,0.4748,true
+t0031371,"@ZeroBadass Boa noite, nao sei se vc vai ver esse tweet, porem, vou tentar, acabei de ver seu video e vi sua ideia de fazer o quarto pra stream. Tenho vontade de ingressar na carreira de projetista e ficaria grato se vc entrasse em contato pra fazer um projeto do seu quarto, FREE https://t.co/UCx7pdAuDX","[MENCAO] Boa noite, nao sei se vc vai ver esse tweet, porem, vou tentar, acabei de ver seu video e vi sua ideia de fazer o quarto pra stream. Tenho vontade de ingressar na carreira de projetista e ficaria grato se vc entrasse em contato pra fazer um projeto do seu quarto, FREE [URL]",neutro,0.4916,neutro,0.4916,true
+t0032385,Esses olhos https://t.co/leLSNkKiqE,Esses olhos [URL],neutro,0.4677,neutro,0.4677,true
+t0068620,minha namorada fica falando que é depressão eu nego sempre mas já faz um tempo que eu acho que eu tenho,minha namorada fica falando que é depressão eu nego sempre mas já faz um tempo que eu acho que eu tenho,neutro,0.4988,neutro,0.4988,true
+t0025850,Queria que minha mãe entendesse que sim eu tenho depressão e ansiedade e não tem porque eu me envergonhar 🤕,Queria que minha mãe entendesse que sim eu tenho depressão e ansiedade e não tem porque eu me envergonhar [EMOJI],negativo,0.482,negativo,0.482,true
+t0018200,"@srpedro N faz isso oshiii,nos nós gostamos muito de vc,vamos sentir falta....se tiver com problemas da um tempinho mais n desativa...","[MENCAO] N faz isso oshi,nos nós gostamos muito de vc,vamos sentir falta....se tiver com problemas da um tempinho mais n desativa...",neutro,0.4896,neutro,0.4896,true
+t0051376,"todo mundo tem uma amiga que é surtada ou depressiva ou maconheira ou louca
+eu sou todas, 4 em 1","todo mundo tem uma amiga que é surtada ou depressiva ou maconheira ou louca eu sou todas, 4 em 1",negativo,0.4939,negativo,0.4939,true
+t0011998,"@_KochFla Meu Deus,já não aguento mais ouvi isso.kkkkk boa sorte aí.kk","[MENCAO] Meu Deus,já não aguento mais ouvi isso.k boa sorte aí.kk",positivo,0.4905,positivo,0.4905,true
+t0042729,@BTS_twt saudades...,[MENCAO] saudades...,negativo,0.4937,negativo,0.4937,true
+t0037304,"Hidratação babadeira. Sigo com brilho, volume e definição kkkbjs","Hidratação babadeira. Sigo com brilho, volume e definição kbjs",neutro,0.477,neutro,0.477,true
+t0047627,@NabrisaOriginal Calma não deixa isso abalar vc eu sei que dá muito raiva mas aí vc é uma pessoa original,[MENCAO] Calma não deixa isso abalar vc eu sei que dá muito raiva mas aí vc é uma pessoa original,neutro,0.482,neutro,0.482,true
+t0013412,@cellbit causando uma geração depressiva e ansiosa.Ele é o autor mais lido do Brasil e mudou a minha vida. Não importa o quanto uma pessoa tem de informações o que a torna inteligente é o que ela faz com elas.Talvez minha explicaçao tenha fica um pouco confusa(é que eu sou leiga)porém eu,[MENCAO] causando uma geração depressiva e ansiosa.Ele é o autor mais lido do Brasil e mudou a minha vida. Não importa o quanto uma pessoa tem de informações o que a torna inteligente é o que ela faz com elas.Talvez minha explicaçao tenha fica um pouco confusa(é que eu sou leiga)porém eu,positivo,0.4482,positivo,0.4482,true
+t0039276,nada que uma cartela inteira de clonazepam não resolva,nada que uma cartela inteira de clonazepam não resolva,negativo,0.4744,negativo,0.4744,true
+t0015841,Força Duda ❤️,Força Duda [EMOJI_POSITIVO]️,neutro,0.4991,neutro,0.4991,true
+t0005229,@FreeFireBR Seguindo página que mais amo claro amo bem mais jogo ff! Solta dj código Tou ansiosa já tenho depressão Afff 💎💎💎✔🐕🐕 id 166965797 mariana,[MENCAO] Seguindo página que mais amo claro amo bem mais jogo ff! Solta dj código Tou ansiosa já tenho depressão Af [EMOJI] id 166965797 mariana,neutro,0.4593,neutro,0.4593,true
+t0055098,"Ti stai facendo distrarre di nuovo, ricordati, hai un obbiettivo da raggiungere, non delle persone da impressionare.","Ti stai facendo distrarre di nuovo, ricordati, hai un obbiettivo da raggiungere, non delle persone da impressionare.",neutro,0.4338,neutro,0.4338,true
+t0036001,"Não estou fazendo drama...So estou desabafando meus sentimentos.Nao sou depressiva mas ja me cortei, apenas quero amigos verdadeiros,pessoas que me amem por quem eu sou,nao pelo oq esperam que eu seja!
+~Apenas,quero ser feliz","Não estou fazendo drama...So estou desabafando meus sentimentos.Nao sou depressiva mas ja me cortei, apenas quero amigos verdadeiros,pessoas que me amem por quem eu sou,nao pelo oq esperam que eu seja! ~Apenas,quero ser feliz",neutro,0.4911,neutro,0.4911,true
+t0020989,"@gabbsbrino @Torcedorescom Concordo com vc, a parte administrativa está indo muito bem, creio que até o fim de 2020, o SFC vai estar pronto pra voar alto, se não entrar outro presidente e estragar tudo.","[MENCAO] [MENCAO] Concordo com vc, a parte administrativa está indo muito bem, creio que até o fim de 2020, o SFC vai estar pronto pra voar alto, se não entrar outro presidente e estragar tudo.",positivo,0.4479,positivo,0.4479,true
+t0041028,@GiselleLeitte_ vc é um sonho pena que mora longe menina gata,[MENCAO] vc é um sonho pena que mora longe menina gata,neutro,0.4769,neutro,0.4769,true
+t0044893,Élodie va s'envoler en direct avec sa robe du moyen age😀😀😀#MeilleurPatissier,Élodie va s'envoler en direct avec sa robe du moyen age[EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_POSITIVO]MeilleurPatissier,neutro,0.4425,neutro,0.4425,true
+t0022857,@e_milyy1 @Gremiodadepre_ Bem eu animado antes do jogos mds,[MENCAO] [MENCAO] Bem eu animado antes do jogos mds,positivo,0.3843,positivo,0.3843,true
+t0029443,O que torna a ingenuidade tão graciosa é que ela não foi feita para durar.,O que torna a ingenuidade tão graciosa é que ela não foi feita para durar.,positivo,0.4988,positivo,0.4988,true
+t0071639,@sottclub MT eu!!,[MENCAO] MT eu!!,neutro,0.4841,neutro,0.4841,true
+t0060574,espero de vdd eu tenhamos algo pq eu gostei muito dele,espero de vdd eu tenhamos algo pq eu gostei muito dele,neutro,0.4944,neutro,0.4944,true
+t0031386,"@whindersson Concordo ,até pq isso n se faz💔","[MENCAO] Concordo ,até pq isso n se faz[EMOJI_NEGATIVO]",negativo,0.4997,negativo,0.4997,true
+t0048302,@flaayoficial @FreireJuliette @Pocah Flay sempre comento no seu  insta e aqui por favor me ajuda sou mãe solteira e estou passando necessidade uma cesta básica me ajudaria muito vc tem um bom coração te amo e sei q uma hora vc me responde 😍😍,[MENCAO] [MENCAO] [MENCAO] Flay sempre comento no seu insta e aqui por favor me ajuda sou mãe solteira e estou passando necessidade uma cesta básica me ajudaria muito vc tem um bom coração te amo e sei q uma hora vc me responde [EMOJI_POSITIVO][EMOJI_POSITIVO],neutro,0.4826,neutro,0.4826,true
+t0020524,quem me protege não dorme! #boa noite,quem me protege não dorme! boa noite,neutro,0.4845,neutro,0.4845,true
+t0022765,"Empreender é ser visionário, é arriscar tudo onde poucos não tem coragem nen de tentar👊🏾eu sou correria💪🏾","Empreender é ser visionário, é arriscar tudo onde poucos não tem coragem nen de tentar[EMOJI]eu sou correria[EMOJI]",neutro,0.4918,neutro,0.4918,true
+t0031374,ainda bem q aqui ninguem ve as bosta,ainda bem q aqui ninguem ve as bosta,neutro,0.449,neutro,0.449,true
+t0045228,"ROMANOS 2:4
+Ou será que você despreza a riqueza da bondade, da tolerância e da paciência de Deus, ignorando que a bondade de Deus é que leva você ao arrependimento? #gratidão #grato #salvação #esperança #amor #paixão #amar #apaixonado #amado #servo #cristão #fé #bíblia #versículo","ROMANOS 2:4 Ou será que você despreza a riqueza da bondade, da tolerância e da paciência de Deus, ignorando que a bondade de Deus é que leva você ao arrependimento? gratidão grato salvação esperança amor paixão amar apaixonado amado servo cristão fé bíblia versículo",negativo,0.4718,negativo,0.4718,true
+t0056345,Wllh ls gars froid avk leur gow jlai comprendrais jms on veux pas d'un canard ms montré ns qu'vs tenez à ns wsh ns on est là en mode love on vous donne tt et vs Nada walou mm vs etes des glaçons limite,Wllh ls gars froid avk leur gow jlai comprendrais jms on veux pas d'un canard ms montré ns qu'vs tenez à ns wsh ns on est là en mode love on vous donne tt et vs Nada walou mm vs etes des glaçons limite,negativo,0.4631,negativo,0.4631,true
+t0065866,#Marcãodopovo.que Deus conforte o coração dos familiares.😢😢😢,Marcãodopovo.que Deus conforte o coração dos familiares.[EMOJI_NEGATIVO][EMOJI_NEGATIVO][EMOJI_NEGATIVO],positivo,0.4657,positivo,0.4657,true
+t0050311,Este presentador da gusto como entretiene y anima el concurso pero con yordi nos aburrimos#Supervivientes13A,Este presentador da gusto como entretiene y anima el concurso pero con yordi nos aburrimosSupervivientes13A,negativo,0.4976,negativo,0.4976,true
+t0005838,"@jairbolsonaro Por favor senhor presidente...
+Pode atender esse umilde contribuinte.
+Acabe com esse cabide de emprego
+ 'A voz do Brasil'..
+Grato",[MENCAO] Por favor senhor presidente... Pode atender esse umilde contribuinte. Acabe com esse cabide de emprego 'A voz do Brasil'.. Grato,neutro,0.43,neutro,0.43,true
+t0008767,"GENTE EU TENHO CARA DE NOJENTO MAS EU SOU LEGAL, NÃO PRECISA ME ODIAR SEM ME CONHECER VIU","GENTE EU TENHO CARA DE NOJENTO MAS EU SOU LEGAL, NÃO PRECISA ME ODIAR SEM ME CONHECER VIU",neutro,0.3947,neutro,0.3947,true
+t0024101,O marketing que funciona é aquele que as pessoas escolhem prestar atenção.,O marketing que funciona é aquele que as pessoas escolhem prestar atenção.,neutro,0.4985,neutro,0.4985,true
+t0031756,"Que a gente siga cultivando um pouco da pureza, da inocência e da confiança que a gente tinha quando crianças… coisas que acabam se perdendo com a brutalidade do quotidiano, com a dureza que a gente vai experimentando na luta pela sobrevivência!","Que a gente siga cultivando um pouco da pureza, da inocência e da confiança que a gente tinha quando crianças… coisas que acabam se perdendo com a brutalidade do quotidiano, com a dureza que a gente vai experimentando na luta pela sobrevivência!",neutro,0.4789,neutro,0.4789,true
+t0068388,"Et moi j’avais grave besoin de manger un truc donc j’ai dis nan je prend une glace ou quoi vite fait et on bouge faire des attractions, et la elle a grave commencer a crier pour rien et coco il disait rien bref ducoup on a fais un jeu et j’ai dis ok mtn on mange","Et moi j’avais grave besoin de manger un truc donc j’ai dis nan je prend une glace ou quoi vite fait et on bouge faire des attractions, et la elle a grave commencer a crier pour rien et coco il disait rien bref ducoup on a fais un jeu et j’ai dis ok mtn on mange",neutro,0.4535,neutro,0.4535,true
+t0012925,"Traga rios nesta terra devastada
+Nuvens neste céu
+Traga fontes de vida nos poços que
+Foram secos.",Traga rios nesta terra devastada Nuvens neste céu Traga fontes de vida nos poços que Foram secos.,neutro,0.462,neutro,0.462,true
+t0068350,"Depois, comecei a ter um sono excessivo, aquele de dormir o dia todo acordar as 15h não era preguiça e eu sabia que não era por que eu antes amava acordar e ir ficar lá fora, amava ir comprar pão ou ir comprar vegetais frescos pra se cozinhar em casa.
+Mas já não amava mais...","Depois, comecei a ter um sono excessivo, aquele de dormir o dia todo acordar as 15h não era preguiça e eu sabia que não era por que eu antes amava acordar e ir ficar lá fora, amava ir comprar pão ou ir comprar vegetais frescos pra se cozinhar em casa. Mas já não amava mais...",neutro,0.4537,neutro,0.4537,true
+t0058591,"#GlobalArmyStreamDNA
+
+ESPALHEM ESSA TAG S2",GlobalArmyStreamDNA ESPALHEM ESSA TAG S2,neutro,0.4894,neutro,0.4894,true
+t0031254,"Antes eu amava cores fortes e alegres, de uns meses pra cá comecei a ficar fascinado por cores neutras e puxadas para um tom morto lembrando o outono
+Meu psicólogo disse pra eu ficar atento","Antes eu amava cores fortes e alegres, de uns meses pra cá comecei a ficar fascinado por cores neutras e puxadas para um tom morto lembrando o outono Meu psicólogo disse pra eu ficar atento",negativo,0.4487,negativo,0.4487,true
+t0027817,"não consigo me segurar nem mais nos meus sobrinho pra me dar um pingo de esperança pra continuar viva, simplesmente não dá mais","não consigo me segurar nem mais nos meus sobrinho pra me dar um pingo de esperança pra continuar viva, simplesmente não dá mais",negativo,0.4036,negativo,0.4036,true
+t0027005,Eu era feliz e não sabia .,Eu era feliz e não sabia .,neutro,0.4141,neutro,0.4141,true
+t0033797,Seja cheio do Espírito Santo 💥 https://t.co/nKWSrSQsPf,Seja cheio do Espírito Santo [EMOJI] [URL],neutro,0.4951,neutro,0.4951,true
+t0038699,Já tinha saudades de ficar até está hora!,Já tinha saudades de ficar até está hora!,negativo,0.4956,negativo,0.4956,true
+t0042586,"se eu soubesse que dava pra vim xingar no tt sem ter w ouvir bosta da minha família, eu tinha vindo antes","se eu soubesse que dava pra vim xingar no tt sem ter w ouvir bosta da minha família, eu tinha vindo antes",neutro,0.4938,neutro,0.4938,true
+t0002968,@Rubiu5 Volvio el dios,[MENCAO] Volvio el dios,neutro,0.4932,neutro,0.4932,true
+t0040559,Queria poder me mudar pra bem longe e nunca mais voltar,Queria poder me mudar pra bem longe e nunca mais voltar,negativo,0.478,negativo,0.478,true
+t0046055,"Não sou louca, apenas vivo em um mundo que não vale a pena ser normal.","Não sou louca, apenas vivo em um mundo que não vale a pena ser normal.",neutro,0.4904,neutro,0.4904,true
+t0028322,@Minedicas20k eu Queria por que Minha familia e muito pobre. eu sofro muito bulling e a unica coisa que queria para me sentir feliz era um minecraft Original meu sonho eu conhecer vc pq vc me tirou da depressao enao agradeço muito a vc.,[MENCAO] eu Queria por que Minha familia e muito pobre. eu sofro muito bulling e a unica coisa que queria para me sentir feliz era um minecraft Original meu sonho eu conhecer vc pq vc me tirou da depressao enao agradeço muito a vc.,neutro,0.4559,neutro,0.4559,true
+t0037335,Vestibular da ufms amanhã não tô preparada,Vestibular da ufms amanhã não tô preparada,neutro,0.4472,neutro,0.4472,true
+t0000967,Que final ajaaaaaa coração 😍😍😍#FinalCantaComigoTeen,Que final aja coração [EMOJI_POSITIVO][EMOJI_POSITIVO][EMOJI_POSITIVO]FinalCantaComigoTeen,neutro,0.473,neutro,0.473,true
