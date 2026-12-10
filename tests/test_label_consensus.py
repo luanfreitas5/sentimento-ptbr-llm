@@ -289,7 +289,7 @@ class TestRunLabelConsensusStage:
         }
         assert all(path.is_file() for path in result.tables.values())
         assert all(path.is_file() for path in result.figures)
-        assert len(result.figures) == 4  # 2 gráficos x (PNG + SVG)
+        assert len(result.figures) == 6  # 3 gráficos x (PNG + SVG)
         assert result.metrics_path.is_file()
         summary_md = result.tables["consenso_por_tweet"].parent / "resumo_consenso.md"
         assert "Kappa de Fleiss" in summary_md.read_text(encoding="utf-8")

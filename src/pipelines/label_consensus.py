@@ -44,7 +44,11 @@ from io_utils.csv import write_csv
 from io_utils.json import write_json
 from labeling.extra_sources import load_extra_display_names, map_extra_source_paths
 from labeling.model_names import load_source_model_names
-from visualization.consensus import plot_consensus_by_class, plot_pairwise_kappa_heatmap
+from visualization.consensus import (
+    plot_consensus_by_class,
+    plot_consensus_levels,
+    plot_pairwise_kappa_heatmap,
+)
 from visualization.theme import apply_project_theme, save_figure
 
 logger = logging.getLogger(__name__)
@@ -352,6 +356,7 @@ def run_label_consensus_stage(
     figures: list[Path] = []
     for name, figure in {
         "kappa_par_a_par": plot_pairwise_kappa_heatmap(pairwise, source_names),
+        "consenso_niveis": plot_consensus_levels(levels, len(source_names)),
         "consenso_por_classe": plot_consensus_by_class(by_class),
     }.items():
         figures.extend(save_figure(figure, name, directory=figures_dir))
