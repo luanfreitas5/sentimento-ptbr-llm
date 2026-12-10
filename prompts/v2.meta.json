@@ -1,0 +1,23 @@
+{
+  "v1_file": "labeling_1_rubrica_few-shot_distribuicao_probabilidade.txt",
+  "v1_sha256": "12f28cf9f50e0a921a164b04a6ec2f6adc6c0a6fcb8b96688fe4ff452ee7feb7",
+  "v2_sha256": "ba366fc257201e35e0f55515c1cfab44a13688175b8730011c29a192e61532e7",
+  "rules": [
+    "fala de precaução ou cautela -> neutro",
+    "querer algo específico -> positivo",
+    "menciona uma ação emocional direta do outro -> negativo",
+    "menciona rejeição ou desapontamento -> negativo",
+    "usa expressões como \"mas\" ou \"entretanto\" -> neutro",
+    "uso de emojis de travessão ou tristeza -> negativo",
+    "menções explícitas a problemas pessoais -> negativo",
+    "fala sobre privacidade e segurança -> neutro"
+  ],
+  "hypotheses": [
+    "fala de precaução ou cautela sobre não revelar informações",
+    "querer algo específico",
+    "menciona uma ação emocional direta do outro",
+    "menciona rejeição ou desapontamento em relação a alguém ou algo"
+  ],
+  "rules_model": "qwen2.5:7b-instruct",
+  "review_required": true
+}
