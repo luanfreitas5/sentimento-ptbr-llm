@@ -18,7 +18,7 @@ export PYTHONHASHSEED := 42
 	clean-gold clean-reports clean-outputs clean-notebooks \
 	ingest preprocess rank-bronze preprocess-selected labellabel-hf label-hf-secondary label-hf-extra label-openai compare consensus hypotheses features \
 	classical deep transformer llm evaluate report all \
-	patterns diagnostics human-sample human-eval reconstruction install-hypothesaes diag-dry-run diag-hypotheses diag-validate diag-compare \
+	patterns diagnostics human-sample human-eval reconstruction install-hypothesaes diag-dry-run diag-hypotheses diag-validate diag-compare gate-figure \
 	mlflow app \
 	docker-build docker-up docker-down docker-ollama \
 	dvc-repro dvc-dag dvc-push dvc-pull \
@@ -294,6 +294,9 @@ diag-validate:  ## Valida as hipóteses no holdout (Bonferroni) e gera reports/t
 
 diag-compare:  ## Compara os prompts v1 e v2 no gold (GOLD=gold_openai|gold_unb)
 	$(DIAG).comparison --gold $(GOLD)
+
+gate-figure:  ## Figura-resumo do gate de sanidade (todos os pares modelo x gold) a partir dos resumos de diag-hypotheses
+	$(DIAG).gate_figure
 
 human-sample:  ## Gera o CSV da validação humana (n=500, estratificado por confiança; requer DIAGNOSTICS_SAMPLE_SALT no .env)
 	$(DIAG).human_validation prepare

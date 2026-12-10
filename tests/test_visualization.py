@@ -11,6 +11,7 @@ from matplotlib.figure import Figure
 
 from exceptions.data import EmptyDatasetError
 from visualization.confusion_matrix import plot_confusion_matrix_heatmap
+from visualization.consensus import plot_consensus_levels
 from visualization.diagnostics import (
     plot_calibration_curve,
     plot_confidence_distribution_by_correctness,
@@ -203,6 +204,35 @@ class TestPlotEmbeddingScatter:
         """Deve levantar ``ValueError`` quando o número de amostras difere de ``labels``."""
         with pytest.raises(ValueError, match="mesmo número de amostras"):
             plot_embedding_scatter(np.array([[0.1, 0.2], [0.3, 0.4]]), ["negativo"])
+
+
+class TestPlotConsensusLevels:
+    """Testes de :func:`visualization.consensus.plot_consensus_levels`."""
+
+    @staticmethod
+    def _levels() -> pl.DataFrame:
+        return pl.DataFrame(
+            {
+                "consensus_level": ["unanimidade", "maioria", "pluralidade", "empate"],
+                "n_tweets": [10, 60, 20, 10],
+                "proportion": [0.1, 0.6, 0.2, 0.1],
+                "ci_lower": [0.05, 0.5, 0.13, 0.05],
+                "ci_upper": [0.17, 0.69, 0.29, 0.18],
+            }
+        )
+
+    def test_draws_one_bar_per_level_with_title(self) -> None:
+        """Uma barra por nível e título com o número de rotuladores."""
+        figure = plot_consensus_levels(self._levels(), n_raters=10)
+        axis = figure.axes[0]
+        assert len(axis.patches) == 4
+        assert "10 rotuladores" in axis.get_title()
+        plt.close(figure)
+
+    def test_raises_on_empty_input(self) -> None:
+        """Tabela vazia deve levantar :class:`EmptyDatasetError`."""
+        with pytest.raises(EmptyDatasetError):
+            plot_consensus_levels(self._levels().clear(), n_raters=10)
 
 
 class TestPlotTopNgramsBar:
