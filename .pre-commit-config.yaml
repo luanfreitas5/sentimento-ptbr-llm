@@ -40,6 +40,8 @@ repos:
     hooks:
       - id: detect-secrets
         args: ["--baseline", ".secrets.baseline"]
+        # hashes SHA-256 de proveniência dos prompts (não são segredos)
+        exclude: ^prompts/.*\.meta\.json$
 
   # --- nbstripout: remove outputs de notebooks antes do commit -------------
   - repo: https://github.com/kynan/nbstripout
