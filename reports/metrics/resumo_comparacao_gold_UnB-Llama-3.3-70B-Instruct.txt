@@ -1,0 +1,25 @@
+# Gerado em 2026-12-10T21:15:31-03:00
+RESUMO da comparação de prompts v1 x v2 (gold: gold_UnB-Llama-3.3-70B-Instruct)
+Modelo: qwen2.5:7b-instruct
+  n_paired: 961
+  n_unparsed: 2
+  v1_mcc: 0.5892
+  v1_mcc_ci_low: 0.5531
+  v1_mcc_ci_high: 0.6257
+  v1_f1_macro: 0.665
+  v1_f1_macro_ci_low: 0.6349
+  v1_f1_macro_ci_high: 0.6932
+  v2_mcc: 0.5933
+  v2_mcc_ci_low: 0.556
+  v2_mcc_ci_high: 0.6324
+  v2_f1_macro: 0.6724
+  v2_f1_macro_ci_low: 0.6416
+  v2_f1_macro_ci_high: 0.7043
+  delta_mcc: 0.004107
+  delta_mcc_ci_low: -0.02417
+  delta_mcc_ci_high: 0.0346
+  delta_f1_macro: 0.007458
+  delta_f1_macro_ci_low: -0.01493
+  delta_f1_macro_ci_high: 0.0326
+  mcnemar_pvalue: 0.3291
+  wilcoxon_pvalue: 1

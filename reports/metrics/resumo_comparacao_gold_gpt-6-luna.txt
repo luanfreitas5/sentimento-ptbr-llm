@@ -1,0 +1,25 @@
+# Gerado em 2026-12-10T21:14:45-03:00
+RESUMO da comparação de prompts v1 x v2 (gold: gold_gpt-6-luna)
+Modelo: qwen2.5:7b-instruct
+  n_paired: 963
+  n_unparsed: 3
+  v1_mcc: 0.5922
+  v1_mcc_ci_low: 0.5515
+  v1_mcc_ci_high: 0.6313
+  v1_f1_macro: 0.7055
+  v1_f1_macro_ci_low: 0.677
+  v1_f1_macro_ci_high: 0.733
+  v2_mcc: 0.6009
+  v2_mcc_ci_low: 0.5634
+  v2_mcc_ci_high: 0.6414
+  v2_f1_macro: 0.7098
+  v2_f1_macro_ci_low: 0.6824
+  v2_f1_macro_ci_high: 0.7405
+  delta_mcc: 0.008739
+  delta_mcc_ci_low: -0.02511
+  delta_mcc_ci_high: 0.04229
+  delta_f1_macro: 0.004339
+  delta_f1_macro_ci_low: -0.02017
+  delta_f1_macro_ci_high: 0.02786
+  mcnemar_pvalue: 0.4035
+  wilcoxon_pvalue: 0.625

@@ -1,15 +1,15 @@
-# Gerado em 2026-11-10T20:00:40-03:00
+# Gerado em 2026-12-10T20:01:17-03:00
 RESUMO das hipóteses do alvo 'disagreement'
 Gate de sanidade: APROVADO — IC inferior acima do acaso e permutação significativa
-  métrica=roc_auc holdout=0.6601 IC=[0.6051; 0.7129] p_perm=0.000999 n_descoberta=1354 n_holdout=387
+  métrica=roc_auc holdout=0.6796 IC=[0.6223; 0.7362] p_perm=0.000999 n_descoberta=1354 n_holdout=387
 Hipóteses geradas: 20 (tabela: reports/interpretability/diagnostics/disagreement.parquet)
-   1. menção a filha ou desejo de ter um lugar tranquilo para ela [separation_score=0.4221, regression_pval=0.003233, feature_prevalence=0.01773]
-   2. menção ao amor ou carinho constante entre duas pessoas [separation_score=0.3226, regression_pval=0.009588, feature_prevalence=0.01403]
-   3. menção a forças positivas ou fé em Deus [separation_score=0.2752, regression_pval=0.01273, feature_prevalence=0.02363]
-   4. contém menção a dança ou música"[EMOJI_POSITIVO] [separation_score=0.216, regression_pval=0.005072, feature_prevalence=0.03176]
-   5. menção explícita a uma pessoa específica ou ameaça de vingança [separation_score=0.197, regression_pval=0.01895, feature_prevalence=0.03028]
-   6. contém a expressão 'afim de [separation_score=0.1779, regression_pval=0.1284, feature_prevalence=0.0325]
-   7. nota mental: [separation_score=0.1761, regression_pval=0.09263, feature_prevalence=0.03767]
-   8. menção a violência ou perigo [separation_score=0.1711, regression_pval=0.4264, feature_prevalence=0.02142]
-   9. contém expressões de desafio ou confronto verbalizado de forma irônica ou grossa [separation_score=0.1507, regression_pval=0.01106, feature_prevalence=0.06869]
-  10. contém expressões de desafio ou questionamento direto à autoridade ou status quo [separation_score=0.1008, regression_pval=0.1023, feature_prevalence=0.1433]
+   1. quereria ter" ou expressões de desejo não concretizado [separation_score=0.4305, regression_pval=0.0001869, feature_prevalence=0.01773]
+   2. quer expressar decepção ou descontentamento, usando frases que começam com 'Queria' ou terminam com solicitações de remoção, unfollow ou sentimentos negativos [separation_score=0.2554, regression_pval=0.0128, feature_prevalence=0.01403]
+   3. menção a massagem ou terapia relaxante [separation_score=0.2455, regression_pval=0.1526, feature_prevalence=0.00517]
+   4. vai no chão [separation_score=0.2219, regression_pval=0.0413, feature_prevalence=0.01625]
+   5. menção explícita a algo positivo ou encorajador"[注意：这是基于给定样本的一个推断，实际情况可能有所不同。] [separation_score=0.2159, regression_pval=0.009396, feature_prevalence=0.03028]
+   6. menção explícita de amor ou admiração, como 'meu fã', 'mamãe linda', 'cu', 'rei [separation_score=0.1647, regression_pval=0.2011, feature_prevalence=0.0288]
+   7. menção explícita a si mesmo em uma posição negativa ou humilhante [separation_score=0.1538, regression_pval=0.07721, feature_prevalence=0.03102]
+   8. menção explícita a pessoas próximas ou relacionadas de forma positiva ou convidando para atividades comuns [separation_score=0.1405, regression_pval=0.02068, feature_prevalence=0.06278]
+   9. uso de emojis positivos [separation_score=0.129, regression_pval=8.465e-05, feature_prevalence=0.1972]
+  10. menciona animes ou mangás [separation_score=-0.07498, regression_pval=0.4572, feature_prevalence=0.08567]
