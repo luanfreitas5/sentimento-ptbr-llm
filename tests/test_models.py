@@ -157,7 +157,8 @@ class TestBuildLogisticRegressionClassifier:
         classifier = build_logistic_regression_classifier()
         assert classifier.C == 1.0
         # "l2" é o padrão do estimador; no scikit-learn >= 1.8 o atributo vale "deprecated"
-        assert classifier.get_params()["penalty"] in {"l2", "deprecated"}
+        # e em versões mais novas o parâmetro deixa de existir em get_params()
+        assert classifier.get_params().get("penalty", "l2") in {"l2", "deprecated"}
         assert classifier.solver == "lbfgs"
         assert classifier.max_iter == 1000
         assert classifier.class_weight == "balanced"
