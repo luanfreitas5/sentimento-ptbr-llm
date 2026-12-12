@@ -2,7 +2,7 @@
 
 ### Qualidade de rótulos automáticos, consenso entre rotuladores e hipóteses interpretáveis (HypotheSAEs)
 
-> Dissertação de mestrado (PPCA/UnB) — texto de qualificação em [`Monografia/`](Monografia/). Autor: Luan Mendes Gonçalves Freitas. Orientador: Prof. Dr. Marcos Fagundes Caetano; coorientador: Prof. Dr. Thiago Paulo Faleiros.
+> Dissertação de mestrado (PPCA/UnB) — texto de qualificação em [`dissertacao/`](dissertacao/). Autor: Luan Mendes Gonçalves Freitas. Orientador: Prof. Dr. Marcos Fagundes Caetano; coorientador: Prof. Dr. Thiago Paulo Faleiros.
 
 **Repositório GitHub**: [`luanfreitas5/sentimento-ptbr-llm`](https://github.com/luanfreitas5/sentimento-ptbr-llm)
 
@@ -26,6 +26,8 @@ O projeto investiga a relação entre a **interpretabilidade das representaçõe
 2. **Interpretabilidade:** como decompor as representações de modelos BERT em padrões latentes interpretáveis e relacioná-los às divergências e à incerteza dos rotuladores?
 
 ### Desenho experimental
+
+![Diagrama da metodologia: cinco etapas do pipeline (ingestão, pré-processamento, rotulagem, avaliação e consenso, hipóteses) e as perguntas de pesquisa que cada uma responde](reports/figures/diagrama_metodologia.png)
 
 | Fonte | Papel | Cobertura |
 |---|---|---|
@@ -53,17 +55,19 @@ Todos os números vêm de artefatos gerados pelo pipeline em `reports/` (IC de 9
 |---|---|
 | Corpus | 71.995 posts na bronze → **64.086** na silver (89,0%); neutro 40,1%, negativo 32,3%, positivo 27,6% |
 | Rotulador primário × *gold sets* | κ = 0,46–0,52 (ponderado quadrático 0,64–0,66); divergência concentrada na fronteira com o neutro |
-| Acerto contra o humano (n = 500) | primário **71,6%** [68,0; 75,2]; `gold_unb` 74,6%; `gold_openai` **79,8%** (McNemar: significativamente melhor que o primário) |
+| Acerto contra o humano (n = 500) | primário **71,6%** [67,7; 75,2]; `gold_unb` 74,6%; `gold_openai` **79,8%** (McNemar: significativamente melhor que o primário) |
 | Consenso entre 10 rotuladores | κ de Fleiss = **0,257** [0,243; 0,268] (n = 1.926); unanimidade em apenas **5,7%** dos posts [4,8; 6,8] e empate em 8,3%; o neutro é a classe de menor acordo (0 de 430 posts unânimes) |
 | HypotheSAEs | 32/32 alvos aprovados no *gate* de sanidade; no *holdout*, **5 de 30** hipóteses sobreviveram ao FDR (4/10 de incerteza; divergência: 1/10 contra o `gold_unb` e 0/10 contra o `gold_openai`; 3 também ao Bonferroni), com efeitos pequenos e lista instável entre execuções |
 
-**Leitura:** o rotulador primário é um sinal razoável, porém ruidoso (H1 parcial: κ abaixo do limiar, neutro confirmado); sua confiança é informativa (concordância com o humano sobe de 0,52 na faixa baixa a 0,89 na alta); as hipóteses são **exploratórias**. Ficam como próximos passos um segundo anotador humano, a repetição da interpretação com um LLM maior e a análise da relação entre interpretabilidade e concordância.
+**Leitura:** o rotulador primário é um sinal razoável, porém ruidoso (H1 parcial: κ abaixo do limiar, neutro confirmado); sua confiança é informativa (concordância com o humano sobe de 0,52 na faixa baixa a 0,89 na alta); as hipóteses são **exploratórias**; H3 não foi sustentada (ρ de Spearman = −0,27, *p* = 0,31, entre κ e AUC do *gate*; 16 pares não independentes) e H4 é parcial (cinco neurônios se repetem nos dois *gold sets* por alvo). Ficam como próximos passos um segundo anotador humano, a repetição da interpretação com um LLM maior e a análise da relação entre interpretabilidade e concordância.
 
 > **Nota de escopo:** a versão inicial do projeto previa comparar famílias de classificadores (ML clássico, *deep learning*, *transformers* e LLMs locais) e usar TweetSentBR/RePro como *gold sets*. Isso saiu do escopo da dissertação — sem rótulos humanos em escala não há treino/avaliação supervisionados confiáveis — e o foco passou a ser a qualidade dos rótulos e a interpretabilidade. Os estágios supervisionados (`features`, `training_*`, `evaluate`) continuam no código como trabalho exploratório e não fazem parte dos resultados da monografia.
 
 ---
 
 ## 📦 Estrutura do projeto
+
+![Fluxo das etapas do pipeline e das camadas de dados (arquitetura medalhão): bronze, silver e gold, seguidas das etapas de consenso, avaliação comparativa e hipóteses, que escrevem em reports/](reports/figures/diagrama_arquitetura_fluxo.png)
 
 ```text
 sentimento-ptbr-llm/
@@ -115,7 +119,7 @@ sentimento-ptbr-llm/
 │   │   └── validade-e-privacidade.md
 │   ├── index.md
 │   └── reference.md
-├── Monografia/                 # Texto de qualificação (LaTeX, modelo UnB-CIC), bibliografia e apresentação
+├── dissertacao/                # Texto de qualificação (LaTeX, modelo UnB-CIC), bibliografia e apresentação
 │   ├── tex/                    # Capítulos: introdução, fundamentação, metodologia, resultados, ameaças, cronograma
 │   └── monografia.tex
 ├── logs/                       # Logs diários (rich + logging, fora do Git)
