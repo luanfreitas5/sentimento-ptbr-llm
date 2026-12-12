@@ -140,8 +140,9 @@ hooks:  ## Instala os hooks do pre-commit
 pre-commit:  ## Roda todos os hooks do pre-commit em todos os arquivos
 	uv run pre-commit run --all-files
 
+update-hooks: export PYTHONUTF8 := 1
 update-hooks:  ## Atualiza os hooks do pre-commit
-	PYTHONUTF8=1 uv run pre-commit autoupdate
+	uv run pre-commit autoupdate
 
 release:  ## Cria uma nova release (versão + changelog + tag)
 	uv run cz bump --changelog

@@ -28,7 +28,7 @@ repos:
 
   # --- Ruff: lint + format -------------------------------------------------
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.5
+    rev: v0.17.7
     hooks:
       - id: ruff
         args: ["--fix"]
@@ -51,7 +51,7 @@ repos:
 
   # --- commitizen: valida Conventional Commits (stage commit-msg) ----------
   - repo: https://github.com/commitizen-tools/commitizen
-    rev: v4.19.3
+    rev: v4.20.1
     hooks:
       - id: commitizen
         stages: [commit-msg]
