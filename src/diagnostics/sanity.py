@@ -88,7 +88,7 @@ class SanityGateResult:
 def _score(metric_name: MetricName, y_true: FloatArray, y_pred: FloatArray) -> float:
     """Calcula a métrica escolhida (AUC ou Spearman; ``nan`` se um vetor for constante)."""
     if metric_name == "roc_auc":
-        return float(roc_auc_score(y_true, y_pred))
+        return float(roc_auc_score(y_true, y_pred))  # pyright: ignore[reportArgumentType]
     if 0 in (np.std(y_true), np.std(y_pred)):
         return float("nan")
     result = spearmanr(y_true, y_pred)

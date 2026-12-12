@@ -56,7 +56,7 @@ def build_logistic_regression_classifier(
     logger.info("Construindo classificador de Regressão Logística (C=%.3f).", C)
     penalty_kwargs: dict[str, Any] = {} if penalty == "l2" else {"penalty": penalty}
     return LogisticRegression(
-        C=C,
+        C=C,  # pyright: ignore[reportArgumentType]
         solver=solver,
         max_iter=max_iter,
         class_weight=class_weight,
