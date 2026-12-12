@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Se você utilizar este software ou os resultados dele derivados em trabalhos acadêmicos, cite-o conforme os metadados abaixo."
 title: "sentimento-ptbr-llm: análise de sentimentos em tweets em português brasileiro com ML clássico, Transformers e LLMs locais"
 type: software
-version: 0.6.0
-date-released: "2026-11-17"
+version: 0.7.0
+date-released: "2026-12-12"
 authors:
   - family-names: Freitas
     given-names: Luan

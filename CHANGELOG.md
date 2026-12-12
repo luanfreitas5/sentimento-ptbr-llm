@@ -1,3 +1,57 @@
+## v0.7.0 (2026-12-12)
+
+### Feat
+
+- **prompts**: adiciona prompts/v2.md e metadados de proveniência
+- **diagnostics**: gera prompts/v2.md das hipóteses validadas e encadeia o diagnóstico no Makefile
+- **diagnostics**: gera a figura-resumo do gate de sanidade (make gate-figure)
+- **visualization**: gera o gráfico de níveis de consenso no estágio label_consensus
+- **evaluation**: pondera comparative_evaluation e label_consensus pela amostra híbrida
+- **labeling**: amostra híbrida (aleatória + estratificada) dos gold sets
+- **scripts**: adiciona --no-portuguese-filter ao pipeline de tweets_data
+- **cli**: adiciona opções curtas aos argumentos de argparse em src/ e scripts/
+- **labeling**: adiciona --label-sample-size para rotular todo o corpus ou N tweets
+- **scripts**: executa label-hf-extra e aceita --label-sample-size no pipeline de tweets_data
+- **data**: cataloga e ranqueia arquivos de data/bronze para seleção no pré-processamento
+- **notebooks**: adiciona notebook de avaliação (evaluate) para Colab e Kaggle
+- **evaluation**: avaliar por fatias com IC e analisar erros
+- **notebooks**: adiciona notebooks de Transformers e LLM para Colab e Kaggle
+- **evaluation**: calibrar probabilidades e prever com abstenção
+
+### Fix
+
+- **tests**: tolera ausência de penalty em get_params do LogisticRegression
+- **types**: corrige erros do basedpyright em sanity, select_neurons e logistic_regression
+- **pre-commit**: corrige end-of-file e falsos positivos do detect-secrets
+- **diagnostics**: fecha o cliente HTTP do LLM ao fim de cada asyncio.run
+- **make**: corrige alvos label e label-hf no .PHONY
+- **labeling**: desliga a quantização int8 do rotulador primário
+- **labeling**: não falha quando a base do Hugging Face não tem rótulos definidos
+- **parallel**: preserva a ordem de entrada na leitura paralela de Parquet
+- **types**: corrige erros do basedPyright em bronze_catalog e seu teste
+- **reports**: gravar caminhos relativos à raiz do projeto nos resumos e métricas
+- **hypothesaes**: remover prefixos de lista e aspas das hipóteses do LLM
+- **llm**: recuperar rótulo por regex quando o JSON do LLM é malformado
+- **notebooks**: usar display(report) em vez de expressão solta (B018)
+- **diagnostics**: importar UMAP de umap.umap_
+
+### Refactor
+
+- **visualization**: reduz complexidade ciclomática para passar no xenon
+- **diagnostics**: corrige FURB143 sem reintroduzir erro de tipo
+- **types**: corrige erros do basedPyright e aviso FURB173
+- **visualization**: melhora legibilidade das figuras da monografia
+- **visualization**: melhora legibilidade do heatmap de Kappa par a par
+- **evaluation**: reduz complexidade de label_consensus (xenon)
+- corrige avisos do refurb (FURB118, FURB184)
+- **labeling**: reduz a complexidade ciclomática de incremental.py
+- usa o alias do modelo em pastas e arquivos dos relatórios
+
+### Perf
+
+- **labeling**: acelera a rotulagem do Hugging Face em CPU
+- **labeling**: acelera a rotulagem via Hugging Face e rotula só a amostra nos modelos secundários
+
 ## v0.6.0 (2026-11-17)
 
 ### Feat
