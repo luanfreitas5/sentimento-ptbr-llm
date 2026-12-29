@@ -57,7 +57,10 @@ jobs:
           python-version: "3.12"
       - run: uv sync --dev
       - run: uv run bandit -r src -c pyproject.toml
-      - run: uv run pip-audit --ignore-vuln PYSEC-2026-2447 --ignore-vuln PYSEC-2026-3552 --ignore-vuln PYSEC-2026-3447 --ignore-vuln PYSEC-2026-3740
+      # CVE-2026-137940 (pillow <= 13.0.0): sem versão corrigida. Só afeta
+      # divisão/módulo do ImageMath, que este projeto não usa.
+      # Remover o --ignore-vuln (aqui e no Makefile) quando houver correção.
+      - run: uv run pip-audit --ignore-vuln CVE-2026-137940 --ignore-vuln PYSEC-2026-2447 --ignore-vuln PYSEC-2026-3552 --ignore-vuln PYSEC-2026-3447 --ignore-vuln PYSEC-2026-3740
 
   quality:
     name: Dead code, complexity & docstrings
