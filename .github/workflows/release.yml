@@ -11,11 +11,11 @@ on:
   workflow_dispatch:
     inputs:
       increment:
-        description: "Forçar o tipo de bump (vazio = detecção automática pelos commits)"
+        description: "Tipo de bump (auto = detecção pelos commits)"
         required: true
         type: choice
-        options: ["", "PATCH", "MINOR", "MAJOR"]
-        default: "MAJOR"
+        options: ["auto", "PATCH", "MINOR", "MAJOR"]
+        default: "auto"
 
 permissions:
   contents: write
@@ -50,6 +50,7 @@ jobs:
         id: cz
         run: |
           INCREMENT="${{ inputs.increment }}"
+          if [ "$INCREMENT" = "auto" ]; then INCREMENT=""; fi
           if git tag --list | grep -q .; then
             if [ -n "$INCREMENT" ]; then
               uv run cz bump --changelog --yes --increment "$INCREMENT"
