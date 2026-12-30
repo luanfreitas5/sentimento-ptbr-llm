@@ -48,9 +48,13 @@ jobs:
       # cobertura, derrubando o total para ~73% (< fail_under = 80).
       # PyTorch entra na build CPU (o índice cu124 do pyproject traria ~2 GB de
       # CUDA, inútil em runners sem GPU). Versões espelham o extra `hypothesaes`.
+      # A versão do torch vem do uv.lock: sem fixar, o runner baixa a mais
+      # recente (a 2.16.0 falha no macOS com "could not create a primitive").
       - name: Instalar extras opcionais dos testes (PyTorch CPU + clientes LLM)
+        shell: bash
         run: |
-          uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+          TORCH_VERSION="$(awk -F'"' '/^name = "torch"/{getline; split($2, v, "+"); print v[1]; exit}' uv.lock)"
+          uv pip install "torch==${TORCH_VERSION:?torch ausente no uv.lock}" --index-url https://download.pytorch.org/whl/cpu
           uv pip install "openai>=3.8.0" "tiktoken>=0.14.0" "ollama>=0.3"
 
       # No macOS o XGBoost usa o libomp do Homebrew e o PyTorch traz o seu
