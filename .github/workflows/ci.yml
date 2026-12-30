@@ -55,12 +55,16 @@ jobs:
           enable-cache: true
           cache-dependency-glob: "uv.lock"
           python-version: "3.12"
+      - name: requirements.txt atualizado (make export)
+        run: |
+          uv export --no-hashes -o requirements.txt
+          git diff --exit-code requirements.txt
+        env:
+          UV_FROZEN: "true"
       - run: uv sync --dev
       - run: uv run bandit -r src -c pyproject.toml
-      # CVE-2026-137940 (pillow <= 13.0.0): sem versão corrigida. Só afeta
-      # divisão/módulo do ImageMath, que este projeto não usa.
-      # Remover o --ignore-vuln (aqui e no Makefile) quando houver correção.
-      - run: uv run pip-audit --ignore-vuln CVE-2026-137940 --ignore-vuln PYSEC-2026-2447 --ignore-vuln PYSEC-2026-3552 --ignore-vuln PYSEC-2026-3447 --ignore-vuln PYSEC-2026-3740
+      # Ignores: só em [tool.pip-audit-ignore] no pyproject.toml
+      - run: uv run python scripts/audit_dependencies.py
 
   quality:
     name: Dead code, complexity & docstrings
