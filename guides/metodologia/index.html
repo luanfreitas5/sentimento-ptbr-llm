@@ -488,10 +488,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#fontes-de-dados" class="md-nav__link">
+  <a href="#dados" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Fontes de dados
+        Dados
       
     </span>
   </a>
@@ -499,10 +499,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rotulagem-semiautomatica-em-cascata" class="md-nav__link">
+  <a href="#rotulagem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rotulagem semiautomática em cascata
+        Rotulagem
       
     </span>
   </a>
@@ -510,10 +510,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#representacoes" class="md-nav__link">
+  <a href="#qualidade-dos-rotulos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Representações
+        Qualidade dos rótulos
       
     </span>
   </a>
@@ -521,10 +521,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#paradigmas-comparados" class="md-nav__link">
+  <a href="#validacao-humana" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Paradigmas comparados
+        Validação humana
       
     </span>
   </a>
@@ -532,10 +532,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#avaliacao" class="md-nav__link">
+  <a href="#hipoteses-interpretaveis-hypothesaes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Avaliação
+        Hipóteses interpretáveis (HypotheSAEs)
       
     </span>
   </a>
@@ -543,10 +543,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#interpretabilidade" class="md-nav__link">
+  <a href="#reprodutibilidade" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Interpretabilidade
+        Reprodutibilidade
       
     </span>
   </a>
@@ -554,10 +554,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#escopo-e-limitacoes-declaradas" class="md-nav__link">
+  <a href="#escopo-e-limitacoes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Escopo e limitações declaradas
+        Escopo e limitações
       
     </span>
   </a>
@@ -785,10 +785,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#fontes-de-dados" class="md-nav__link">
+  <a href="#dados" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Fontes de dados
+        Dados
       
     </span>
   </a>
@@ -796,10 +796,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rotulagem-semiautomatica-em-cascata" class="md-nav__link">
+  <a href="#rotulagem" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rotulagem semiautomática em cascata
+        Rotulagem
       
     </span>
   </a>
@@ -807,10 +807,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#representacoes" class="md-nav__link">
+  <a href="#qualidade-dos-rotulos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Representações
+        Qualidade dos rótulos
       
     </span>
   </a>
@@ -818,10 +818,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#paradigmas-comparados" class="md-nav__link">
+  <a href="#validacao-humana" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Paradigmas comparados
+        Validação humana
       
     </span>
   </a>
@@ -829,10 +829,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#avaliacao" class="md-nav__link">
+  <a href="#hipoteses-interpretaveis-hypothesaes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Avaliação
+        Hipóteses interpretáveis (HypotheSAEs)
       
     </span>
   </a>
@@ -840,10 +840,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#interpretabilidade" class="md-nav__link">
+  <a href="#reprodutibilidade" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Interpretabilidade
+        Reprodutibilidade
       
     </span>
   </a>
@@ -851,10 +851,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#escopo-e-limitacoes-declaradas" class="md-nav__link">
+  <a href="#escopo-e-limitacoes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Escopo e limitações declaradas
+        Escopo e limitações
       
     </span>
   </a>
@@ -882,75 +882,89 @@
 
 
 <h1 id="metodologia">Metodologia<a class="headerlink" href="#metodologia" title="Permanent link">&para;</a></h1>
-<p>Resumo do desenho experimental. A descrição completa está no documento mestre, <a href="https://github.com/luanfreitas5/sentimento-ptbr-llm/blob/main/projeto-mestrado-analise-sentimentos-ptbr.md"><code>projeto-mestrado-analise-sentimentos-ptbr.md</code></a>.</p>
+<p>Resumo do desenho experimental da dissertação. O estudo investiga se atributos esparsos e interpretáveis, extraídos com autoencoders esparsos (SAEs) de representações dos posts, ajudam a explicar a divergência e a incerteza de modelos BERT na classificação de sentimento.</p>
 <h2 id="problema-e-variavel-alvo">Problema e variável-alvo<a class="headerlink" href="#problema-e-variavel-alvo" title="Permanent link">&para;</a></h2>
-<p>Classificação de sentimento em três classes — <code>negativo</code>, <code>neutro</code>, <code>positivo</code> (<code>configs/config.yaml -&gt; labels</code>) — a partir do texto de tweets em português brasileiro.</p>
-<h2 id="fontes-de-dados">Fontes de dados<a class="headerlink" href="#fontes-de-dados" title="Permanent link">&para;</a></h2>
+<p>Classificação de sentimento em três classes (<code>negativo</code>, <code>neutro</code>, <code>positivo</code>; <code>configs/config.yaml -&gt; labels</code>) em publicações do X em português brasileiro. O corpus <strong>não possui rótulos humanos</strong> em escala, por isso não se treinam nem se comparam classificadores supervisionados.</p>
+<h2 id="dados">Dados<a class="headerlink" href="#dados" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Coleta própria</strong> de tweets via <code>twscrape</code> (<code>src/parallel/scraping.py</code>, <code>src/data/downloader.py</code>), termos de busca informados pelo usuário.</li>
-<li><strong>Gold sets</strong> de referência: amostra do corpus rotulada por LLMs via API (<code>gpt-6-luna</code> e <code>UnB-Llama-3.3-70B-Instruct</code>), gerada pela etapa <code>labeling</code> em <code>data/gold/</code>. Não são anotações humanas: medem concordância com esses LLMs.</li>
+<li><strong>Fonte:</strong> posts coletados em 2020–2021; novas coletas usam <code>twscrape</code>.</li>
+<li><strong>Camadas:</strong> bronze (bruto, imutável) → silver (limpo e validado) → gold (rotulado), com contratos Pandera entre as etapas.</li>
+<li><strong>Corpus:</strong> 71.995 posts na bronze e 64.086 na silver.</li>
+<li><strong>Pré-processamento:</strong> URLs e menções viram marcadores, hashtags mantêm a palavra, emojis viram <em>tokens</em> de polaridade e repetições são colapsadas. Depois, saem posts com conteúdo mínimo insuficiente, spam por repetição e duplicatas.</li>
+<li><strong>Privacidade (LGPD):</strong> só o texto normalizado, sem menções e URLs, é enviado a APIs externas.</li>
 </ul>
-<h2 id="rotulagem-semiautomatica-em-cascata">Rotulagem semiautomática em cascata<a class="headerlink" href="#rotulagem-semiautomatica-em-cascata" title="Permanent link">&para;</a></h2>
-<p>Implementada em <code>src/labeling/</code>: rotuladores automáticos/heurísticos combinados por consenso (<code>consensus.py</code>), com pontuação de confiança/discordância por amostra (<code>confidence.py</code>). Amostras de baixa confiança são encaminhadas para validação humana (<code>manual.py</code>), e o resultado é comparado contra os gold sets via Kappa/Alpha (<code>validation.py</code>).</p>
-<p>O diagnóstico da qualidade da rotulagem usa <strong>HypotheSAEs</strong> (Autoencoder Esparso — <code>src/hypothesaes/</code>, port do <a href="https://github.com/rmovva/HypotheSAEs">repositório original</a>) para descobrir padrões e hipóteses de inconsistência nos tweets de baixa confiança.</p>
-<h2 id="representacoes">Representações<a class="headerlink" href="#representacoes" title="Permanent link">&para;</a></h2>
+<h2 id="rotulagem">Rotulagem<a class="headerlink" href="#rotulagem" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Representação</th>
-<th>Uso</th>
-<th>Módulo</th>
+<th>Fonte</th>
+<th>Papel</th>
+<th>Cobertura</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>TF-IDF / bag-of-words</td>
-<td>ML clássico (baseline)</td>
-<td><code>src/features/</code>, <code>configs/model_params.yaml -&gt; classical.tfidf</code></td>
+<td><code>cardiffnlp/twitter-xlm-roberta-base-sentiment-multilingual</code></td>
+<td>Rotulador primário</td>
+<td>Todo o corpus</td>
 </tr>
 <tr>
-<td>FastText (estático, pré-treinado pt-BR)</td>
-<td>ML clássico, DL (LSTM/CNN)</td>
-<td><code>configs/model_params.yaml -&gt; embeddings.static</code></td>
+<td><code>pysentimiento/bertweet-pt-sentiment</code></td>
+<td>Rotulador secundário</td>
+<td>Todo o corpus</td>
 </tr>
 <tr>
-<td>BERTimbau (contextual)</td>
-<td>ML clássico sobre embeddings, autoencoder</td>
-<td><code>configs/model_params.yaml -&gt; embeddings.contextual</code></td>
+<td>Seis modelos adicionais do Hugging Face</td>
+<td>Comparação e consenso</td>
+<td>Todo o corpus</td>
 </tr>
 <tr>
-<td>Autoencoder (redução de dimensionalidade)</td>
-<td>Reduz embeddings contextuais de 768 → 128 dimensões</td>
-<td><code>configs/model_params.yaml -&gt; autoencoder</code>, <code>src/models/autoencoder.py</code></td>
+<td><code>gold_openai</code> (<code>gpt-6-luna</code>)</td>
+<td><em>Gold set</em> primário</td>
+<td>Amostra comum de 2.000 posts (1.934 válidos)</td>
+</tr>
+<tr>
+<td><code>gold_unb</code> (<code>UnB-Llama-3.3-70B-Instruct</code>)</td>
+<td><em>Gold set</em> secundário</td>
+<td>Mesma amostra (1.926 válidos)</td>
 </tr>
 </tbody>
 </table>
-<h2 id="paradigmas-comparados">Paradigmas comparados<a class="headerlink" href="#paradigmas-comparados" title="Permanent link">&para;</a></h2>
+<p>As revisões dos modelos do Hugging Face são fixadas por SHA. Os dois LLMs usam o mesmo <em>prompt</em> versionado, com saída em JSON e <em>parsing</em> determinístico. Os <em>gold sets</em> <strong>não são anotações humanas</strong>: medem concordância com esses LLMs.</p>
+<h2 id="qualidade-dos-rotulos">Qualidade dos rótulos<a class="headerlink" href="#qualidade-dos-rotulos" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Concordância par a par:</strong> Kappa de Cohen, simples e ponderado quadrático, Macro F1 e F1 por classe.</li>
+<li><strong>Entre os dez rotuladores:</strong> Kappa de Fleiss, Alpha de Krippendorff e nível de consenso por post.</li>
+<li><strong>Análises de erro:</strong> transições entre classes, concordância por faixa de confiança e por tamanho do texto.</li>
+<li><strong>Incerteza:</strong> IC de 95% por <em>bootstrap</em> (1.000 reamostragens).</li>
+<li><strong>Limiar adotado:</strong> κ ≥ 0,6 para tratar um rotulador como indício de qualidade.</li>
+</ul>
+<h2 id="validacao-humana">Validação humana<a class="headerlink" href="#validacao-humana" title="Permanent link">&para;</a></h2>
+<p>São 500 posts com alocação igual entre três faixas de confiança do rotulador primário, anotados sem ver os rótulos automáticos. A concordância é ponderada pelo desenho amostral, e os rotuladores são comparados com McNemar exato e correção de Holm. Há um único anotador, o próprio autor. Implementação em <code>src/diagnostics/human_validation.py</code>.</p>
+<h2 id="hipoteses-interpretaveis-hypothesaes">Hipóteses interpretáveis (HypotheSAEs)<a class="headerlink" href="#hipoteses-interpretaveis-hypothesaes" title="Permanent link">&para;</a></h2>
+<p>Cada um dos oito modelos é comparado com cada um dos dois <em>gold sets</em> (16 pares), em dois alvos: <strong>divergência</strong> (classes diferentes) e <strong>incerteza</strong> (<code>1 - min(conf_a, conf_b)</code>). São 32 alvos.</p>
 <ol>
-<li><strong>ML clássico</strong> — Naive Bayes, Regressão Logística, SVM, Random Forest, Gradient Boosting (<code>src/models/*.py</code>).</li>
-<li><strong>Deep Learning</strong> — BiLSTM e CNN para texto sobre embeddings estáticos (<code>src/models/lstm.py</code>, <code>cnn.py</code>).</li>
-<li><strong>Transformers (fine-tuning)</strong> — BERTimbau, RoBERTa pt-BR, DistilBERT pt-BR (<code>src/models/bertimbau.py</code>, <code>roberta.py</code>, <code>distilbert.py</code>).</li>
-<li><strong>LLMs locais</strong> — Llama 3.1 e Gemma 2 via Ollama/Hugging Face, orquestrados com LangChain, sob três estratégias de prompt: zero-shot, few-shot e chain-of-thought (<code>src/llm/</code>, <code>configs/llm.yaml</code>).</li>
+<li><strong>Partições:</strong> após deduplicar por texto, 20% de <em>holdout</em>, 10% de validação do SAE e o restante para descoberta.</li>
+<li><strong>Representação:</strong> <em>embeddings</em> do <code>paraphrase-multilingual-mpnet-base-v2</code>.</li>
+<li><strong>SAE:</strong> 256 neurônios, 8 ativos, prefixos <em>Matryoshka</em> 32 e 256.</li>
+<li><strong>Gate de sanidade:</strong> Ridge sobre os <em>embeddings</em>, avaliado por ROC-AUC (divergência) ou Spearman (incerteza), com IC por <em>bootstrap</em> e teste de permutação.</li>
+<li><strong>Hipóteses:</strong> 20 neurônios por alvo, descritos por um LLM local (<code>qwen2.5:7b-instruct</code>, via Ollama), com medida de fidelidade.</li>
+<li><strong>Validação em holdout:</strong> as hipóteses são anotadas e testadas por regressão, com FDR de Benjamini–Hochberg (α = 0,1). Foi feita em três alvos.</li>
 </ol>
-<p>O LLM realiza apenas classificação/justificativa em linguagem natural — toda agregação e cálculo estatístico é feito em código Python determinístico (<code>src/evaluation/</code>), nunca pelo próprio modelo.</p>
-<h2 id="avaliacao">Avaliação<a class="headerlink" href="#avaliacao" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Limites de interpretação</p>
+<p>O SAE usa um codificador de sentenças <strong>independente dos classificadores</strong>; as representações internas dos BERTs não são analisadas. Além disso, o mesmo LLM gera e anota as hipóteses, por isso elas são exploratórias.</p>
+</div>
+<p>Como diagnóstico complementar, o erro de reconstrução de um autoencoder denso sinaliza posts atípicos, e uma projeção UMAP mostra o espaço latente.</p>
+<h2 id="reprodutibilidade">Reprodutibilidade<a class="headerlink" href="#reprodutibilidade" title="Permanent link">&para;</a></h2>
+<p><em>Seeds</em> fixas (42), <code>uv.lock</code> versionado, hash SHA-256 dos dados e rastreamento das execuções do diagnóstico no MLflow com o SHA do Git. Ver <a href="../reprodutibilidade/">Reprodutibilidade</a>.</p>
+<h2 id="escopo-e-limitacoes">Escopo e limitações<a class="headerlink" href="#escopo-e-limitacoes" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Métrica principal</strong>: F1-macro — robusto ao desbalanceamento típico entre as três classes (<code>configs/evaluation.yaml -&gt; metrics.primary</code>).</li>
-<li><strong>Métrica secundária robusta</strong>: MCC (Matthews Correlation Coefficient), além de F1-weighted, acurácia e precisão/recall macro.</li>
-<li><strong>Incerteza</strong>: intervalos de confiança via bootstrap (1000 reamostragens, IC 95% — <code>src/evaluation/evaluator.py</code>), nunca uma métrica pontual isolada.</li>
-<li><strong>Significância estatística</strong>: McNemar (par a par), Wilcoxon (pareado entre folds), Friedman + post-hoc de Nemenyi (múltiplos modelos simultaneamente) — <code>src/evaluation/significance.py</code>.</li>
-<li><strong>Calibração</strong>: curva de confiabilidade e Brier score, quando probabilidades são usadas para decisão (<code>src/evaluation/calibration.py</code>).</li>
-<li><strong>Avaliação por slice</strong>: métricas por fonte de dados, classe e comprimento do texto — não apenas agregadas (<code>src/evaluation/slice_evaluation.py</code>).</li>
-<li><strong>Ablation study</strong>: remoção controlada de componentes (embeddings contextuais, autoencoder, pré-processamento de emojis, chain-of-thought — <code>configs/evaluation.yaml -&gt; ablation</code>).</li>
-<li><strong>Thresholds de regressão de métrica</strong>: build falha se F1-macro &lt; 0.65 ou MCC &lt; 0.45 (<code>configs/evaluation.yaml -&gt; regression_thresholds</code>).</li>
+<li>A comparação entre ML clássico, <em>deep learning</em>, <em>transformers</em> e LLMs locais saiu do escopo. Os estágios <code>features</code>, <code>training_*</code> e <code>evaluate</code> continuam no código como trabalho exploratório.</li>
+<li>Não há atributos demográficos; a análise por <em>slices</em> se limita a características linguísticas.</li>
+<li>Sem deploy contínuo, portanto sem monitoramento de drift.</li>
 </ul>
-<h2 id="interpretabilidade">Interpretabilidade<a class="headerlink" href="#interpretabilidade" title="Permanent link">&para;</a></h2>
-<p>SHAP e LIME (global e local) para os classificadores clássicos e Transformers; UMAP/t-SNE para visualizar embeddings e o espaço latente do autoencoder; gráfico de barras divergentes para as hipóteses descobertas pelo HypotheSAEs (<code>src/visualization/</code>).</p>
-<h2 id="escopo-e-limitacoes-declaradas">Escopo e limitações declaradas<a class="headerlink" href="#escopo-e-limitacoes-declaradas" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Nenhum atributo sensível (idade, gênero, região) é definido no domínio — auditoria de fairness não se aplica a este projeto.</li>
-<li>Sem deploy contínuo em produção neste escopo — monitoramento de drift não é aplicável (<code>configs/deploy.yaml</code> mantém API/dashboard desabilitados por padrão).</li>
-</ul>
+<p>Ver também <a href="../diagnostico-hypothesaes/">Diagnóstico HypotheSAEs</a> e <a href="../validade-e-privacidade/">Validade e privacidade</a>.</p>
 
 
 

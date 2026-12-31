@@ -402,10 +402,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#paradigmas-comparados" class="md-nav__link">
+  <a href="#desenho-do-estudo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Paradigmas comparados
+        Desenho do estudo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perguntas-de-pesquisa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perguntas de pesquisa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fora-do-escopo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fora do escopo
       
     </span>
   </a>
@@ -734,10 +756,32 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#paradigmas-comparados" class="md-nav__link">
+  <a href="#desenho-do-estudo" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Paradigmas comparados
+        Desenho do estudo
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perguntas-de-pesquisa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perguntas de pesquisa
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fora-do-escopo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fora do escopo
       
     </span>
   </a>
@@ -787,58 +831,73 @@
 
 
 <h1 id="sentimento-ptbr-llm">sentimento-ptbr-llm<a class="headerlink" href="#sentimento-ptbr-llm" title="Permanent link">&para;</a></h1>
-<p>Estudo comparativo entre <strong>Machine Learning clássico</strong>, <strong>Deep Learning/Transformers</strong> e <strong>LLMs locais</strong> para análise de sentimentos (positivo/negativo/neutro) em tweets em português brasileiro.</p>
+<p>Dissertação de mestrado (PPCA/UnB) sobre <strong>análise de sentimentos</strong> (positivo, negativo e neutro) em publicações do X em português brasileiro. O projeto investiga se <strong>atributos esparsos e interpretáveis</strong>, extraídos com <strong>autoencoders esparsos (SAEs)</strong> de representações dos posts, ajudam a explicar a <strong>divergência e a incerteza de modelos BERT</strong> nessa classificação.</p>
 <h2 id="por-que-este-projeto-existe">Por que este projeto existe<a class="headerlink" href="#por-que-este-projeto-existe" title="Permanent link">&para;</a></h2>
-<p>A maior parte da literatura de análise de sentimentos em pt-BR compara paradigmas isoladamente (só ML clássico, ou só Transformers). Este projeto avalia os <strong>quatro paradigmas lado a lado</strong>, sob o mesmo protocolo experimental — mesmo split, mesmas métricas, mesmos testes estatísticos — para responder de forma defensável: <em>o ganho de um LLM local ou de um Transformer fine-tuned justifica o custo computacional adicional em relação a um classificador clássico bem ajustado?</em></p>
-<h2 id="paradigmas-comparados">Paradigmas comparados<a class="headerlink" href="#paradigmas-comparados" title="Permanent link">&para;</a></h2>
+<p>O corpus (64.086 posts de 2020–2021) <strong>não possui rótulos humanos</strong> em escala. Por isso o projeto rotula os posts com modelos, mede quanto esses rótulos são confiáveis e gera hipóteses em linguagem natural sobre onde os rotuladores divergem.</p>
+<div class="admonition note">
+<p class="admonition-title">O que é analisado pelo SAE</p>
+<p>O SAE é treinado sobre <em>embeddings</em> do <code>paraphrase-multilingual-mpnet-base-v2</code>, um codificador de sentenças independente dos classificadores. As hipóteses descrevem propriedades dos posts, e não o que cada modelo BERT codifica internamente.</p>
+</div>
+<h2 id="desenho-do-estudo">Desenho do estudo<a class="headerlink" href="#desenho-do-estudo" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Paradigma</th>
-<th>Modelos</th>
-<th>Representação</th>
+<th>Etapa</th>
+<th>O que faz</th>
 <th>Módulo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ML clássico</td>
-<td>Naive Bayes, Regressão Logística, SVM, Random Forest, Gradient Boosting</td>
-<td>TF-IDF, FastText, embeddings contextuais + autoencoder</td>
-<td><code>src/models/*.py</code></td>
+<td>Ingestão e pré-processamento</td>
+<td>Coleta, sanitização (sem menções e URLs), normalização e deduplicação</td>
+<td><code>src/pipelines/ingestion.py</code>, <code>preprocessing.py</code></td>
 </tr>
 <tr>
-<td>Deep Learning</td>
-<td>BiLSTM, CNN para texto</td>
-<td>Embeddings estáticos (FastText)</td>
-<td><code>src/models/lstm.py</code>, <code>src/models/cnn.py</code></td>
+<td>Rotulagem</td>
+<td>Oito classificadores BERT do Hugging Face em todo o corpus (primário: XLM-RoBERTa multilíngue) e dois <em>gold sets</em> de LLM (<code>gpt-6-luna</code> e <code>UnB-Llama-3.3-70B-Instruct</code>) em uma amostra comum</td>
+<td><code>src/labeling/</code></td>
 </tr>
 <tr>
-<td>Transformers (fine-tuning)</td>
-<td>BERTimbau, RoBERTa pt-BR, DistilBERT pt-BR</td>
-<td>Embeddings contextuais</td>
-<td><code>src/models/bertimbau.py</code>, <code>roberta.py</code>, <code>distilbert.py</code></td>
+<td>Consenso e comparação</td>
+<td>Kappas de Cohen e de Fleiss, Alpha de Krippendorff e IC por <em>bootstrap</em></td>
+<td><code>src/evaluation/label_consensus.py</code>, <code>reference_agreement.py</code></td>
 </tr>
 <tr>
-<td>LLMs locais</td>
-<td>Llama 3.1, Gemma 2 (Ollama/Hugging Face)</td>
-<td>Prompting zero-shot / few-shot / chain-of-thought</td>
-<td><code>src/llm/</code></td>
+<td>Validação humana</td>
+<td>500 posts estratificados por confiança, anotador único (o autor)</td>
+<td><code>src/diagnostics/human_validation.py</code></td>
+</tr>
+<tr>
+<td>Hipóteses interpretáveis</td>
+<td>HypotheSAEs sobre divergência e incerteza, com <em>gate</em> de sanidade e validação em <em>holdout</em></td>
+<td><code>src/hypothesaes/</code>, <code>src/diagnostics/</code></td>
 </tr>
 </tbody>
 </table>
+<h2 id="perguntas-de-pesquisa">Perguntas de pesquisa<a class="headerlink" href="#perguntas-de-pesquisa" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Os rótulos dos classificadores BERT concordam entre si e com os <em>gold sets</em> a ponto de serem indício de qualidade?</li>
+<li>Onde e por que os rotuladores divergem?</li>
+<li>Os padrões latentes se relacionam com as decisões dos modelos e com sua concordância com a referência?</li>
+<li>As hipóteses são estáveis entre <em>gold sets</em> diferentes?</li>
+</ol>
+<p>Os resultados preliminares e as limitações estão no <a href="https://github.com/luanfreitas5/sentimento-ptbr-llm#readme">README</a>.</p>
+<h2 id="fora-do-escopo">Fora do escopo<a class="headerlink" href="#fora-do-escopo" title="Permanent link">&para;</a></h2>
+<p>A comparação entre ML clássico, <em>deep learning</em>, <em>transformers</em> e LLMs locais fazia parte da versão inicial do projeto. Sem rótulos humanos em escala, não há treino e avaliação supervisionados confiáveis. Os estágios supervisionados (<code>features</code>, <code>training_*</code>, <code>evaluate</code>) continuam no código como trabalho exploratório.</p>
 <h2 id="por-onde-comecar">Por onde começar<a class="headerlink" href="#por-onde-comecar" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Instalar e rodar pela primeira vez</strong> → <a href="guides/setup/">Guia de setup</a></li>
 <li><strong>Entender os estágios do pipeline (<code>--stage</code>)</strong> → <a href="guides/pipeline/">Guia de pipeline</a></li>
 <li><strong>Desenho experimental e métricas</strong> → <a href="guides/metodologia/">Metodologia</a></li>
+<li><strong>Diagnóstico das divergências</strong> → <a href="guides/diagnostico-hypothesaes/">Diagnóstico HypotheSAEs</a></li>
+<li><strong>Ameaças à validade e LGPD</strong> → <a href="guides/validade-e-privacidade/">Validade e privacidade</a></li>
 <li><strong>Seeds, hashes de dados, MLflow, Git SHA</strong> → <a href="guides/reprodutibilidade/">Reprodutibilidade</a></li>
 <li><strong>Documentação de código (docstrings NumPy em pt-BR)</strong> → <a href="reference/">Referência da API</a></li>
 </ul>
 <h2 id="documentos-de-referencia">Documentos de referência<a class="headerlink" href="#documentos-de-referencia" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="https://github.com/luanfreitas5/sentimento-ptbr-llm/blob/main/projeto-mestrado-analise-sentimentos-ptbr.md"><code>projeto-mestrado-analise-sentimentos-ptbr.md</code></a> — documento mestre do desenho experimental.</li>
-<li><a href="https://github.com/luanfreitas5/sentimento-ptbr-llm/tree/main/reports/model_cards">Model Cards</a> e <a href="https://github.com/luanfreitas5/sentimento-ptbr-llm/blob/main/reports/datasheets/datasheet_corpus_tweets.md">Datasheet do corpus</a> — documentação de IA responsável.</li>
+<li><a href="https://github.com/luanfreitas5/sentimento-ptbr-llm/tree/main/reports/model_cards">Model Cards</a> (estágios supervisionados exploratórios) e <a href="https://github.com/luanfreitas5/sentimento-ptbr-llm/blob/main/reports/datasheets/datasheet_corpus_tweets_estatisticas.md">estatísticas do corpus</a>.</li>
 </ul>
 
 
