@@ -61,7 +61,7 @@ def main() -> None:
                 ("Corpus", ["Posts do X em pt-BR, 2020–2021", "71.995 posts, sem rótulos humanos"]),
                 (
                     "Camada bronze",
-                    ["Dados como recebidos (imutável)", "Contrato de dados (Pandera)"],
+                    ["Dados como recebidos (imutável)", "CSV: só usuário e texto"],
                 ),
             ],
         ),
@@ -76,7 +76,7 @@ def main() -> None:
                         "Repetições ortográficas colapsadas",
                     ],
                 ),
-                ("Camada silver", ["Filtros: retweets, spam, duplicatas", "64.086 posts (89,0%)"]),
+                ("Camada silver", ["Filtros: tamanho, spam, duplicatas", "64.086 posts (89,0%)"]),
                 ("LGPD", ["Sem menções e URLs nas APIs externas"]),
             ],
         ),
