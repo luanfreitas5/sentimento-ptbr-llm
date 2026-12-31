@@ -1,56 +1,67 @@
 # Metodologia
 
-Resumo do desenho experimental. A descrição completa está no documento mestre, [`projeto-mestrado-analise-sentimentos-ptbr.md`](https://github.com/luanfreitas5/sentimento-ptbr-llm/blob/main/projeto-mestrado-analise-sentimentos-ptbr.md).
+Resumo do desenho experimental da dissertação. O estudo investiga se atributos esparsos e interpretáveis, extraídos com autoencoders esparsos (SAEs) de representações dos posts, ajudam a explicar a divergência e a incerteza de modelos BERT na classificação de sentimento.
 
 ## Problema e variável-alvo
 
-Classificação de sentimento em três classes — `negativo`, `neutro`, `positivo` (`configs/config.yaml -> labels`) — a partir do texto de tweets em português brasileiro.
+Classificação de sentimento em três classes (`negativo`, `neutro`, `positivo`; `configs/config.yaml -> labels`) em publicações do X em português brasileiro. O corpus **não possui rótulos humanos** em escala, por isso não se treinam nem se comparam classificadores supervisionados.
 
-## Fontes de dados
+## Dados
 
-- **Coleta própria** de tweets via `twscrape` (`src/parallel/scraping.py`, `src/data/downloader.py`), termos de busca informados pelo usuário.
-- **Gold sets** de referência: amostra do corpus rotulada por LLMs via API (`gpt-6-luna` e `UnB-Llama-3.3-70B-Instruct`), gerada pela etapa `labeling` em `data/gold/`. Não são anotações humanas: medem concordância com esses LLMs.
+- **Fonte:** posts coletados em 2020–2021; novas coletas usam `twscrape`.
+- **Camadas:** bronze (bruto, imutável) → silver (limpo e validado) → gold (rotulado), com contratos Pandera entre as etapas.
+- **Corpus:** 71.995 posts na bronze e 64.086 na silver.
+- **Pré-processamento:** URLs e menções viram marcadores, hashtags mantêm a palavra, emojis viram *tokens* de polaridade e repetições são colapsadas. Depois, saem posts com conteúdo mínimo insuficiente, spam por repetição e duplicatas.
+- **Privacidade (LGPD):** só o texto normalizado, sem menções e URLs, é enviado a APIs externas.
 
-## Rotulagem semiautomática em cascata
+## Rotulagem
 
-Implementada em `src/labeling/`: rotuladores automáticos/heurísticos combinados por consenso (`consensus.py`), com pontuação de confiança/discordância por amostra (`confidence.py`). Amostras de baixa confiança são encaminhadas para validação humana (`manual.py`), e o resultado é comparado contra os gold sets via Kappa/Alpha (`validation.py`).
-
-O diagnóstico da qualidade da rotulagem usa **HypotheSAEs** (Autoencoder Esparso — `src/hypothesaes/`, port do [repositório original](https://github.com/rmovva/HypotheSAEs)) para descobrir padrões e hipóteses de inconsistência nos tweets de baixa confiança.
-
-## Representações
-
-| Representação | Uso | Módulo |
+| Fonte | Papel | Cobertura |
 |---|---|---|
-| TF-IDF / bag-of-words | ML clássico (baseline) | `src/features/`, `configs/model_params.yaml -> classical.tfidf` |
-| FastText (estático, pré-treinado pt-BR) | ML clássico, DL (LSTM/CNN) | `configs/model_params.yaml -> embeddings.static` |
-| BERTimbau (contextual) | ML clássico sobre embeddings, autoencoder | `configs/model_params.yaml -> embeddings.contextual` |
-| Autoencoder (redução de dimensionalidade) | Reduz embeddings contextuais de 768 → 128 dimensões | `configs/model_params.yaml -> autoencoder`, `src/models/autoencoder.py` |
+| `cardiffnlp/twitter-xlm-roberta-base-sentiment-multilingual` | Rotulador primário | Todo o corpus |
+| `pysentimiento/bertweet-pt-sentiment` | Rotulador secundário | Todo o corpus |
+| Seis modelos adicionais do Hugging Face | Comparação e consenso | Todo o corpus |
+| `gold_openai` (`gpt-6-luna`) | *Gold set* primário | Amostra comum de 2.000 posts (1.934 válidos) |
+| `gold_unb` (`UnB-Llama-3.3-70B-Instruct`) | *Gold set* secundário | Mesma amostra (1.926 válidos) |
 
-## Paradigmas comparados
+As revisões dos modelos do Hugging Face são fixadas por SHA. Os dois LLMs usam o mesmo *prompt* versionado, com saída em JSON e *parsing* determinístico. Os *gold sets* **não são anotações humanas**: medem concordância com esses LLMs.
 
-1. **ML clássico** — Naive Bayes, Regressão Logística, SVM, Random Forest, Gradient Boosting (`src/models/*.py`).
-2. **Deep Learning** — BiLSTM e CNN para texto sobre embeddings estáticos (`src/models/lstm.py`, `cnn.py`).
-3. **Transformers (fine-tuning)** — BERTimbau, RoBERTa pt-BR, DistilBERT pt-BR (`src/models/bertimbau.py`, `roberta.py`, `distilbert.py`).
-4. **LLMs locais** — Llama 3.1 e Gemma 2 via Ollama/Hugging Face, orquestrados com LangChain, sob três estratégias de prompt: zero-shot, few-shot e chain-of-thought (`src/llm/`, `configs/llm.yaml`).
+## Qualidade dos rótulos
 
-O LLM realiza apenas classificação/justificativa em linguagem natural — toda agregação e cálculo estatístico é feito em código Python determinístico (`src/evaluation/`), nunca pelo próprio modelo.
+- **Concordância par a par:** Kappa de Cohen, simples e ponderado quadrático, Macro F1 e F1 por classe.
+- **Entre os dez rotuladores:** Kappa de Fleiss, Alpha de Krippendorff e nível de consenso por post.
+- **Análises de erro:** transições entre classes, concordância por faixa de confiança e por tamanho do texto.
+- **Incerteza:** IC de 95% por *bootstrap* (1.000 reamostragens).
+- **Limiar adotado:** κ ≥ 0,6 para tratar um rotulador como indício de qualidade.
 
-## Avaliação
+## Validação humana
 
-- **Métrica principal**: F1-macro — robusto ao desbalanceamento típico entre as três classes (`configs/evaluation.yaml -> metrics.primary`).
-- **Métrica secundária robusta**: MCC (Matthews Correlation Coefficient), além de F1-weighted, acurácia e precisão/recall macro.
-- **Incerteza**: intervalos de confiança via bootstrap (1000 reamostragens, IC 95% — `src/evaluation/evaluator.py`), nunca uma métrica pontual isolada.
-- **Significância estatística**: McNemar (par a par), Wilcoxon (pareado entre folds), Friedman + post-hoc de Nemenyi (múltiplos modelos simultaneamente) — `src/evaluation/significance.py`.
-- **Calibração**: curva de confiabilidade e Brier score, quando probabilidades são usadas para decisão (`src/evaluation/calibration.py`).
-- **Avaliação por slice**: métricas por fonte de dados, classe e comprimento do texto — não apenas agregadas (`src/evaluation/slice_evaluation.py`).
-- **Ablation study**: remoção controlada de componentes (embeddings contextuais, autoencoder, pré-processamento de emojis, chain-of-thought — `configs/evaluation.yaml -> ablation`).
-- **Thresholds de regressão de métrica**: build falha se F1-macro < 0.65 ou MCC < 0.45 (`configs/evaluation.yaml -> regression_thresholds`).
+São 500 posts com alocação igual entre três faixas de confiança do rotulador primário, anotados sem ver os rótulos automáticos. A concordância é ponderada pelo desenho amostral, e os rotuladores são comparados com McNemar exato e correção de Holm. Há um único anotador, o próprio autor. Implementação em `src/diagnostics/human_validation.py`.
 
-## Interpretabilidade
+## Hipóteses interpretáveis (HypotheSAEs)
 
-SHAP e LIME (global e local) para os classificadores clássicos e Transformers; UMAP/t-SNE para visualizar embeddings e o espaço latente do autoencoder; gráfico de barras divergentes para as hipóteses descobertas pelo HypotheSAEs (`src/visualization/`).
+Cada um dos oito modelos é comparado com cada um dos dois *gold sets* (16 pares), em dois alvos: **divergência** (classes diferentes) e **incerteza** (`1 - min(conf_a, conf_b)`). São 32 alvos.
 
-## Escopo e limitações declaradas
+1. **Partições:** após deduplicar por texto, 20% de *holdout*, 10% de validação do SAE e o restante para descoberta.
+2. **Representação:** *embeddings* do `paraphrase-multilingual-mpnet-base-v2`.
+3. **SAE:** 256 neurônios, 8 ativos, prefixos *Matryoshka* 32 e 256.
+4. **Gate de sanidade:** Ridge sobre os *embeddings*, avaliado por ROC-AUC (divergência) ou Spearman (incerteza), com IC por *bootstrap* e teste de permutação.
+5. **Hipóteses:** 20 neurônios por alvo, descritos por um LLM local (`qwen2.5:7b-instruct`, via Ollama), com medida de fidelidade.
+6. **Validação em holdout:** as hipóteses são anotadas e testadas por regressão, com FDR de Benjamini–Hochberg (α = 0,1). Foi feita em três alvos.
 
-- Nenhum atributo sensível (idade, gênero, região) é definido no domínio — auditoria de fairness não se aplica a este projeto.
-- Sem deploy contínuo em produção neste escopo — monitoramento de drift não é aplicável (`configs/deploy.yaml` mantém API/dashboard desabilitados por padrão).
+!!! warning "Limites de interpretação"
+    O SAE usa um codificador de sentenças **independente dos classificadores**; as representações internas dos BERTs não são analisadas. Além disso, o mesmo LLM gera e anota as hipóteses, por isso elas são exploratórias.
+
+Como diagnóstico complementar, o erro de reconstrução de um autoencoder denso sinaliza posts atípicos, e uma projeção UMAP mostra o espaço latente.
+
+## Reprodutibilidade
+
+*Seeds* fixas (42), `uv.lock` versionado, hash SHA-256 dos dados e rastreamento das execuções do diagnóstico no MLflow com o SHA do Git. Ver [Reprodutibilidade](reprodutibilidade.md).
+
+## Escopo e limitações
+
+- A comparação entre ML clássico, *deep learning*, *transformers* e LLMs locais saiu do escopo. Os estágios `features`, `training_*` e `evaluate` continuam no código como trabalho exploratório.
+- Não há atributos demográficos; a análise por *slices* se limita a características linguísticas.
+- Sem deploy contínuo, portanto sem monitoramento de drift.
+
+Ver também [Diagnóstico HypotheSAEs](diagnostico-hypothesaes.md) e [Validade e privacidade](validade-e-privacidade.md).
